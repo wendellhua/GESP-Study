@@ -1,0 +1,397 @@
+{
+  "level": 3,
+  "title": "GESP C++ 三级静态扩展题库",
+  "description": "配合 L3 两套固定全真模拟卷聚合为 48 单选 · 32 判断 · 7 编程的大题池，支持一键生成全真均衡随机卷与薄弱点突击卷。",
+  "singleChoice": [
+    {
+      "id": "l3-bk-sc01",
+      "score": 2,
+      "kpIds": ["L3-K01-ENCODE"],
+      "stem": "在 8 位有符号整数中，十进制 `-1` 的原码、反码、补码分别是？",
+      "options": [
+        "A. 10000001、11111110、11111111",
+        "B. 10000001、10000001、10000001",
+        "C. 00000001、11111110、11111111",
+        "D. 11111111、11111110、10000001"
+      ],
+      "answer": "A",
+      "explanation": "-1 原码 10000001 → 反码 11111110 → 补码 11111111。"
+    },
+    {
+      "id": "l3-bk-sc02",
+      "score": 2,
+      "kpIds": ["L3-K01-ENCODE"],
+      "stem": "在 8 位有符号补码中，能表示的**最大正整数**是？",
+      "options": ["A. 127", "B. 128", "C. 255", "D. 256"],
+      "answer": "A",
+      "explanation": "符号位为 0、其余 7 位全为 1：01111111 = 127。"
+    },
+    {
+      "id": "l3-bk-sc03",
+      "score": 2,
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "二进制数 `(100110)_2` 对应的十进制整数是？",
+      "options": ["A. 36", "B. 38", "C. 40", "D. 42"],
+      "answer": "B",
+      "explanation": "32 + 4 + 2 = 38。"
+    },
+    {
+      "id": "l3-bk-sc04",
+      "score": 2,
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "将十进制整数 `60` 转换为**十六进制**，结果是？",
+      "options": ["A. 3A", "B. 3B", "C. 3C", "D. 4C"],
+      "answer": "C",
+      "explanation": "60 = 3 × 16 + 12，12 对应十六进制字母 C，故为 3C。"
+    },
+    {
+      "id": "l3-bk-sc05",
+      "score": 2,
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "十六进制数 `(A5)_{16}` 直接按 4 位分组转换为二进制是？",
+      "options": ["A. 10100101", "B. 10110101", "C. 10100110", "D. 10010101"],
+      "answer": "A",
+      "explanation": "A=10=(1010)_2，5=(0101)_2，拼在一起是 10100101。"
+    },
+    {
+      "id": "l3-bk-sc06",
+      "score": 2,
+      "kpIds": ["L3-K03-BITWISE"],
+      "stem": "在 C++ 中，表达式 `(9 | 5) & 7` 的计算结果是？",
+      "options": ["A. 5", "B. 7", "C. 13", "D. 1"],
+      "answer": "A",
+      "explanation": "9=(1001)_2, 5=(0101)_2 → 9|5=(1101)_2=13；13 & 7=(1101 & 0111)=(0101)_2=5。"
+    },
+    {
+      "id": "l3-bk-sc07",
+      "score": 2,
+      "kpIds": ["L3-K03-BITWISE"],
+      "stem": "表达式 `1 << 6` 等于十进制数几？",
+      "options": ["A. 6", "B. 12", "C. 32", "D. 64"],
+      "answer": "D",
+      "explanation": "1 << 6 = 2^6 = 64。"
+    },
+    {
+      "id": "l3-bk-sc08",
+      "score": 2,
+      "kpIds": ["L3-K03-BITWISE"],
+      "stem": "已知正整数 `x = 24`，执行 `x = x >> 2;` 后，`x` 等于？",
+      "options": ["A. 6", "B. 12", "C. 22", "D. 96"],
+      "answer": "A",
+      "explanation": "右移 2 位等价于整除 4，24 / 4 = 6。"
+    },
+    {
+      "id": "l3-bk-sc09",
+      "score": 2,
+      "kpIds": ["L3-K04-DESC"],
+      "stem": "下列哪种工具最适合在不动用具体编程语言分号和头文件的情况下，用接近代码的结构快速记录算法草稿？",
+      "options": ["A. 伪代码", "B. 二进制机器码", "C. 音频文件", "D. 纯数字表格"],
+      "answer": "A",
+      "explanation": "伪代码兼顾结构清晰与免语法琐碎细节，是草稿阶段描述算法的高效工具。"
+    },
+    {
+      "id": "l3-bk-sc10",
+      "score": 2,
+      "kpIds": ["L3-K04-ENUM"],
+      "stem": "用枚举算法找 `1~50` 中各位数字之和等于 `7` 的正整数，以下哪个数字**不在**答案里？",
+      "options": ["A. 7", "B. 16", "C. 25", "D. 44"],
+      "answer": "D",
+      "explanation": "4 + 4 = 8 != 7；7, 16, 25, 34, 43 的各位之和才是 7。"
+    },
+    {
+      "id": "l3-bk-sc11",
+      "score": 2,
+      "kpIds": ["L3-K04-SIM"],
+      "stem": "一辆小车在数轴 `0` 点，朝正方向走 5 步，掉头走 8 步，再掉头走 2 步，最终停在坐标？",
+      "options": ["A. -1", "B. 1", "C. -3", "D. 15"],
+      "answer": "A",
+      "explanation": "0 + 5 - 8 + 2 = -1。"
+    },
+    {
+      "id": "l3-bk-sc12",
+      "score": 2,
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "定义 `int a[] = {3, 6, 9, 12};`，那么数组 `a` 的元素个数和 `a[3]` 分别是？",
+      "options": ["A. 4 个，9", "B. 4 个，12", "C. 3 个，12", "D. 编译报错"],
+      "answer": "B",
+      "explanation": "带完整初始化列表时可以省略方括号里的数字，编译器自动推出长度为 4，a[3] = 12。"
+    },
+    {
+      "id": "l3-bk-sc13",
+      "score": 2,
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "有 5 个同学编号 0~4，数组 `a[5] = {10, 50, 20, 40, 30}` 存成绩。经过一轮打擂台找最大值，最高分同学的**下标**是？",
+      "options": ["A. 0", "B. 1", "C. 2", "D. 50"],
+      "answer": "B",
+      "explanation": "50 存放在下标 1 处（a[1] = 50）。"
+    },
+    {
+      "id": "l3-bk-sc14",
+      "score": 2,
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "在《平衡序列》问题中，对数组 `{2, 3, 1, 6}`，切在哪两个元素之间能使左右两段之和相等？",
+      "options": [
+        "A. 2 和 3 之间",
+        "B. 3 和 1 之间",
+        "C. 1 和 6 之间",
+        "D. 不存在这样的切点"
+      ],
+      "answer": "C",
+      "explanation": "左边 2 + 3 + 1 = 6，右边 6，在 1 和 6 之间切开恰好平衡！"
+    },
+    {
+      "id": "l3-bk-sc15",
+      "score": 2,
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "关于 `string s = \"\";`（空字符串），下列说法正确的是？",
+      "options": [
+        "A. s.size() 等于 0",
+        "B. s.size() 等于 1",
+        "C. 空字符串不能用 += 追加字符",
+        "D. 空字符串定义会编译报错"
+      ],
+      "answer": "A",
+      "explanation": "空字符串长度为 0，之后可以随时用 s += 'a' 追加字符。"
+    },
+    {
+      "id": "l3-bk-sc16",
+      "score": 2,
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "已知 `string s = \"C++GESP\";`，执行 `s.find(\"Python\")` 会返回？",
+      "options": ["A. 0", "B. -1（int）", "C. string::npos", "D. 7"],
+      "answer": "C",
+      "explanation": "找不到子串时 std::string::find 统一返回常量 string::npos。"
+    },
+    {
+      "id": "l3-bk-sc17",
+      "score": 2,
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "下列字符串中，属于**回文串**（正读倒读完全相同）的是？",
+      "options": ["A. abba", "B. abab", "C. gesp", "D. 1234"],
+      "answer": "A",
+      "explanation": "abba 倒过来依然是 abba。"
+    },
+    {
+      "id": "l3-bk-sc18",
+      "score": 2,
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "已知 `string s = \"Hi\"; s += '!'; s = s + \"?\";`，最终 `s` 等于？",
+      "options": ["A. Hi!?", "B. ?!Hi", "C. Hi!", "D. 编译报错"],
+      "answer": "A",
+      "explanation": "string 支持 += 单个 char，也支持 + 字符串拼接，最终为 \"Hi!?\"。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l3-bk-tf01",
+      "score": 2,
+      "kpIds": ["L3-K01-ENCODE"],
+      "stem": "求负数的二进制反码时，应把包括符号位在内的所有 8 个二进制位全部取反。",
+      "answer": false,
+      "explanation": "错误！符号位 1 必须保持不变，只对其余数值位按位取反。"
+    },
+    {
+      "id": "l3-bk-tf02",
+      "score": 2,
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "二进制数转为十六进制数时，每 4 位二进制恰好对应 1 位十六进制。",
+      "answer": true,
+      "explanation": "正确！因为 2^4 = 16。"
+    },
+    {
+      "id": "l3-bk-tf03",
+      "score": 2,
+      "kpIds": ["L3-K03-BITWISE"],
+      "stem": "按位异或满足交换律和结合律，即 `(a ^ b) ^ c == a ^ (b ^ c)`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-bk-tf04",
+      "score": 2,
+      "kpIds": ["L3-K03-BITWISE"],
+      "stem": "位运算只能作用于整型数据（如 `int`、`long long`），不能直接对 `double` 小数做 `&` 或 `^` 运算。",
+      "answer": true,
+      "explanation": "正确！对 double 做位运算会导致编译错误。"
+    },
+    {
+      "id": "l3-bk-tf05",
+      "score": 2,
+      "kpIds": ["L3-K04-DESC"],
+      "stem": "同一个问题只能设计出唯一一种算法来解决。",
+      "answer": false,
+      "explanation": "错误！同一个问题往往有多种不同算法（如暴力枚举 vs 数学优化），效率可能天差地别。"
+    },
+    {
+      "id": "l3-bk-tf06",
+      "score": 2,
+      "kpIds": ["L3-K04-ENUM"],
+      "stem": "如果 $n = 1000$，两层循环枚举所有下标对 $(i, j)$（$i < j$）大约只需执行 50 万次，C++ 可以在远不到 1 秒内算完。",
+      "answer": true,
+      "explanation": "正确！C++ 每秒可算约 10^8 次，5×10^5 非常轻松。"
+    },
+    {
+      "id": "l3-bk-tf07",
+      "score": 2,
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "在 `main()` 函数内部定义 `int a[100];`（不写 `= {0}`）时，C++ 保证里面的所有元素初始值全都是 `0`。",
+      "answer": false,
+      "explanation": "错误！函数内部的局部普通数组不初始化时里面是未定义的随机垃圾值；只有全局数组或显式写 = {0} 才保证全为 0。"
+    },
+    {
+      "id": "l3-bk-tf08",
+      "score": 2,
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "通过一维数组保存全部输入数据，我们可以方便地在读完所有数后回头与全班平均分或最大值逐一比较。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-bk-tf09",
+      "score": 2,
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "在 C++ 中，`string` 字符串可以通过 `s.length()` 和 `s.size()` 获取字符个数，两者返回值完全相同。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-bk-tf10",
+      "score": 2,
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "利用在原字符串末尾补一个逗号 `s += ',';` 的小技巧，可以用同一个循环统一分割所有以逗号隔开的子串且不遗漏最后一段。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-bk-tf11",
+      "score": 2,
+      "kpIds": ["L3-K01-ENCODE"],
+      "stem": "在 8 位补码中，`-128` 没有对应的 8 位原码，但它的 8 位补码是 `10000000`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-bk-tf12",
+      "score": 2,
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "在 C++ 中写 `int x = 0x10;`，那么 `x` 存放的十进制数值是 `10`。",
+      "answer": false,
+      "explanation": "错误！0x 开头表示十六进制，0x10 等于十进制 16！"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l3-bk-code01",
+      "score": 25,
+      "kpIds": ["L3-K05-ARR-APP", "L3-K05-ARR-BASIC"],
+      "title": "星舰雷达信号去重并升序汇报",
+      "description": "雷达截获了 $n$ 个频道编号（$1 \\le n \\le 10^4$），每个频道编号都是 $1 \\sim 1000$ 之间的整数，其中有很多重复频道。\n请你利用**桶标记数组**去重，第一行输出共有多少个**互不相同**的频道，第二行按**从小到大**的顺序输出这些频道编号（空格隔开）。",
+      "constraintsHint": "bool seen[1005] 标记出现过的频道，再从 1 扫到 1000 顺便计数并按升序输出！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXV = 1005;\nbool seen[MAXV];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个 1~1000 的整数频道号（有重复）",
+        "T": "第 1 行去重后个数，第 2 行升序输出唯一频道号",
+        "A": "seen[x] = true；先扫 1..1000 统计 uniqueCnt，再扫一遍输出所有 seen[v] == true 的 v",
+        "R": "测 6 / 5 2 5 9 2 1 → 4 和 1 2 5 9"
+      },
+      "samples": [
+        { "input": "6\n5 2 5 9 2 1", "output": "4\n1 2 5 9" }
+      ],
+      "hints": [
+        "提示 1：因为桶数组天然按编号 1..1000 排好顺序，根本不需要写排序算法！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 6 / 5 2 5 9 2 1 → 4 / 1 2 5 9",
+        "已测全部相同 4 / 7 7 7 7 → 1 / 7"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：只去重未按升序输出，或只输出个数" },
+        { "points": 20, "label": "20 分：基本正确但漏掉了 1000 上界或行末格式有误" },
+        { "points": 25, "label": "25 分：所有样例与边界均满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3842 [GESP202306 三级] 春游",
+        "url": "https://www.luogu.com.cn/problem/B3842"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXV = 1005;\nbool seen[MAXV];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int x = 0;\n        cin >> x;\n        seen[x] = true;\n    }\n    int cnt = 0;\n    for (int v = 1; v <= 1000; v++) {\n        if (seen[v]) cnt++;\n    }\n    cout << cnt << endl;\n    bool first = true;\n    for (int v = 1; v <= 1000; v++) {\n        if (seen[v]) {\n            if (!first) cout << \" \";\n            cout << v;\n            first = false;\n        }\n    }\n    cout << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l3-bk-code02",
+      "score": 25,
+      "kpIds": ["L3-K06-STR-FUNC", "L3-K06-STR-BASIC"],
+      "title": "星际电报单词首字母缩写",
+      "description": "输入一行由若干英文单词组成的短语（可能包含多个连续空格，长度不超过 200），请你提取每个单词的**首字母**，全部转成**大写字母**后拼接成一个缩写词并输出！（例如输入 `  Grade examination   of Software Programming` 输出 `GEOSP`）",
+      "constraintsHint": "用 getline(cin, line) 读整行！如何判断下标 i 是不是一个单词的首字母？条件超美：`line[i] != ' ' && (i == 0 || line[i - 1] == ' ')`！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "含若干空格的一整行英文短语",
+        "T": "输出每个单词首字母组成的大写缩写",
+        "A": "遍历 i=0..len-1，若 line[i]!=' ' 且 (i==0 || line[i-1]==' ')，把 line[i] 转大写追加输出",
+        "R": "测带前导空格和连续多空格的 \"  hello   gesp world\" → HGW"
+      },
+      "samples": [
+        { "input": "  Grade examination   of Software Programming", "output": "GEOSP" }
+      ],
+      "hints": [
+        "提示 1：因为用 `i == 0 || line[i - 1] == ' '` 配合短路求值，当 `i == 0` 时不会去访问 `line[-1]`，非常安全！"
+      ],
+      "selfCheckChecklist": [
+        "已通过多空格和前导空格样例 → GEOSP",
+        "已确认使用了 getline 而不是 cin >>"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：用了 cin >> 导致只读了第一个单词" },
+        { "points": 20, "label": "20 分：单空格正确，但遇到连续多个空格或开头空格出错" },
+        { "points": 25, "label": "25 分：多空格、大小写转换及单字边界全过！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3956 [GESP202403 三级] 字母求和",
+        "url": "https://www.luogu.com.cn/problem/B3956"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    string ans = \"\";\n    for (int i = 0; i < (int)line.size(); i++) {\n        if (line[i] != ' ' && (i == 0 || line[i - 1] == ' ')) {\n            char c = line[i];\n            if (c >= 'a' && c <= 'z') c = c - 'a' + 'A';\n            ans += c;\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l3-bk-code03",
+      "score": 25,
+      "kpIds": ["L3-K04-ENUM", "L3-K04-SIM", "L3-K05-ARR-APP"],
+      "title": "能量阵列局部山峰侦测",
+      "description": "星舰扫描仪测出了 $n$ 个连续地形高度 $h_0, h_1, \\dots, h_{n-1}$（$3 \\le n \\le 1000$，$0 \\le h_i \\le 10^5$）。\n如果某个非端点位置 $i$（$1 \\le i \\le n - 2$）同时满足 **`h[i] > h[i - 1]` 且 `h[i] > h[i + 1]`**，我们就称它是一座**山峰**。\n请你统计并输出：一共有多少座山峰，以及所有山峰中**最高那座山峰的高度**（如果没有山峰，输出 `0 0`）。",
+      "constraintsHint": "循环下标严格限制在 i = 1 到 n - 2，防止访问 h[-1] 或 h[n] 越界！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint h[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个地形高度（3 <= n <= 1000）",
+        "T": "输出山峰总数与最高山峰高度（无山峰输出 0 0）",
+        "A": "for i=1..n-2：若 h[i] > h[i-1] && h[i] > h[i+1]，peakCnt++ 且 maxPeak = max(maxPeak, h[i])",
+        "R": "测 6 / 1 5 3 8 8 2（仅 h[1]=5 是严格山峰，两个相邻 8 都不是！→ 1 5）；测 4 / 1 2 3 4 → 0 0"
+      },
+      "samples": [
+        { "input": "6\n1 5 3 8 8 2", "output": "1 5" },
+        { "input": "4\n1 2 3 4", "output": "0 0" }
+      ],
+      "hints": [
+        "提示 1：注意是严格大于 `>`，平顶山 `8 8` 不算山峰！",
+        "提示 2：初始 `maxPeak = 0`，如果没有山峰直接输出 `0 0`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 5 3 8 8 2 → 1 5 与单调上升 1 2 3 4 → 0 0",
+        "循环下标 1..n-2 绝不越界"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：循环从 0 跑到 n-1 导致越界" },
+        { "points": 20, "label": "20 分：误用 >= 把平顶算成山峰" },
+        { "points": 25, "label": "25 分：所有样例、平顶与无山峰边界均满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B4038 [GESP202409 三级] 平衡序列",
+        "url": "https://www.luogu.com.cn/problem/B4038"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint h[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> h[i];\n    int peakCnt = 0, maxPeak = 0;\n    for (int i = 1; i <= n - 2; i++) {\n        if (h[i] > h[i - 1] && h[i] > h[i + 1]) {\n            peakCnt++;\n            maxPeak = max(maxPeak, h[i]);\n        }\n    }\n    cout << peakCnt << \" \" << maxPeak << endl;\n    return 0;\n}"
+    }
+  ]
+}

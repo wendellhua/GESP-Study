@@ -1,0 +1,333 @@
+{
+  "examId": "l4-mock-02",
+  "level": 4,
+  "title": "GESP C++ 四级全真模拟卷（第二套 · 考前冲刺卷）",
+  "subtitle": "与第一套零重复！重点覆盖指针/嵌套结构体、二维递推、冒泡/插入排序、文件流与异常",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l4-m2-sc01",
+        "score": 2,
+        "kpIds": ["L4-K01-PTR"],
+        "stem": "已知 `int x = 20; int *p = &x;`，下面哪个表达式的运算结果等于 `21`？",
+        "options": ["A. p + 1", "B. *p + 1", "C. &x + 1", "D. *(p + 1)"],
+        "answer": "B",
+        "explanation": "*p 取出 x 的值 20，再加 1 得 21；p + 1 和 *(p + 1) 移动了指针地址，指向未知内存！"
+      },
+      {
+        "id": "l4-m2-sc02",
+        "score": 2,
+        "kpIds": ["L4-K01-PTR", "L4-K04-FUNC-PASS"],
+        "stem": "通过指针交换两整数 `void swapPtr(int *a, int *b)`，函数体内正确的三步交换代码是？",
+        "options": [
+          "A. int t = *a; *a = *b; *b = t;",
+          "B. int *t = a; a = b; b = t;",
+          "C. int t = a; a = b; b = t;",
+          "D. a = *b; b = *a;"
+        ],
+        "answer": "A",
+        "explanation": "必须通过解引用 *a 和 *b 交换指针所指向内存中的真实数值；B 只交换了形参指针副本，不影响外部变量。"
+      },
+      {
+        "id": "l4-m2-sc03",
+        "score": 2,
+        "kpIds": ["L4-K02-ARR2D"],
+        "stem": "已知三维数组 `int dp[4][5][6];`，它总共占据了多少个 `int` 元素的存储空间？",
+        "options": ["A. 15", "B. 60", "C. 120", "D. 240"],
+        "answer": "C",
+        "explanation": "4 × 5 × 6 = 120 个 int 元素（约 480 字节）。"
+      },
+      {
+        "id": "l4-m2-sc04",
+        "score": 2,
+        "kpIds": ["L4-K02-ARR2D"],
+        "stem": "把二维定长数组 `int g[100][50]` 作为参数传递给自定义函数，下列形参声明**语法合法**的是？",
+        "options": [
+          "A. void f(int g[][])",
+          "B. void f(int g[100][])",
+          "C. void f(int g[][50])",
+          "D. void f(int g[50])"
+        ],
+        "answer": "C",
+        "explanation": "二维数组作函数形参时，第二维列数（50）必须明确写出，第一维行数可以省略。"
+      },
+      {
+        "id": "l4-m2-sc05",
+        "score": 2,
+        "kpIds": ["L4-K03-STRUCT"],
+        "stem": "已知嵌套结构体 `struct Date { int y, m; }; struct Stu { string name; Date bd; }; Stu s; Stu *p = &s;`，访问入学年份 `y` 正确的是？",
+        "options": ["A. p->bd->y", "B. p->bd.y", "C. p.bd->y", "D. p.bd.y"],
+        "answer": "B",
+        "explanation": "p 是指针用 -> 取得成员 bd；bd 是普通结构体变量而非指针，因此再用点号 . 取得 y，即 p->bd.y！"
+      },
+      {
+        "id": "l4-m2-sc06",
+        "score": 2,
+        "kpIds": ["L4-K03-STRUCT"],
+        "stem": "下列关于结构体中 `const` 的说法，**正确**的是？",
+        "options": [
+          "A. const Student s 声明的常结构体对象，之后还可以任意修改 s.score",
+          "B. void f(const Student &s) 函数体内尝试执行 s.score = 100; 会导致编译报错",
+          "C. 结构体绝对不能与 const 一起使用",
+          "D. 加上 const 会把结构体自动清空为 0"
+        ],
+        "answer": "B",
+        "explanation": "const 常引用保护传入的结构体为只读，任何试图修改成员的代码都会被编译器拦下。"
+      },
+      {
+        "id": "l4-m2-sc07",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-BASIC"],
+        "stem": "运行以下代码，输出的结果是？\n```cpp\nint step(int x) {\n    if (x % 2 == 0) return x / 2;\n    return x * 3 + 1;\n}\nint main() {\n    cout << step(step(5));\n}\n```",
+        "options": ["A. 8", "B. 16", "C. 4", "D. 10"],
+        "answer": "A",
+        "explanation": "先算内层 step(5)：奇数得 5*3+1 = 16；再算外层 step(16)：偶数得 16/2 = 8。"
+      },
+      {
+        "id": "l4-m2-sc08",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-PASS"],
+        "stem": "在 C++11 中，以下哪种函数参数传递方式**既不需要在调用时写 `&`，又能直接在函数内修改实参变量**？",
+        "options": ["A. 值传递", "B. 引用传递", "C. 指针传递", "D. 都不行"],
+        "answer": "B",
+        "explanation": "引用传递形参写 int &a，调用直接写 f(x) 即可修改 x 本尊；指针传递调用时需写 f(&x)。"
+      },
+      {
+        "id": "l4-m2-sc09",
+        "score": 2,
+        "kpIds": ["L4-K05-RECURRENCE"],
+        "stem": "在 `2 × 4`（2 行 4 列）的无障碍网格中，机器人从 `(1, 1)` 出发只能向右或向下走，走到 `(2, 4)` 共有多少条不同路径？",
+        "options": ["A. 3", "B. 4", "C. 6", "D. 8"],
+        "answer": "B",
+        "explanation": "第 1 行：1, 1, 1, 1；第 2 行：1, 2, 3, 4（实质是在 4 列中选 1 列向下拐弯），共 4 条！"
+      },
+      {
+        "id": "l4-m2-sc10",
+        "score": 2,
+        "kpIds": ["L4-K06-SORT-ALGO"],
+        "stem": "对序列 `{4, 1, 3, 2}` 执行标准升序**冒泡排序**，一共需要发生多少次相邻元素交换（即逆序对数）？",
+        "options": ["A. 3", "B. 4", "C. 5", "D. 6"],
+        "answer": "B",
+        "explanation": "逆序对为 (4,1)、(4,3)、(4,2)、(3,2)，一共 4 对，冒泡排序每次交换消除 1 个逆序对，故恰好交换 4 次！"
+      },
+      {
+        "id": "l4-m2-sc11",
+        "score": 2,
+        "kpIds": ["L4-K06-SORT-ALGO"],
+        "stem": "对序列 `{5, 3, 4, 2}` 执行升序**选择排序**，完成**第 1 轮**选择并交换后，序列变成？",
+        "options": ["A. 2 3 4 5", "B. 3 4 2 5", "C. 2 5 3 4", "D. 3 5 4 2"],
+        "answer": "A",
+        "explanation": "第 1 轮找出最小值 2（下标 3），直接与下标 0 的 5 交换，序列瞬间变为 {2, 3, 4, 5}！"
+      },
+      {
+        "id": "l4-m2-sc12",
+        "score": 2,
+        "kpIds": ["L4-K06-COMPLEXITY"],
+        "stem": "如果一个数组定义在全局区 `int a[2000][2000];`（每个 `int` 占 4 字节），它大约占用多少内存空间？",
+        "options": ["A. 约 4 MB", "B. 约 16 MB", "C. 约 400 MB", "D. 约 4 KB"],
+        "answer": "B",
+        "explanation": "2000 × 2000 = 4,000,000 个 int，乘以 4 字节约 16,000,000 字节 ≈ 15.3 ~ 16 MB。"
+      },
+      {
+        "id": "l4-m2-sc13",
+        "score": 2,
+        "kpIds": ["L4-K06-COMPLEXITY"],
+        "stem": "以下关于时间复杂度估算的说法，**正确**的是？",
+        "options": [
+          "A. 固定循环 5000 次（与输入规模 n 无关）的时间复杂度是 O(n)",
+          "B. O(n^2) 算法在 n = 100000 时通常能在 1 秒内跑完",
+          "C. 算法的时间复杂度为 O(1) 表示其执行时间不随输入规模 n 增长",
+          "D. 空间复杂度只统计输入数据占用的空间，不计额外辅助数组"
+        ],
+        "answer": "C",
+        "explanation": "固定常数次循环复杂度为 O(1)；O(n^2) 在 n=10^5 时是 10^10 必然超时；空间复杂度重点看辅助空间或总占用随 n 的增长。"
+      },
+      {
+        "id": "l4-m2-sc14",
+        "score": 2,
+        "kpIds": ["L4-K07-FILE"],
+        "stem": "打开一个已有内容的日志文件 `log.txt`，希望保留原有内容并在文件**末尾继续追加**新日志，`freopen` 应选用哪种模式字符串？",
+        "options": ["A. \"r\"", "B. \"w\"", "C. \"a\"", "D. \"d\""],
+        "answer": "C",
+        "explanation": "\"a\"（append）模式在文件末尾追加写入，不会清空原有内容。"
+      },
+      {
+        "id": "l4-m2-sc15",
+        "score": 2,
+        "kpIds": ["L4-K08-EXCEPT"],
+        "stem": "当 `try` 块中抛出了一个 `double` 类型异常，而下面依次写了 `catch (int e)` 和 `catch (...)` 时，程序会？",
+        "options": [
+          "A. 进入 catch (int e)",
+          "B. 跳过 catch (int e)，进入万能兜底 catch (...)",
+          "C. 忽略该异常继续执行 try 块剩余代码",
+          "D. 自动把 double 截断成 int 传给 catch (int e)"
+        ],
+        "answer": "B",
+        "explanation": "异常处理按精确类型匹配（不做普通隐式数值截断），不匹配 int 后落入万能兜底 catch(...)。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l4-m2-tf01",
+        "score": 2,
+        "kpIds": ["L4-K01-PTR"],
+        "stem": "对于 `int x = 5; int *p = &x;`，修改 `*p = 8;` 后，变量 `x` 的值也同步变成了 `8`。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m2-tf02",
+        "score": 2,
+        "kpIds": ["L4-K02-ARR2D"],
+        "stem": "在 `n × m` 网格中检查 4×4 子矩阵时，如果 `n = 3`，循环条件 `for (int r = 0; r <= n - 4; r++)` 不会执行且不会越界。",
+        "answer": true,
+        "explanation": "正确！n - 4 = -1，0 <= -1 为假直接跳过。"
+      },
+      {
+        "id": "l4-m2-tf03",
+        "score": 2,
+        "kpIds": ["L4-K03-STRUCT"],
+        "stem": "在 C++ 中，两个相同类型的结构体变量之间可以直接用 `=` 号互相赋值，把所有成员变量拷贝过去。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m2-tf04",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-BASIC"],
+        "stem": "CCF GESP C++ 四级函数考核范围包含匿名函数（Lambda 表达式）和类的括号运算符重载。",
+        "answer": false,
+        "explanation": "错误！CCF 官方修订明确规定四级函数“不包含匿名函数、类的括号运算符重载”。"
+      },
+      {
+        "id": "l4-m2-tf05",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-PASS"],
+        "stem": "把一个定长一维数组传给函数 `void f(int a[], int n)` 后，在函数内修改 `a[0] = 99;` 会直接改变 `main()` 中原数组的 `a[0]`。",
+        "answer": true,
+        "explanation": "正确！C++ 数组传参实际传递的是首元素指针地址，因此函数内修改数组元素会直接作用于原数组！"
+      },
+      {
+        "id": "l4-m2-tf06",
+        "score": 2,
+        "kpIds": ["L4-K05-RECURRENCE"],
+        "stem": "斐波那契数列第 50 项超过 $10^{10}$，用 `int` 存储会发生溢出，应当使用 `long long`。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m2-tf07",
+        "score": 2,
+        "kpIds": ["L4-K06-SORT-ALGO"],
+        "stem": "标准插入排序在原数组基本有序时效率很高，且属于稳定排序算法。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m2-tf08",
+        "score": 2,
+        "kpIds": ["L4-K06-COMPLEXITY"],
+        "stem": "冒泡排序、选择排序和插入排序都属于原地排序，它们的额外空间复杂度都是 $O(1)$。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m2-tf09",
+        "score": 2,
+        "kpIds": ["L4-K07-FILE"],
+        "stem": "用 `ofstream fout(\"a.txt\");` 写入文件结束后，养成调用 `fout.close();` 关闭文件的习惯是个好做法。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m2-tf10",
+        "score": 2,
+        "kpIds": ["L4-K08-EXCEPT"],
+        "stem": "如果 `try` 代码块中全程没有触发任何 `throw` 异常，那么紧跟在后面的 `catch` 代码块会被自动跳过不执行。",
+        "answer": true,
+        "explanation": "正确！安全气囊只在真正出事故时弹出。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l4-m2-code01",
+        "score": 25,
+        "kpIds": ["L4-K05-RECURRENCE", "L4-K06-COMPLEXITY"],
+        "title": "T1：星际走廊防雷递推步数",
+        "description": "一条长度为 $n$ 格的星际走廊（$2 \\le n \\le 50$），星仔从第 `1` 格出发，每次可以向前走 **1 格** 或跳 **2 格**到达终点第 $n$ 格。\n但是走廊上有若干个坏掉的陷阱格不能踩（输入一行 $n$ 个 `0` 或 `1`，`1` 表示该格是陷阱，`0` 表示安全，保证第 1 格和第 $n$ 格安全）。\n请你用一维递推算出从第 `1` 格走到第 $n$ 格一共有多少种安全走法（如果被连续两个陷阱彻底堵死，输出 `0`）！",
+        "constraintsHint": "递推数组开 long long f[55]！若 trap[i] == 1 则 f[i] = 0；否则 f[i] = f[i - 1] + f[i - 2]！（起点 f[1] = 1，f[2] = (trap[2] ? 0 : 1)）",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint trap[55];\nlong long f[55];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> trap[i];\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "长度 n (<=50) 的 0/1 陷阱数组（1..n），步幅 1 或 2",
+          "T": "输出从第 1 格安全走到第 n 格的方案数（long long）",
+          "A": "f[1] = 1；f[2] = (trap[2] == 1 ? 0 : 1)；for i=3..n: 若 trap[i]==1 则 f[i]=0，否则 f[i]=f[i-1]+f[i-2]",
+          "R": "测 5 / 0 0 1 0 0（1→2→4→5，唯一 1 条！）；测 5 / 0 1 1 0 0（连续俩陷阱堵死 → 0！）"
+        },
+        "samples": [
+          { "input": "5\n0 0 1 0 0", "output": "1" },
+          { "input": "5\n0 1 1 0 0", "output": "0" }
+        ],
+        "hints": [
+          "提示 1：千万别忘了检查第 2 格是不是陷阱：`f[2] = (trap[2] == 1) ? 0 : 1;`！",
+          "提示 2：当 n = 50 且全无陷阱时方案数超过 10^10，必须开 `long long`！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 5 / 0 0 1 0 0 → 1 和堵死样例 5 / 0 1 1 0 0 → 0",
+          "已测试 n = 2（0 0 → 1）边界"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：忘记对陷阱格清零 f[i] = 0" },
+          { "points": 20, "label": "20 分：小样例全过，但忘记处理第 2 格是陷阱或未开 long long" },
+          { "points": 25, "label": "25 分：所有样例、堵死 0 解与 n = 50 大数均满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B4068 [GESP202412 四级] Recamán",
+          "url": "https://www.luogu.com.cn/problem/B4068"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint trap[55];\nlong long f[55];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> trap[i];\n    f[1] = 1;\n    f[2] = (trap[2] == 1) ? 0 : 1;\n    for (int i = 3; i <= n; i++) {\n        if (trap[i] == 1) f[i] = 0;\n        else f[i] = f[i - 1] + f[i - 2];\n    }\n    cout << f[n] << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l4-m2-code02",
+        "score": 25,
+        "kpIds": ["L4-K06-SORT-ALGO", "L4-K04-FUNC-BASIC", "L4-K06-COMPLEXITY"],
+        "title": "T2：田忌赛马升级版（双指针贪心对决）",
+        "description": "挑战 2023 年 12 月 GESP 四级经典真题《田忌赛马》(B3928)！\n你和田忌各自拥有 $N$ 匹战马（$1 \\le N \\le 5 \\times 10^4$），两两速度互不相同。每轮各派一匹马比拼，速度快的赢一局。\n请你算出：无论田忌按什么顺序出马，如果你能巧妙排兵布阵，**最多能赢得多少轮**？\n\n**输入格式**：第 1 行正整数 $N$；第 2 行 $N$ 个整数代表你的马速 $u_i$；第 3 行 $N$ 个整数代表田忌的马速 $v_i$。\n**输出格式**：输出一个整数，表示你最多获胜轮数。",
+        "constraintsHint": "把双方的马都用 std::sort 从小到大排序！用两个指针 i（你的马）、j（田忌当前最慢还没被赢的马）：每次找你手里能赢过 v[j] 的最慢那匹马（若 u[i] > v[j] 则胜场加 1 且 j++，不管赢没赢 i 都往后找下一匹更快的马）！",
+        "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 50005;\nint u[MAXN], v[MAXN];\n\nint main() {\n    int N = 0;\n    cin >> N;\n    for (int i = 0; i < N; i++) cin >> u[i];\n    for (int i = 0; i < N; i++) cin >> v[i];\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "双方各 N 匹战马速度（N <= 50000，两两不同）",
+          "T": "输出你最多能赢的轮数",
+          "A": "双方升序 sort；指针 j = 0 指向田忌最慢马，枚举你的每匹马 u[i]：若 u[i] > v[j] 则 win++ 且 j++",
+          "R": "测 3 / 1 3 5 / 2 4 6（用 3 赢 2、5 赢 4、1 输 6 → 赢 2 轮！）"
+        },
+        "samples": [
+          { "input": "3\n1 3 5\n2 4 6", "output": "2" }
+        ],
+        "hints": [
+          "提示 1：因为 u[i] 是从小到大排的，如果 u[i] 连田忌最慢的 v[j] 都赢不了，那它一匹也赢不了，直接拿去当炮灰消耗田忌最快的马就行（直接跳过 i++，留着 v[j] 给后面更快的 u[i+1] 去赢！）！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 3 / 1 3 5 / 2 4 6 → 2",
+          "已测试全胜与全败边界，算法为 O(N log N) 不超时"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：只是按排序后一对一硬比 u[i] > v[i]，拿了田忌赛马的 0 分陷阱" },
+          { "points": 20, "label": "20 分：双指针逻辑正确，但用了冒泡排序在 N=50000 时超时" },
+          { "points": 25, "label": "25 分：std::sort + 双指针 O(N log N) 优雅满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "真题直达：洛谷 B3928 [GESP202312 四级] 田忌赛马",
+          "url": "https://www.luogu.com.cn/problem/B3928"
+        },
+        "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 50005;\nint u[MAXN], v[MAXN];\n\nint main() {\n    int N = 0;\n    cin >> N;\n    for (int i = 0; i < N; i++) cin >> u[i];\n    for (int i = 0; i < N; i++) cin >> v[i];\n    sort(u, u + N);\n    sort(v, v + N);\n    int j = 0, wins = 0;\n    for (int i = 0; i < N; i++) {\n        if (u[i] > v[j]) {\n            wins++;\n            j++;\n        }\n    }\n    cout << wins << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

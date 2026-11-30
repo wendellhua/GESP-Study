@@ -1,0 +1,87 @@
+{
+  "lessonId": "l2-10-matrix-patterns",
+  "objectiveQuestions": [
+    {
+      "id": "l2-10-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "在一个 $n \\times n$ 的方阵中（行号 `i` 和列号 `j` 均从 `1` 到 `n`），下列哪个条件准确表示**副对角线**（从右上角到左下角）上的格子？",
+      "options": ["A. i == j", "B. i + j == n", "C. i + j == n + 1", "D. i - j == 1"],
+      "answer": "C",
+      "explanation": "代入 n = 5 验证：右上角 (1,5) 满足 1+5=6，中心 (3,3) 满足 3+3=6，左下角 (5,1) 满足 5+1=6，即 i + j == n + 1。"
+    },
+    {
+      "id": "l2-10-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "当奇数 $n = 7$ 且行号从 `1` 开始数时，正中间那一行的行号 `(n + 1) / 2` 等于？",
+      "options": ["A. 3", "B. 4", "C. 5", "D. 3.5"],
+      "answer": "B",
+      "explanation": "(7 + 1) / 2 = 4，第 4 行上面有 1,2,3 共 3 行，下面有 5,6,7 共 3 行，正好在正中间。"
+    },
+    {
+      "id": "l2-10-q3",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "如果要画一个 $n \\times n$ 的 **N 字矩阵**（第 1 列、第 $n$ 列和左上到右下主对角线为 `+`，其余为 `-`），当 `1 <= i, j <= n` 时，输出 `+` 的条件应该是？",
+      "options": [
+        "A. j == 1 || j == n || i == j",
+        "B. i == 1 || i == n || i == j",
+        "C. j == 1 && j == n && i == j",
+        "D. j == 1 || j == n || i + j == n + 1"
+      ],
+      "answer": "A",
+      "explanation": "第 1 列 j==1、最后一列 j==n、主对角线 i==j，三者满足其一即可（逻辑或 ||）。"
+    },
+    {
+      "id": "l2-10-q4",
+      "type": "trueFalse",
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "在画 H 字矩阵（左右两列是 `|`，中间一行非边界处是 `-`）时，如果把 `if (i == mid) cout << '-';` 写在 `else if (j == 1 || j == n) cout << '|';` 的前面，结果仍然完全正确。",
+      "answer": false,
+      "explanation": "错误！如果先判断 i == mid，那么中间行最左 (mid, 1) 和最右 (mid, n) 会被错误打成 '-' 而不是 '|'！"
+    },
+    {
+      "id": "l2-10-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "当行号 `i` 和列号 `j` 从 `1` 到 `n` 时，X 字矩阵输出 `+` 的条件是 `i == j || ____ == n + 1`（填写 3 个字符的算式，不含空格）",
+      "answer": "i+j",
+      "explanation": "X 字由主对角线 i == j 和副对角线 i + j == n + 1 组成。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-10-code-1",
+      "tier": "required",
+      "title": "真题演练：小杨的 X 字矩阵",
+      "kpIds": ["L2-K07-PATTERN", "L2-K07-NEST-LOOP"],
+      "description": "输入一个正奇数 $n$（$3 \\le n \\le 49$），请你构造一个 $n \\times n$ 的 **X 字矩阵**：两条对角线上的字符都是半角加号 `+`，其余所有位置都是半角减号 `-`。",
+      "constraintsHint": "行号 i 和列号 j 均从 1 到 n，满足 i == j || i + j == n + 1 就输出 '+'，否则输出 '-'！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            \n        }\n        cout << endl;\n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "奇数 n (3 <= n <= 49)",
+        "T": "输出 n×n 的 X 字矩阵（对角线 '+'，背景 '-'）",
+        "A": "双层循环 1..n，if (i == j || i + j == n + 1) 输出 '+'，else 输出 '-'",
+        "R": "测 n = 5，核验第 1 行 +---+，第 3 行 --+--，第 5 行 +---+"
+      },
+      "samples": [
+        { "input": "5", "output": "+---+\n-+-+-\n--+--\n-+-+-\n+---+" }
+      ],
+      "hints": [
+        "提示 1：主对角线是 `i == j`，副对角线是 `i + j == n + 1`。",
+        "提示 2：千万别在字符之间多输出空格！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 n = 5 样例，形状完全对称",
+        "已测试最小奇数 n = 3"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B3865 X字 / B3924 H字 / B3955 日字 / B4037 N字",
+        "url": "https://www.luogu.com.cn/problem/B3865"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (i == j || i + j == n + 1) cout << '+';\n            else cout << '-';\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

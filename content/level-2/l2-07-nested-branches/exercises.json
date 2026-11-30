@@ -1,0 +1,83 @@
+{
+  "lessonId": "l2-07-nested-branches",
+  "objectiveQuestions": [
+    {
+      "id": "l2-07-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "运行下面这段没有花括号的代码，屏幕上输出的是？\n```cpp\nint a = 0, b = 2;\nif (a == 1)\n    if (b == 2)\n        cout << \"A\";\nelse\n    cout << \"B\";\n```",
+      "options": ["A. A", "B. B", "C. AB", "D. 什么都不输出"],
+      "answer": "D",
+      "explanation": "else 按就近原则与内层的 if (b == 2) 配对！因为外层 a == 1 为假，整个内层 if-else 都不执行，什么都不输出。"
+    },
+    {
+      "id": "l2-07-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "运行以下代码后，屏幕输出结果是？\n```cpp\nint x = 15;\nif (x > 10) {\n    if (x % 3 == 0) cout << \"1\";\n    if (x % 5 == 0) cout << \"2\";\n} else {\n    cout << \"3\";\n}\n```",
+      "options": ["A. 1", "B. 2", "C. 12", "D. 123"],
+      "answer": "C",
+      "explanation": "15 > 10 进入外层 if；内部是两条并列独立的 if，15 既是 3 的倍数又是 5 的倍数，所以两条都成立，依次输出 12。"
+    },
+    {
+      "id": "l2-07-q3",
+      "type": "trueFalse",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "在 C++ 中，`if` 语句内部可以嵌套 `switch` 语句，`switch` 的 `case` 分支内部也可以嵌套 `if` 语句。",
+      "answer": true,
+      "explanation": "正确！if 和 switch 之间可以自由多层相互嵌套。"
+    },
+    {
+      "id": "l2-07-q4",
+      "type": "singleChoice",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "下面哪组三条线段长度**不能**构成三角形？",
+      "options": ["A. 3, 4, 5", "B. 5, 5, 5", "C. 2, 3, 5", "D. 4, 4, 7"],
+      "answer": "C",
+      "explanation": "构成三角形必须满足任意两边之和严格大于第三边，2 + 3 = 5 并不大于 5，无法围成三角形。"
+    },
+    {
+      "id": "l2-07-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "在无花括号的嵌套 `if` 中，`else` 总是与它上方距离最____的未配对 `if` 配对（填写 1 个汉字）",
+      "answer": "近",
+      "explanation": "悬空 else 遵循“就近配对原则”。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-07-code-1",
+      "tier": "required",
+      "title": "星际乐园双维票价计算器",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "description": "齿轮逻辑谷乐园同时按**是否周末**（`isWeekend`：`1` 表示周末，`0` 表示工作日）和**身高 `h`**（整数厘米）收费：\n- **工作日（`0`）**：`h < 120` 免费（`0` 元）；`120 <= h <= 150` 收 `40` 元；`h > 150` 收 `80` 元。\n- **周末（`1`）**：`h < 120` 免费（`0` 元）；`120 <= h <= 150` 收 `50` 元；`h > 150` 收 `100` 元。\n\n输入两个整数 `isWeekend` 和 `h`，输出应付票价。",
+      "constraintsHint": "外层按 isWeekend == 0 / 1 分两路，内层各自按身高切 3 块不重不漏的蛋糕！别忘了给每层都写齐花括号 {}！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int isWeekend = 0, h = 0;\n    cin >> isWeekend >> h;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "是否周末标记 isWeekend (0/1) 与身高 h",
+        "T": "输出对应整数票价",
+        "A": "外层 if (isWeekend == 0) ... else ...；内层各自 if (h < 120) / else if (h <= 150) / else",
+        "R": "测 0 120 → 40；测 1 150 → 50；测 1 151 → 100"
+      },
+      "samples": [
+        { "input": "0 120", "output": "40" },
+        { "input": "1 160", "output": "100" }
+      ],
+      "hints": [
+        "提示 1：也可以先统一判断 `if (h < 120) cout << 0;`，剩下的再按工作日/周末细化，逻辑更短！",
+        "提示 2：务必测试 h = 120 和 h = 150 两个临界点。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 0 120 → 40、1 160 → 100、1 119 → 0",
+        "每层嵌套都规范书写了花括号并对齐缩进"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战：洛谷 B3845 [GESP样题 二级] 勾股数",
+        "url": "https://www.luogu.com.cn/problem/B3845"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int isWeekend = 0, h = 0;\n    cin >> isWeekend >> h;\n    int price = 0;\n    if (h < 120) {\n        price = 0;\n    } else if (isWeekend == 0) {\n        price = (h <= 150) ? 40 : 80;\n    } else {\n        price = (h <= 150) ? 50 : 100;\n    }\n    cout << price << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-13-hash-string",
+  "objectiveQuestions": [
+    {
+      "id": "l7-13-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "abc 与 cba 的关系是？",
+      "options": [
+        "A. 完全相同",
+        "B. 异位词",
+        "C. 长度不同",
+        "D. 没有公共字母"
+      ],
+      "answer": "B",
+      "explanation": "字母次数相同而位置不同。"
+    },
+    {
+      "id": "l7-13-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "判断小写字母异位词，计数数组长度至少是？",
+      "options": [
+        "A. 2",
+        "B. 10",
+        "C. 26",
+        "D. 128"
+      ],
+      "answer": "C",
+      "explanation": "26 个小写字母各需要一个计数位。"
+    },
+    {
+      "id": "l7-13-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "两串长度不同时仍可能是异位词。",
+      "answer": false,
+      "explanation": "异位词包含的字符次数必须完全相同。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "abc cba",
+          "output": "YES"
+        }
+      ],
+      "hints": [
+        "提示：ab 与 a 应输出 NO。"
+      ],
+      "selfCheckChecklist": [
+        "abc cba 输出 YES",
+        "ab a 输出 NO"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-13-code-1",
+      "title": "星章异位词判断",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "description": "输入两串小写字母，若互为异位词输出 YES，否则输出 NO。",
+      "constraintsHint": "先比长度，再用 26 个计数器抵消。",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两串字母",
+        "T": "判断异位词",
+        "A": "计数抵消",
+        "R": "样例输出 YES"
+      },
+      "sample": {
+        "input": "abc cba",
+        "output": "YES"
+      },
+      "checks": [
+        "abc cba 输出 YES",
+        "ab a 输出 NO"
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    int count[26] = {};\n    if (a.size() != b.size()) {\n        cout << \"NO\\n\";\n        return 0;\n    }\n    for (char ch : a) count[ch - 'a']++;\n    for (char ch : b) count[ch - 'a']--;\n    for (int i = 0; i < 26; i++) if (count[i] != 0) {\n        cout << \"NO\\n\";\n        return 0;\n    }\n    cout << \"YES\\n\";\n    return 0;\n}"
+    }
+  ]
+}

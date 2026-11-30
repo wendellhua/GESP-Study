@@ -1,0 +1,72 @@
+{
+  "lessonId": "l4-14-file-io",
+  "objectiveQuestions": [
+    {
+      "id": "l4-14-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "想把标准输入重定向为从当前目录的 `test.in` 文件读取数据，正确的 `freopen` 语句是？",
+      "options": [
+        "A. freopen(\"test.in\", \"w\", stdin);",
+        "B. freopen(\"test.in\", \"r\", stdin);",
+        "C. freopen(\"test.in\", \"r\", stdout);",
+        "D. freopen(\"test.in\", \"a\", stdout);"
+      ],
+      "answer": "B",
+      "explanation": "读取输入文件使用只读模式 \"r\" 搭配标准输入流 stdin。"
+    },
+    {
+      "id": "l4-14-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "在 C++ 的 `<fstream>` 头文件里，专门用于向文件**写入数据**的文件流类型是？",
+      "options": ["A. ifstream", "B. ofstream", "C. iostream", "D. cstdio"],
+      "answer": "B",
+      "explanation": "ifstream（input file stream）用于读文件，ofstream（output file stream）用于写文件，fstream 可同时读写。"
+    },
+    {
+      "id": "l4-14-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "使用 `freopen(\"out.txt\", \"w\", stdout);` 打开一个已经存在的 `out.txt` 文件时，新写入的内容会自动清空并覆盖原文件中的旧内容。",
+      "answer": true,
+      "explanation": "正确！\"w\" 是截断覆盖写模式；若希望保留原内容并在末尾续写，应使用追加模式 \"a\"。"
+    },
+    {
+      "id": "l4-14-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "使用 `ifstream`、`ofstream` 和 `fstream` 时，程序顶部需要引入的 C++ 标准头文件是 `#include <____>`（填写 7 个小写字母）",
+      "answer": "fstream",
+      "explanation": "C++ 文件流全部定义在 <fstream> 头文件中。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-14-code-1",
+      "tier": "required",
+      "title": "档案室实战：用 ofstream 生成班级成绩单文件",
+      "kpIds": ["L4-K07-FILE"],
+      "description": "请你使用 `<fstream>` 中的 `ifstream` 从本地文本文件 `scores.in` 中读入 $n$（$1 \\le n \\le 100$）个整数成绩，统计及格人数（$\\ge 60$）和平均分（保留 2 位小数），并用 `ofstream`（或 `freopen` + `printf`）写入到 `report.out` 文件中！",
+      "constraintsHint": "请先在代码同级目录手工创建一个 scores.in 文件（如写入 4 和 55 70 85 90），运行后打开生成的 report.out 核验结果！",
+      "templateCode": "#include <iostream>\n#include <cstdio>\nusing namespace std;\n\nint main() {\n    freopen(\"scores.in\", \"r\", stdin);\n    freopen(\"report.out\", \"w\", stdout);\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "本地输入文件 scores.in（含 n 与 n 个整数成绩）",
+        "T": "向 report.out 输出两行：及格人数 与 保留 2 位小数的平均分",
+        "A": "freopen 接管 stdin/stdout，循环累加总分并统计 >=60 的人数，printf(\"%.2lf\\n\", ...) 输出",
+        "R": "自建 scores.in 放入 4 / 55 70 85 90，运行后双击打开 report.out 检查内容是否为 3 和 75.00"
+      },
+      "samples": [
+        { "input": "4\n55 70 85 90", "output": "3\n75.00" }
+      ],
+      "hints": [
+        "提示 1：Windows 记事本另存为 `scores.in` 时，把“保存类型”选为“所有文件(*.*)”以免变成 `scores.in.txt`！"
+      ],
+      "selfCheckChecklist": [
+        "已在代码同目录下创建了 scores.in 并确认扩展名无 .txt",
+        "按 F11 运行后打开自动生成的 report.out，核验内容为 3 和 75.00"
+      ],
+      "referenceCode": "#include <iostream>\n#include <cstdio>\nusing namespace std;\n\nint main() {\n    freopen(\"scores.in\", \"r\", stdin);\n    freopen(\"report.out\", \"w\", stdout);\n    int n = 0;\n    if (cin >> n) {\n        int passCnt = 0;\n        long long sum = 0;\n        for (int i = 0; i < n; i++) {\n            int x = 0;\n            cin >> x;\n            sum += x;\n            if (x >= 60) passCnt++;\n        }\n        printf(\"%d\\n%.2lf\\n\", passCnt, 1.0 * sum / n);\n    }\n    fclose(stdin);\n    fclose(stdout);\n    return 0;\n}"
+    }
+  ]
+}

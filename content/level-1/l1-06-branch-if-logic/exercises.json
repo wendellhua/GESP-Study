@@ -1,0 +1,128 @@
+{
+  "lessonId": "l1-06-branch-if-logic",
+  "objectiveQuestions": [
+    {
+      "id": "l1-06-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K06-REL", "L1-K06-LOGIC"],
+      "stem": "在 C++ 中，要判断整数 `x` 满足“大于等于 60 且小于等于 100”，下列写法完全正确的是？",
+      "options": [
+        "A. 60 <= x <= 100",
+        "B. x >= 60 || x <= 100",
+        "C. x >= 60 && x <= 100",
+        "D. x > 60 && x < 100"
+      ],
+      "answer": "C",
+      "explanation": "A 是常见连写错误；B 用了“或者 ||”，任何数都成立；D 漏掉了等于 60 和 100 的临界值；只有 C 准确表示闭区间 [60, 100]。"
+    },
+    {
+      "id": "l1-06-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-IF", "L1-K06-REL"],
+      "stem": "运行下面这段代码，输出结果是？\n```cpp\nint x = 5;\nif (x > 10);\n{\n    cout << \"OK\";\n}\n```",
+      "options": ["A. 什么都不输出", "B. OK", "C. 编译报错", "D. 5"],
+      "answer": "B",
+      "explanation": "if (x > 10); 后面多了一个分号，表示条件成立时执行“空语句”；后面的 { cout << \"OK\"; } 变成普通代码块，无论如何都会输出 OK！"
+    },
+    {
+      "id": "l1-06-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K06-LOGIC"],
+      "stem": "如果 `a = 3, b = 5`，那么逻辑表达式 `(a > 4) || (b == 5)` 的值为真（`true`）。",
+      "answer": true,
+      "explanation": "正确！||（逻辑或）只要两边至少有一个为真，整体就是真。虽然 a > 4 为假，但 b == 5 为真，所以整个表达式为真。"
+    },
+    {
+      "id": "l1-06-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K03-BRANCH", "L1-K04-IF"],
+      "stem": "在 `if (a == 10)` 中，如果粗心写成了 `if (a = 10)`，会发生什么？",
+      "options": [
+        "A. 一定会编译报错",
+        "B. 把 10 赋值给 a，且条件永远判为真",
+        "C. 依然正确判断 a 是否等于 10",
+        "D. 条件永远判为假"
+      ],
+      "answer": "B",
+      "explanation": "单个等号 = 是赋值运算符，会先将 10 存入 a，赋值表达式的结果为 10（非零即真），导致分支永远被执行。"
+    },
+    {
+      "id": "l1-06-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K06-LOGIC"],
+      "stem": "判断整数 `n` 既能被 3 整除、又能被 5 整除：`if (n % 3 == 0 ____ n % 5 == 0)`（请填写 2 个字符的逻辑运算符）",
+      "answer": "&&",
+      "explanation": "“既……又……”表示两个条件必须同时成立，使用逻辑与运算符 &&。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-06-code-1",
+      "tier": "required",
+      "title": "星际包裹阶梯运费",
+      "kpIds": ["L1-K03-BRANCH", "L1-K04-IF", "L1-K06-REL"],
+      "description": "星际快递站按包裹重量 $w$（正整数，单位：千克）收费：\n- 如果 $w \\le 5$：收费 10 元；\n- 如果 $6 \\le w \\le 10$：收费 20 元；\n- 如果 $w > 10$：基础费 20 元，超出 10 千克的部分每千克加收 3 元。\n\n输入一个正整数 $w$（$1 \\le w \\le 1000$），输出应付运费（单位：元）。",
+      "constraintsHint": "请用「切蛋糕法则」重点检查 w = 5 和 w = 10 这两个临界点是否不重不漏！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int w = 0;\n    cin >> w;\n    // 请用 if - else if - else 完成阶梯计算\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数包裹重量 w（1 <= w <= 1000）",
+        "T": "输出一个整数，表示总运费",
+        "A": "分成 3 块不重不漏区间：w <= 5 → 10；w <= 10 → 20；其余 → 20 + (w - 10) * 3",
+        "R": "务必测试临界值 w = 5（应为 10）、w = 6（应为 20）、w = 10（应为 20）、w = 12（应为 26）"
+      },
+      "samples": [
+        { "input": "5", "output": "10" },
+        { "input": "12", "output": "26" }
+      ],
+      "hints": [
+        "提示 1：因为使用了 else if，当第一个 if (w <= 5) 不成立时，进入 else if 时就已经自动保证 w >= 6 啦。",
+        "提示 2：超过 10 千克时，超重部分是 (w - 10)，所以总价是 20 + (w - 10) * 3。",
+        "提示 3：记得把最终算出的 price 用 cout 输出。"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 w = 5（输出 10）和 w = 12（输出 26）",
+        "已单独验证临界值 w = 6 和 w = 10（均输出 20）",
+        "检查了 if 括号后面没有多写分号"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B3863 [GESP202309 一级] 买文具",
+        "url": "https://www.luogu.com.cn/problem/B3863"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int w = 0;\n    cin >> w;\n    int fee = 0;\n    if (w <= 5) {\n        fee = 10;\n    } else if (w <= 10) {\n        fee = 20;\n    } else {\n        fee = 20 + (w - 10) * 3;\n    }\n    cout << fee << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-06-code-2",
+      "tier": "challenge",
+      "title": "温度警报与格式输出联动",
+      "kpIds": ["L1-K04-IF", "L1-K04-IO-C", "L1-K07-FLOAT"],
+      "description": "挑战真实的 2024 年 12 月 CCF GESP 一级真题！读入开尔文温度 $K$，换算为摄氏温度 $C = K - 273.15$ 和华氏温度 $F = C \\times 1.8 + 32$；若 $F > 212$ 输出 `Temperature is too high!`，否则输出保留 2 位小数的 $C$ 和 $F$。",
+      "constraintsHint": "完美联动 L1-05 的 printf(\"%.2lf %.2lf\\n\", c, f) 与本课的 if-else 双分支！",
+      "templateCode": "#include <iostream>\n#include <cstdio>\nusing namespace std;\n\nint main() {\n    double k = 0;\n    cin >> k;\n    // 计算 c 与 f，再做 if-else 判断\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "实数开尔文温度 K（用 double 存储）",
+        "T": "若 F > 212 输出指定警报字符串，否则保留两位小数输出 C 和 F",
+        "A": "先算 c = k - 273.15 和 f = c * 1.8 + 32，再 if (f > 212) 分流",
+        "R": "注意警报句子末尾有英文感叹号 !，保留小数必须用 printf(\"%.2lf\")"
+      },
+      "samples": [
+        { "input": "300.0", "output": "26.85 80.33" },
+        { "input": "400.0", "output": "Temperature is too high!" }
+      ],
+      "hints": [
+        "提示 1：一定要用 double 存 k、c、f，不要用 int。",
+        "提示 2：判断条件是严格大于 212（f > 212），刚好等于 212 时输出温度值。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 300.0 和 400.0 两组样例",
+        "核对警报英文拼写 Temperature is too high! 分毫不差"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B4062 [GESP202412 一级] 温度转换",
+        "url": "https://www.luogu.com.cn/problem/B4062"
+      },
+      "referenceCode": "#include <iostream>\n#include <cstdio>\nusing namespace std;\n\nint main() {\n    double k = 0;\n    cin >> k;\n    double c = k - 273.15;\n    double f = c * 1.8 + 32.0;\n    if (f > 212.0) {\n        cout << \"Temperature is too high!\" << endl;\n    } else {\n        printf(\"%.2lf %.2lf\\n\", c, f);\n    }\n    return 0;\n}"
+    }
+  ]
+}

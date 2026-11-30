@@ -1,0 +1,74 @@
+{
+  "lessonId": "l4-06-array2d-submatrix",
+  "objectiveQuestions": [
+    {
+      "id": "l4-06-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "在 $n$ 行 $m$ 列的网格（下标从 `0` 开始）中枚举所有 `3 × 3` 子正方形的左上角坐标 `(r, c)`，为了不越界，`r` 和 `c` 的最大合法取值分别是？",
+      "options": [
+        "A. r <= n - 2 且 c <= m - 2",
+        "B. r <= n - 3 且 c <= m - 3",
+        "C. r <= n - 1 且 c <= m - 1",
+        "D. r <= n 且 c <= m"
+      ],
+      "answer": "B",
+      "explanation": "右下角坐标是 (r + 2, c + 2)，必须满足 r + 2 <= n - 1 即 r <= n - 3，同理 c <= m - 3。"
+    },
+    {
+      "id": "l4-06-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "如果网格某行输入是没有空格的 `01100`，下列读入方式最不容易出错的是？",
+      "options": [
+        "A. 存入 string grid[105]，每行执行 cin >> grid[i];",
+        "B. 定义 int g[105][105]，直接用 cin >> g[i][j] 逐格读",
+        "C. 用 double 读入整行",
+        "D. 用 bool 一次读入 5 位"
+      ],
+      "answer": "A",
+      "explanation": "因为数字之间没有空格，cin >> int 会把 01100 整串当成一个整数 1100 读掉！存进 string 数组最稳妥。"
+    },
+    {
+      "id": "l4-06-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "使用方向数组遍历 `(r, c)` 的上下左右邻居 `(nr, nc)` 时，必须先检查 `nr >= 0 && nr < n && nc >= 0 && nc < m`，再访问 `grid[nr][nc]`。",
+      "answer": true,
+      "explanation": "正确！必须先校验边界再访问数组，否则在网格边缘会产生越界访问。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-06-code-1",
+      "tier": "required",
+      "title": "迷你扫雷：统计每个安全格周围的雷数",
+      "kpIds": ["L4-K02-ARR2D", "L4-K04-FUNC-BASIC"],
+      "description": "输入 $n$ 行 $m$ 列的扫雷地图（$1 \\le n, m \\le 50$），每个格子是 `'*'`（地雷）或 `'?'`（安全格）。\n请你对每个安全格 `'?'`，用**八方向数组**统计它周围 8 个相邻格子中一共有多少颗地雷 `'*'`，并输出替换后的完整地图（地雷格依然输出 `'*'`，安全格输出对应的数字 `0~8`）！",
+      "constraintsHint": "定义 8 方向数组 dr[8] = {-1,-1,-1,0,0,1,1,1} 与 dc[8] = {-1,0,1,-1,1,-1,0,1}，对每个 '?' 枚举 8 个方向检查不越界且为 '*' 就 cnt++！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nconst int MAXN = 55;\nconst int dr[8] = {-1, -1, -1, 0, 0, 1, 1, 1};\nconst int dc[8] = {-1, 0, 1, -1, 1, -1, 0, 1};\nstring g[MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n × m 字符网格（'*' 为雷，'?' 为安全格）",
+        "T": "输出同样大小的扫雷数字地图",
+        "A": "若 g[r][c] == '*' 直接输出 '*'；否则用 8 方向数组统计不越界且为 '*' 的邻居数输出",
+        "R": "测 3 3 / *?? / ??? / ?*? → *10 / 221 / 1*1"
+      },
+      "samples": [
+        { "input": "3 3\n*??\n???\n?*?", "output": "*10\n221\n1*1" }
+      ],
+      "hints": [
+        "提示 1：封装一个小函数 `int countMines(int r, int c, int n, int m)`，代码会超级整洁！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3×3 样例（*10 / 221 / 1*1）",
+        "已测 1×1 地图边界（单个 * 或单个 ? → 0）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4040 [GESP202409 四级] 黑白方块",
+        "url": "https://www.luogu.com.cn/problem/B4040"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nconst int MAXN = 55;\nconst int dr[8] = {-1, -1, -1, 0, 0, 1, 1, 1};\nconst int dc[8] = {-1, 0, 1, -1, 1, -1, 0, 1};\nstring g[MAXN];\n\nint countMines(int r, int c, int n, int m) {\n    int cnt = 0;\n    for (int d = 0; d < 8; d++) {\n        int nr = r + dr[d], nc = c + dc[d];\n        if (nr >= 0 && nr < n && nc >= 0 && nc < m && g[nr][nc] == '*') cnt++;\n    }\n    return cnt;\n}\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (g[i][j] == '*') cout << '*';\n            else cout << countMines(i, j, n, m);\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

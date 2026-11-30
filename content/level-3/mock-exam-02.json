@@ -1,0 +1,310 @@
+{
+  "examId": "l3-mock-02",
+  "level": 3,
+  "title": "GESP C++ 三级全真模拟卷（第二套 · 考前冲刺卷）",
+  "subtitle": "与第一套零重复！强化补码逆推、位运算应用、一维数组与枚举模拟实战",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l3-m2-sc01",
+        "score": 2,
+        "kpIds": ["L3-K01-ENCODE"],
+        "stem": "已知一个 8 位有符号整数的**原码**是 `10010100`，它的**反码**是？",
+        "options": ["A. 01101011", "B. 11101011", "C. 11101100", "D. 10010100"],
+        "answer": "B",
+        "explanation": "求负数反码时，最左符号位 1 绝对不动，其余 7 位 0010100 取反得 1101011，合起来为 11101011。"
+      },
+      {
+        "id": "l3-m2-sc02",
+        "score": 2,
+        "kpIds": ["L3-K01-ENCODE"],
+        "stem": "已知一个 8 位有符号整数的**补码**为 `11111100`，它对应的十进制数值是？",
+        "options": ["A. -3", "B. -4", "C. -5", "D. -124"],
+        "answer": "B",
+        "explanation": "补码 11111100 符号位不变取反得 10000011，再加 1 得原码 10000100，即 -4。"
+      },
+      {
+        "id": "l3-m2-sc03",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "下列四个不同进制的数中，数值**最大**的是？",
+        "options": ["A. (11010)_2", "B. (31)_8", "C. (27)_10", "D. (1C)_16"],
+        "answer": "D",
+        "explanation": "全转十进制比较：A=16+8+2=26；B=24+1=25；C=27；D=16+12=28，最大的是 D！"
+      },
+      {
+        "id": "l3-m2-sc04",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "将八进制数 `(72)_8` 转换为**二进制**，结果是？",
+        "options": ["A. 111010", "B. 111100", "C. 110010", "D. 101010"],
+        "answer": "A",
+        "explanation": "每位八进制直接展开成 3 位二进制：7=(111)_2，2=(010)_2，拼起来为 111010。"
+      },
+      {
+        "id": "l3-m2-sc05",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "执行以下代码后，`a` 和 `b` 的值分别是？\n```cpp\nint a = 5, b = 9;\na = a ^ b;\nb = a ^ b;\na = a ^ b;\n```",
+        "options": ["A. 5 9", "B. 9 5", "C. 0 0", "D. 12 12"],
+        "answer": "B",
+        "explanation": "经典异或三步原地交换！最终 a 和 b 互换为 9 和 5。"
+      },
+      {
+        "id": "l3-m2-sc06",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "在 32 位补码环境下，表达式 `~(-1)` 的结果是？",
+        "options": ["A. 0", "B. 1", "C. -2", "D. 255"],
+        "answer": "A",
+        "explanation": "-1 的补码全为 1，按位取反后全为 0，即 0（也符合 ~x = -(x+1) = -(-1+1) = 0）。"
+      },
+      {
+        "id": "l3-m2-sc07",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "对于非负整数 `x`，想快速计算 $x \\times 8$（不溢出），以下位运算写法正确的是？",
+        "options": ["A. x << 8", "B. x << 3", "C. x >> 3", "D. x | 8"],
+        "answer": "B",
+        "explanation": "因为 8 = 2^3，左移 3 位（x << 3）恰好等价于乘以 8。"
+      },
+      {
+        "id": "l3-m2-sc08",
+        "score": 2,
+        "kpIds": ["L3-K04-DESC"],
+        "stem": "如果一段程序陷入了死循环永远停不下来，它违背了算法的哪一项基本特征？",
+        "options": ["A. 有穷性", "B. 确定性", "C. 输入性", "D. 趣味性"],
+        "answer": "A",
+        "explanation": "算法必须在有限步骤内终止，死循环违背了有穷性。"
+      },
+      {
+        "id": "l3-m2-sc09",
+        "score": 2,
+        "kpIds": ["L3-K04-ENUM"],
+        "stem": "从 `1` 到 `100` 中用枚举法寻找同时是 3 和 7 的倍数的个数，共找到几个？",
+        "options": ["A. 3", "B. 4", "C. 5", "D. 6"],
+        "answer": "B",
+        "explanation": "即 21 的倍数：21, 42, 63, 84，一共 4 个。"
+      },
+      {
+        "id": "l3-m2-sc10",
+        "score": 2,
+        "kpIds": ["L3-K04-SIM"],
+        "stem": "某水箱容积上限为 `50` 升，初始 `30` 升。依次执行操作 `+25`、`-60`、`+15`（满则溢出封顶 50，空则封底 0），最终水箱里有几升水？",
+        "options": ["A. 10", "B. 15", "C. 20", "D. 50"],
+        "answer": "B",
+        "explanation": "30+25=55 封顶 50；50-60=-10 封底 0；0+15 = 15 升。"
+      },
+      {
+        "id": "l3-m2-sc11",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-BASIC"],
+        "stem": "在全局区定义一个长度为 1005 的整型数组 `int arr[1005];`，程序启动时 `arr[500]` 的默认值是？",
+        "options": ["A. 0", "B. 1", "C. -1", "D. 未定义随机数"],
+        "answer": "A",
+        "explanation": "全局数组在程序启动前会自动全部清零，因此 arr[500] 必为 0。"
+      },
+      {
+        "id": "l3-m2-sc12",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-APP"],
+        "stem": "执行以下代码后，`a[1]` 和 `a[3]` 分别是？\n```cpp\nint a[5] = {10, 20, 30, 40, 50};\nfor (int i = 0; i < 5 / 2; i++) swap(a[i], a[4 - i]);\n```",
+        "options": ["A. 20 和 40", "B. 40 和 20", "C. 50 和 10", "D. 30 和 30"],
+        "answer": "B",
+        "explanation": "原地首尾反转后数组变为 {50, 40, 30, 20, 10}，因此 a[1] = 40, a[3] = 20。"
+      },
+      {
+        "id": "l3-m2-sc13",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-BASIC"],
+        "stem": "已知 `string a = \"apple\", b = \"banana\";`，表达式 `a < b` 的值是？",
+        "options": ["A. true（1）", "B. false（0）", "C. 编译报错", "D. -1"],
+        "answer": "A",
+        "explanation": "string 按字典序（逐位比较 ASCII 码）比较，首字母 'a' < 'b'，故 a < b 为 true。"
+      },
+      {
+        "id": "l3-m2-sc14",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-FUNC"],
+        "stem": "执行以下代码后，`s` 的值是？\n```cpp\nstring s = \"cat_dog\";\ns.replace(4, 3, \"bird\");\n```",
+        "options": ["A. cat_bird", "B. bird_dog", "C. cat_birddog", "D. cat_bir"],
+        "answer": "A",
+        "explanation": "从下标 4 开始把长度为 3 的 \"dog\" 替换成 \"bird\"，得到 \"cat_bird\"。"
+      },
+      {
+        "id": "l3-m2-sc15",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-FUNC"],
+        "stem": "对 `string s = \"123456\";`，执行 `cout << s.substr(3);`（省略第二个参数）将输出？",
+        "options": ["A. 123", "B. 3456", "C. 456", "D. 4"],
+        "answer": "C",
+        "explanation": "下标 3 对应字符 '4'，省略第二个长度参数时默认一直截取到字符串末尾，输出 \"456\"。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l3-m2-tf01",
+        "score": 2,
+        "kpIds": ["L3-K01-ENCODE"],
+        "stem": "在 8 位补码表示中，数字 `0` 只有唯一的编码 `00000000`。",
+        "answer": true,
+        "explanation": "正确！补码消灭了 +0 和 -0 两种重复编码。"
+      },
+      {
+        "id": "l3-m2-tf02",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "十六进制数 `(FF)_{16}` 转换为十进制后恰好等于 `255`。",
+        "answer": true,
+        "explanation": "正确！15 × 16 + 15 = 255。"
+      },
+      {
+        "id": "l3-m2-tf03",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "对于任意非负整数 `x`，`x | 0` 的结果永远等于 `x` 本身。",
+        "answer": true,
+        "explanation": "正确！任何位与 0 按位或都保持原值不变。"
+      },
+      {
+        "id": "l3-m2-tf04",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "对于任意整数 `x`，`x & 0` 的结果永远等于 `x` 本身。",
+        "answer": false,
+        "explanation": "错误！任何位与 0 按位与都会变成 0，所以 x & 0 恒等于 0。"
+      },
+      {
+        "id": "l3-m2-tf05",
+        "score": 2,
+        "kpIds": ["L3-K04-ENUM"],
+        "stem": "枚举算法在设计时，只要能保证覆盖所有可能答案，适当利用数学规律缩小枚举范围可以显著加快运行速度。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l3-m2-tf06",
+        "score": 2,
+        "kpIds": ["L3-K04-SIM"],
+        "stem": "模拟算法只能顺着时间从头往后推，绝不可以采用从结果往回逆推的思路。",
+        "answer": false,
+        "explanation": "错误！像《小猫分鱼》《猴子吃桃》等问题，采用逆向模拟往往更简洁高效。"
+      },
+      {
+        "id": "l3-m2-tf07",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-BASIC"],
+        "stem": "在 C++11 中，如果一个一维数组所有元素都是 `int` 类型，它们在内存中占据连续的存储空间。",
+        "answer": true,
+        "explanation": "正确！数组元素在内存中连续存放，因此支持按小标 O(1) 随机访问。"
+      },
+      {
+        "id": "l3-m2-tf08",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-APP"],
+        "stem": "使用桶计数数组统计 `0 ~ 1000` 范围内的整数频次时，开 `int cnt[1005]` 可以轻松应对重复数据并自然按从小到大顺序输出结果。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l3-m2-tf09",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-BASIC"],
+        "stem": "使用 `cin >> n;` 后紧接着使用 `getline(cin, line);` 读取下一整行时，应当先用 `cin.ignore();` 清理缓冲区残留的换行符。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l3-m2-tf10",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-FUNC"],
+        "stem": "在 C++ 中，`s.substr(2, 5)` 表示截取字符串 `s` 从下标 `2` 到下标 `5`（共 4 个字符）的子串。",
+        "answer": false,
+        "explanation": "错误！第二个参数 5 表示截取的**长度**是 5 个字符（即下标 2~6），而不是结束下标！"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l3-m2-code01",
+        "score": 25,
+        "kpIds": ["L3-K05-ARR-APP", "L3-K04-ENUM"],
+        "title": "T1：星舰能量差值最小双核",
+        "description": "实验室培育了 $n$ 枚能量核心（$2 \\le n \\le 1000$），每枚核心有一个整数能量值 $a_i$（$0 \\le a_i \\le 10^6$）。\n为了防止排斥反应，需要挑选出**两枚不同下标的核心** $(i, j)$（$i < j$），使它们的能量绝对差 $|a_i - a_j|$ **尽可能小**。\n请你输出这个最小绝对差值！",
+        "constraintsHint": "n <= 1000，直接用 MECE 双层枚举（i=0..n-1, j=i+1..n-1）配合 abs(a[i] - a[j]) 与 min() 轻松秒杀！",
+        "templateCode": "#include <iostream>\n#include <cmath>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "n 个能量整数（2 <= n <= 1000）",
+          "T": "输出任意两个不同位置元素差的绝对值的最小值",
+          "A": "ans 初始化为大数 2000000000；两层枚举 j = i + 1，ans = min(ans, abs(a[i] - a[j]))",
+          "R": "测 4 / 10 3 15 8（|10-8|=2 最小）；测含重复数 3 / 5 12 5（|5-5|=0！）"
+        },
+        "samples": [
+          { "input": "4\n10 3 15 8", "output": "2" },
+          { "input": "3\n5 12 5", "output": "0" }
+        ],
+        "hints": [
+          "提示 1：千万不要把 `ans` 初始化成 `0`，否则 `min(0, ...)` 永远是 0！要初始化成一个比所有差值都大的数（例如 `abs(a[0] - a[1])`）！",
+          "提示 2：内层从 `j = i + 1` 开始，防止自己减自己得出假 0！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 10 3 15 8 → 2 与含相同值 5 12 5 → 0",
+          "确认 j = i + 1 起步且 ans 未误初始化为 0"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：ans 初始化为 0 或 j = 0 导致答案恒为 0" },
+          { "points": 20, "label": "20 分：忘了加 abs() 导致出现负数差值" },
+          { "points": 25, "label": "25 分：所有样例、重复元素与 n = 2 边界均满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3957 [GESP202403 三级] 完全平方数",
+          "url": "https://www.luogu.com.cn/problem/B3957"
+        },
+        "referenceCode": "#include <iostream>\n#include <cmath>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int ans = abs(a[0] - a[1]);\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            ans = min(ans, abs(a[i] - a[j]));\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l3-m2-code02",
+        "score": 25,
+        "kpIds": ["L3-K02-BASE", "L3-K03-BITWISE", "L3-K04-SIM"],
+        "title": "T2：二进制奇偶校验发报机",
+        "description": "在比特密码城发送一份包含 $n$ 个非负整数数据包 $a_1, a_2, \\dots, a_n$（$1 \\le n \\le 1000$，$0 \\le a_i \\le 10^9$）的电报时，需要计算整份电报的**偶校验码**：\n1. 先统计每一个数字 $a_i$ 的二进制表示中 `1` 的个数，并将全部 $n$ 个数的 `1` 的个数相加得到总和 `totalOnes`；\n2. 统计这 $n$ 个数中，**二进制恰好包含偶数个 `1`** 的数据包有多少个；\n3. 输出一行三个整数（空格隔开）：`totalOnes`、含偶数个 `1` 的数据包个数，以及整份电报的校验位（若 `totalOnes` 为奇数则补 `1` 凑成偶数，否则补 `0`）。",
+        "constraintsHint": "对每个 x 用位运算 while (x > 0) { cnt += (x & 1); x >>= 1; } 统计 1 的个数，再判断 (cnt & 1) == 0！注意 x = 0 时有 0 个 1（0 是偶数！）。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "n 个非负整数（0 <= a_i <= 10^9）",
+          "T": "输出：总 1 个数、偶数个 1 的数据包数量、总和奇偶校验位 (totalOnes & 1)",
+          "A": "对每个 x 统计 1 的个数 c；totalOnes += c；若 (c & 1) == 0 则 evenCnt++；最后输出 totalOnes, evenCnt, (totalOnes & 1)",
+          "R": "测 3 / 3 5 7（3=11[2个], 5=101[2个], 7=111[3个] → 总7, 偶2, 校验1）"
+        },
+        "samples": [
+          { "input": "3\n3 5 7", "output": "7 2 1" },
+          { "input": "2\n0 3", "output": "2 2 0" }
+        ],
+        "hints": [
+          "提示 1：统计单个非负整数 x 二进制中 1 的个数：`int c = 0; while (x > 0) { c += (x & 1); x >>= 1; }`。",
+          "提示 2：当 x = 0 时 c = 0，(0 & 1) == 0 为真，自然把 0 计入“含偶数个 1”！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 3 / 3 5 7 → 7 2 1 和 2 / 0 3 → 2 2 0",
+          "确认所有位运算判断都加了小括号如 (c & 1) == 0"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：能统计 1 的总数，但校验位或偶统计逻辑反了" },
+          { "points": 20, "label": "20 分：逻辑基本正确，但忘加位运算括号导致判断失误" },
+          { "points": 25, "label": "25 分：所有样例、0 边界与大数据均满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3868 [GESP202309 三级] 进制判断",
+          "url": "https://www.luogu.com.cn/problem/B3868"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int totalOnes = 0, evenCnt = 0;\n    for (int i = 0; i < n; i++) {\n        int x = 0;\n        cin >> x;\n        int c = 0;\n        while (x > 0) {\n            c += (x & 1);\n            x >>= 1;\n        }\n        totalOnes += c;\n        if ((c & 1) == 0) evenCnt++;\n    }\n    cout << totalOnes << \" \" << evenCnt << \" \" << (totalOnes & 1) << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

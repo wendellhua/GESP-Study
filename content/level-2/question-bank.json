@@ -1,0 +1,403 @@
+{
+  "level": 2,
+  "title": "GESP C++ 二级静态扩展题库",
+  "description": "配合 L2 两套固定全真模拟卷聚合为 48 单选 · 32 判断 · 7 编程的大题池，支持一键生成全真均衡随机卷与薄弱点突击卷。",
+  "singleChoice": [
+    {
+      "id": "l2-bk-sc01",
+      "score": 2,
+      "kpIds": ["L2-K01-MEM"],
+      "stem": "为了缓解极快的 CPU 和相对较慢的主内存（RAM）之间的速度差距，现代计算机在它们之间加入了哪种高速存储器？",
+      "options": ["A. 高速缓冲存储器（Cache）", "B. 机械硬盘", "C. 光盘", "D. 扫描仪"],
+      "answer": "A",
+      "explanation": "Cache（高速缓冲存储器）专门用于弥合 CPU 与 RAM 之间的速度鸿沟。"
+    },
+    {
+      "id": "l2-bk-sc02",
+      "score": 2,
+      "kpIds": ["L2-K01-NET-TYPE"],
+      "stem": "把全球数以亿计的电脑和手机连接在一起的因特网（Internet），属于以下哪种规模的网络？",
+      "options": ["A. LAN", "B. MAN", "C. WAN", "D. 单机系统"],
+      "answer": "C",
+      "explanation": "因特网（Internet）是世界上最大的广域网（WAN）。"
+    },
+    {
+      "id": "l2-bk-sc03",
+      "score": 2,
+      "kpIds": ["L2-K01-NET-LAYER"],
+      "stem": "OSI 七层网络参考模型中，位于最顶层、直接面向用户软件应用的是？",
+      "options": ["A. 物理层", "B. 网络层", "C. 传输层", "D. 应用层"],
+      "answer": "D",
+      "explanation": "OSI 七层从下到上为：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层。"
+    },
+    {
+      "id": "l2-bk-sc04",
+      "score": 2,
+      "kpIds": ["L2-K01-IP"],
+      "stem": "下列四个地址中，哪一个**不是**合法的 IPv4 地址？",
+      "options": ["A. 0.0.0.0", "B. 127.0.0.1", "C. 192.168.0.255", "D. 256.10.20.30"],
+      "answer": "D",
+      "explanation": "IPv4 每段必须在 0~255 之间，256 超出了上限。"
+    },
+    {
+      "id": "l2-bk-sc05",
+      "score": 2,
+      "kpIds": ["L2-K02-LANG"],
+      "stem": "关于机器语言、汇编语言和高级语言，按“对人类编写和阅读的友好程度”从高到低排序为？",
+      "options": [
+        "A. 机器语言 > 汇编语言 > 高级语言",
+        "B. 高级语言 > 汇编语言 > 机器语言",
+        "C. 汇编语言 > 高级语言 > 机器语言",
+        "D. 三者一样容易"
+      ],
+      "answer": "B",
+      "explanation": "高级语言最接近人类自然语言和数学表达，汇编语言次之，纯 0/1 机器语言最难读。"
+    },
+    {
+      "id": "l2-bk-sc06",
+      "score": 2,
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "观察流程图：初始 `x = 1`，进入菱形判断 `x < 10`？若是，执行矩形 `x = x * 2;` 后箭头回到菱形；若否，输出 `x`。最终输出的是？",
+      "options": ["A. 8", "B. 10", "C. 16", "D. 32"],
+      "answer": "C",
+      "explanation": "x 依次变为 1 → 2 → 4 → 8 → 16，此时 16 < 10 为假退出循环，输出 16。"
+    },
+    {
+      "id": "l2-bk-sc07",
+      "score": 2,
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "表达式 `('G' - 'A') + ('5' - '0')` 的计算结果是？",
+      "options": ["A. 10", "B. 11", "C. 12", "D. 118"],
+      "answer": "B",
+      "explanation": "'G' 是第 7 个字母，'G' - 'A' = 6；'5' - '0' = 5；6 + 5 = 11。"
+    },
+    {
+      "id": "l2-bk-sc08",
+      "score": 2,
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "已知空格 `' '` 的 ASCII 码为 `32`，`'A'` 为 `65`，那么执行 `cout << (char)('A' + ' ');` 会输出哪个字符？",
+      "options": ["A. A", "B. a", "C. 97", "D. 空格"],
+      "answer": "B",
+      "explanation": "65 + 32 = 97，强转为 char 后恰好是小写字母 'a'！"
+    },
+    {
+      "id": "l2-bk-sc09",
+      "score": 2,
+      "kpIds": ["L2-K05-IMPLICIT"],
+      "stem": "已知 `char c = '0'; int a = 2; double d = 1.5;`，则表达式 `c + a + d` 的最终结果数据类型是？",
+      "options": ["A. char", "B. int", "C. double", "D. bool"],
+      "answer": "C",
+      "explanation": "混合运算时自动向最高精度类型提升，因此整体结果为 double（48 + 2 + 1.5 = 51.5）。"
+    },
+    {
+      "id": "l2-bk-sc10",
+      "score": 2,
+      "kpIds": ["L2-K05-EXPLICIT"],
+      "stem": "执行 `double a = 7.8; int b = (int)a + 0.9;` 后，`b` 的值是？",
+      "options": ["A. 7", "B. 8", "C. 9", "D. 7.9"],
+      "answer": "A",
+      "explanation": "(int)a 先截断成 7，加 0.9 得 7.9，再隐式存入 int b 时继续截断小数，仍为 7！"
+    },
+    {
+      "id": "l2-bk-sc11",
+      "score": 2,
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "执行下面代码后，屏幕输出是？\n```cpp\nint x = 5, y = 10;\nif (x > 3)\n    if (y < 5) cout << 1;\n    else cout << 2;\nelse cout << 3;\n```",
+      "options": ["A. 1", "B. 2", "C. 3", "D. 23"],
+      "answer": "B",
+      "explanation": "x > 3 为真进入内层，y < 5 为假走内层 else 输出 2。"
+    },
+    {
+      "id": "l2-bk-sc12",
+      "score": 2,
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "要同时判断年份 `y` 满足是闰年、并且月份 `m` 是 2 月，下列嵌套或复合写法与题意一致的是？",
+      "options": [
+        "A. if (m == 2) { if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) cout << 29; }",
+        "B. if (m == 2 || y % 4 == 0) cout << 29;",
+        "C. if (y % 4 == 0) cout << 29;",
+        "D. if (m == 2 && y % 100 == 0) cout << 29;"
+      ],
+      "answer": "A",
+      "explanation": "外层先判 2 月，内层再按完整闰年规则判定，清晰准确。"
+    },
+    {
+      "id": "l2-bk-sc13",
+      "score": 2,
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "执行以下代码后，`total` 的输出值是？\n```cpp\nint total = 0;\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (i == j) total += i;\n    }\n}\ncout << total;\n```",
+      "options": ["A. 3", "B. 6", "C. 9", "D. 18"],
+      "answer": "B",
+      "explanation": "只在主对角线 (1,1)、(2,2)、(3,3) 处累加 1 + 2 + 3 = 6。"
+    },
+    {
+      "id": "l2-bk-sc14",
+      "score": 2,
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "想要打印一个 5 行正直角三角形（第 1 行 1 个 `*`，第 2 行 2 个 `*`……第 5 行 5 个 `*`），外层 `for (int i = 1; i <= 5; i++)`，内层循环条件应为？",
+      "options": ["A. j <= 5", "B. j <= i", "C. j <= 5 - i", "D. j < i"],
+      "answer": "B",
+      "explanation": "第 i 行打印 i 个星号，内层 j 从 1 到 i（j <= i）。"
+    },
+    {
+      "id": "l2-bk-sc15",
+      "score": 2,
+      "kpIds": ["L2-K07-ENUM"],
+      "stem": "判断正整数 `n`（`n >= 2`）是否为素数，下列内层循环条件既高效又**不会误判完全平方数**的是？",
+      "options": [
+        "A. for (int d = 2; d * d < n; d++)",
+        "B. for (int d = 2; d * d <= n; d++)",
+        "C. for (int d = 1; d <= n; d++)",
+        "D. for (int d = 2; d < 2; d++)"
+      ],
+      "answer": "B",
+      "explanation": "d * d <= n 必须包含等号，防止 4、9、25 等素数平方被漏检。"
+    },
+    {
+      "id": "l2-bk-sc16",
+      "score": 2,
+      "kpIds": ["L2-K08-ABS-SQRT"],
+      "stem": "以下哪个表达式的结果等于 `5`？",
+      "options": [
+        "A. abs(-2) + (int)sqrt(9)",
+        "B. abs(-2) - (int)sqrt(9)",
+        "C. (int)sqrt(16) + abs(-2)",
+        "D. abs(3 - 9)"
+      ],
+      "answer": "A",
+      "explanation": "abs(-2) = 2，sqrt(9) = 3，2 + 3 = 5。"
+    },
+    {
+      "id": "l2-bk-sc17",
+      "score": 2,
+      "kpIds": ["L2-K08-MAX-MIN"],
+      "stem": "已知 `int a = 4, b = 9, c = 2;`，表达式 `max(a, min(b, c))` 的结果是？",
+      "options": ["A. 2", "B. 4", "C. 9", "D. 6"],
+      "answer": "B",
+      "explanation": "先算内层 min(9, 2) = 2，再算 max(4, 2) = 4。"
+    },
+    {
+      "id": "l2-bk-sc18",
+      "score": 2,
+      "kpIds": ["L2-K08-RAND"],
+      "stem": "表达式 `rand() % 5 + 3` 可能生成的**最小值和最大值**分别是？",
+      "options": ["A. 0 和 5", "B. 3 和 7", "C. 3 和 8", "D. 1 和 8"],
+      "answer": "B",
+      "explanation": "rand() % 5 的范围是 0 ~ 4，整体加 3 后范围是 3 ~ 7。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l2-bk-tf01",
+      "score": 2,
+      "kpIds": ["L2-K01-MEM"],
+      "stem": "RAM 被称为随机存储器，计算机运行时正在打开的程序和数据通常加载在 RAM 中。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l2-bk-tf02",
+      "score": 2,
+      "kpIds": ["L2-K01-NET-TYPE"],
+      "stem": "家里通过 Wi-Fi 路由器把手机、平板和笔记本连在一起组成的小网络属于局域网（LAN）。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l2-bk-tf03",
+      "score": 2,
+      "kpIds": ["L2-K01-IP"],
+      "stem": "地址 `192.168.100.300` 是一个完全合法的 IPv4 地址。",
+      "answer": false,
+      "explanation": "错误！最后一段 300 超过了最大值 255。"
+    },
+    {
+      "id": "l2-bk-tf04",
+      "score": 2,
+      "kpIds": ["L2-K02-LANG"],
+      "stem": "汇编语言可以直接脱离汇编器翻译，由电脑硬件原生执行。",
+      "answer": false,
+      "explanation": "错误！只有二进制机器语言能直接执行，汇编语言需要经过汇编器翻译成机器指令。"
+    },
+    {
+      "id": "l2-bk-tf05",
+      "score": 2,
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "当流程图中的流程线箭头指向前面已经出现过的判断框上方时，通常表示这里存在一个循环结构。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l2-bk-tf06",
+      "score": 2,
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "在 ASCII 编码中，数字字符 `'0'` 到 `'9'` 的编码值是连续递增的，`'9' - '0'` 等于整数 `9`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l2-bk-tf07",
+      "score": 2,
+      "kpIds": ["L2-K05-EXPLICIT"],
+      "stem": "表达式 `(double)a / b` 与 `(double)(a / b)` 在任何整数 `a, b` 下结果都完全一致。",
+      "answer": false,
+      "explanation": "错误！当 a=5, b=2 时前者为 2.5，后者为 2.0。"
+    },
+    {
+      "id": "l2-bk-tf08",
+      "score": 2,
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "多层分支嵌套时，内层可以嵌套 `if-else`，也可以嵌套 `switch` 语句。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l2-bk-tf09",
+      "score": 2,
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "在双层循环嵌套中，`while` 循环内部可以嵌套 `for` 循环，`for` 循环内部也可以嵌套 `while` 循环。",
+      "answer": true,
+      "explanation": "正确！各种循环语句之间可以任意组合嵌套。"
+    },
+    {
+      "id": "l2-bk-tf10",
+      "score": 2,
+      "kpIds": ["L2-K07-PATTERN"],
+      "stem": "在 $n \\times n$ 矩阵中（行 `i`、列 `j` 从 `1` 到 `n`），主对角线上所有格子都满足 `i == j`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l2-bk-tf11",
+      "score": 2,
+      "kpIds": ["L2-K08-MAX-MIN"],
+      "stem": "使用 `max(a, b)` 时，如果 `a` 是 `int` 类型而 `b` 是 `long long` 类型，C++ 标准模板 `std::max` 会直接报错，需要先统一类型。",
+      "answer": true,
+      "explanation": "正确！可以写成 max((long long)a, b) 统一为同类型。"
+    },
+    {
+      "id": "l2-bk-tf12",
+      "score": 2,
+      "kpIds": ["L2-K08-ABS-SQRT"],
+      "stem": "对任意负数整数 `x`，`abs(x)` 的结果一定是一个正整数（等同于 `-x`）。",
+      "answer": true,
+      "explanation": "正确！（注：正常考纲数据范围内不含 INT_MIN 极端边界溢出。）"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l2-bk-code01",
+      "score": 25,
+      "kpIds": ["L2-K07-PATTERN", "L2-K07-NEST-LOOP"],
+      "title": "星舰 Z 字扫描矩阵",
+      "description": "输入一个正奇数 $n$（$3 \\le n \\le 49$），请你构造一个 $n \\times n$ 的 **Z 字矩阵**：\n- 第 1 行（顶横）、第 $n$ 行（底横）以及副对角线（右上角到左下角）全部输出 `+`；\n- 其余所有格子输出 `-`。\n\n**输入格式**：一个正奇数 $n$。\n**输出格式**：$n$ 行，每行 $n$ 个字符。",
+      "constraintsHint": "行 i 和列 j 从 1 到 n，条件就是 i == 1 || i == n || i + j == n + 1！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正奇数 n（3 <= n <= 49）",
+        "T": "输出 n×n 的 Z 字矩阵",
+        "A": "1..n 双层循环，if (i == 1 || i == n || i + j == n + 1) 输出 '+'，else 输出 '-'",
+        "R": "测 n = 5，核验第 1 行和第 5 行全为 +++++，第 2 行为 ---+-，第 3 行为 --+--"
+      },
+      "samples": [
+        { "input": "5", "output": "+++++\n---+-\n--+--\n-+---\n+++++" }
+      ],
+      "hints": [
+        "提示 1：副对角线（右上到左下）的坐标公式是 `i + j == n + 1`。",
+        "提示 2：合并三个条件：`if (i == 1 || i == n || i + j == n + 1)`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 n = 5 样例，形状工整像字母 Z",
+        "已通过最小边界 n = 3"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：只画出了上下两横，斜线方向画反（写成了 i == j）" },
+        { "points": 20, "label": "20 分：形状基本正确但行末多打空格或行列偏移 1 位" },
+        { "points": 25, "label": "25 分：n = 3 和 n = 5 均精准完美！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B4037 [GESP202409 二级] 小杨的 N 字矩阵",
+        "url": "https://www.luogu.com.cn/problem/B4037"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (i == 1 || i == n || i + j == n + 1) cout << '+';\n            else cout << '-';\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "l2-bk-code02",
+      "score": 25,
+      "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP", "L2-K08-ABS-SQRT"],
+      "title": "区间完全平方回文数统计",
+      "description": "输入区间左右端点 $L, R$（$1 \\le L \\le R \\le 10^5$）。如果一个整数 $x$ 同时满足以下两个条件，称为“双料幸运数”：\n1. $x$ 是一个**完全平方数**（存在正整数 $k$ 使得 $k \\times k = x$）；\n2. $x$ 是一个**回文数**（正着读和倒着读完全一样，如 `121`、`484`、`9`）。\n\n请你统计区间 $[L, R]$ 内一共有多少个双料幸运数，并输出它们的总个数。",
+      "constraintsHint": "聪明切入点：先用 sqrt 判完全平方数（或直接枚举平方根 k 满足 k*k <= R！），再把满足条件的数用 while 反转判断是否 rev == x！",
+      "templateCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int L = 0, R = 0;\n    cin >> L >> R;\n    int cnt = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "区间 [L, R]（1 <= L <= R <= 10^5）",
+        "T": "统计既是完全平方数又是回文数的整数个数",
+        "A": "直接枚举平方根 k (k*k <= R)，令 x = k*k；若 x >= L 则用 while 反转 x 得 rev，若 rev == x 则 cnt++",
+        "R": "测 1 200（1, 4, 9, 121 → 共 4 个！）；测 10 100（没有，因为 16,25,36,49,64,81,100 都不是回文 → 0 个！）"
+      },
+      "samples": [
+        { "input": "1 200", "output": "4" },
+        { "input": "10 100", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：直接枚举平方根 `for (int k = 1; k * k <= R; k++)`，这样只需检查 316 个数，超级快！",
+        "提示 2：反转判断回文记得用替身 `int t = x, rev = 0; while (t > 0) { rev = rev * 10 + t % 10; t /= 10; }`，最后判 `rev == x`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 200 → 4（1, 4, 9, 121）和 10 100 → 0",
+        "确认使用替身 t 反转，没有把原数 x 破坏掉"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：只实现了完全平方或回文其中之一" },
+        { "points": 20, "label": "20 分：逻辑正确但忘记判断 x >= L 下界或漏掉 1 位数回文" },
+        { "points": 25, "label": "25 分：所有样例、0 解区间及 10^5 范围均瞬间满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3841 [GESP202306 二级] 自幂数判断",
+        "url": "https://www.luogu.com.cn/problem/B3841"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int L = 0, R = 0;\n    cin >> L >> R;\n    int cnt = 0;\n    for (int k = 1; k * k <= R; k++) {\n        int x = k * k;\n        if (x < L) continue;\n        int t = x, rev = 0;\n        while (t > 0) {\n            rev = rev * 10 + t % 10;\n            t /= 10;\n        }\n        if (rev == x) cnt++;\n    }\n    cout << cnt << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l2-bk-code03",
+      "score": 25,
+      "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP", "L2-K08-MAX-MIN"],
+      "title": "数位和冠军大比拼",
+      "description": "输入 $n$ 个正整数 $a_1, a_2, \\dots, a_n$（$1 \\le n \\le 1000$，$1 \\le a_i \\le 10^9$）。\n请你找出这 $n$ 个数中，**各位数字之和最大**的那个“数位和最大值”（输出这个最大的数位和即可）。",
+      "constraintsHint": "外层 for 读入 n 个数，内层 while 算当前数位和 s，然后用 ans = max(ans, s) 打擂更新！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int ans = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个不超过 10^9 的正整数",
+        "T": "输出其中最大的各位数字之和",
+        "A": "每读入 x，用 while 求其各位和 s，执行 ans = max(ans, s)",
+        "R": "测 3 / 19 88 1000（各位和分别为 10, 16, 1 → 最大值 16）"
+      },
+      "samples": [
+        { "input": "3\n19 88 1000", "output": "16" }
+      ],
+      "hints": [
+        "提示 1：每轮循环记得把 `int s = 0;` 重新清零，再用 `ans = max(ans, s);` 记录冠军！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 / 19 88 1000 → 16",
+        "已测 999999999 → 81"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：会求单个数位和，但忘了在每次循环重置 s = 0" },
+        { "points": 20, "label": "20 分：输出了原数本身而不是最大数位和" },
+        { "points": 25, "label": "25 分：所有样例与边界全过！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B4036 [GESP202409 二级] 数位之和",
+        "url": "https://www.luogu.com.cn/problem/B4036"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int ans = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = 0;\n        cin >> x;\n        int s = 0;\n        while (x > 0) {\n            s += x % 10;\n            x /= 10;\n        }\n        ans = max(ans, s);\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    }
+  ]
+}

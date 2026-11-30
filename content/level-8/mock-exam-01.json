@@ -1,0 +1,455 @@
+{
+  "examId": "l8-mock-01",
+  "level": 8,
+  "title": "GESP C++ 八级全真模拟卷（第一套）",
+  "subtitle": "题干、答案和编程样例均按知识块单独设计。跨级报考为 90 分；七级 80 分、八级 60 分是 CSP 免一轮的另一条规则。",
+  "durationMinutes": 180,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l8-m1-sc01",
+        "score": 2,
+        "kpIds": [
+          "L8-K01-COUNT"
+        ],
+        "stem": "2 种杯型各配 3 种口味，有几种？",
+        "options": [
+          "A. 5",
+          "B. 6",
+          "C. 8",
+          "D. 9"
+        ],
+        "answer": "B",
+        "explanation": "分步用乘法。"
+      },
+      {
+        "id": "l8-m1-sc02",
+        "score": 2,
+        "kpIds": [
+          "L8-K01-COUNT"
+        ],
+        "stem": "2 类与 3 类中只选一件，有几种？",
+        "options": [
+          "A. 5",
+          "B. 6",
+          "C. 1",
+          "D. 23"
+        ],
+        "answer": "A",
+        "explanation": "分类用加法。"
+      },
+      {
+        "id": "l8-m1-sc03",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "2x+y=8 与 x+y=5 的 x 是？",
+        "options": [
+          "A. 2",
+          "B. 4",
+          "C. 3",
+          "D. 5"
+        ],
+        "answer": "C",
+        "explanation": "相减得到 x=3。"
+      },
+      {
+        "id": "l8-m1-sc04",
+        "score": 2,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "stem": "1 到 100 的和是？",
+        "options": [
+          "A. 5050",
+          "B. 5000",
+          "C. 10000",
+          "D. 101"
+        ],
+        "answer": "A",
+        "explanation": "100×101/2。"
+      },
+      {
+        "id": "l8-m1-sc05",
+        "score": 2,
+        "kpIds": [
+          "L8-K03-PASCAL"
+        ],
+        "stem": "C(6,2) 等于？",
+        "options": [
+          "A. 12",
+          "B. 30",
+          "C. 15",
+          "D. 6"
+        ],
+        "answer": "C",
+        "explanation": "15。"
+      },
+      {
+        "id": "l8-m1-sc06",
+        "score": 2,
+        "kpIds": [
+          "L8-K02-PERM"
+        ],
+        "stem": "4! 等于？",
+        "options": [
+          "A. 16",
+          "B. 24",
+          "C. 12",
+          "D. 256"
+        ],
+        "answer": "B",
+        "explanation": "24。"
+      },
+      {
+        "id": "l8-m1-sc07",
+        "score": 2,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "stem": "2^10 mod 1000 等于？",
+        "options": [
+          "A. 1024",
+          "B. 2",
+          "C. 0",
+          "D. 24"
+        ],
+        "answer": "D",
+        "explanation": "末三位是 024。"
+      },
+      {
+        "id": "l8-m1-sc08",
+        "score": 2,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "stem": "链上 5 的第 3 个祖先是？",
+        "options": [
+          "A. 4",
+          "B. 2",
+          "C. 1",
+          "D. 5"
+        ],
+        "answer": "B",
+        "explanation": "5→4→3→2。"
+      },
+      {
+        "id": "l8-m1-sc09",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "(0,0)、(1,0)、(1,1) 的转向是？",
+        "options": [
+          "A. 左转",
+          "B. 右转",
+          "C. 共线",
+          "D. 重合"
+        ],
+        "answer": "A",
+        "explanation": "叉积为正。"
+      },
+      {
+        "id": "l8-m1-sc10",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "底 4 高 3 的面积是？",
+        "options": [
+          "A. 12",
+          "B. 7",
+          "C. 6",
+          "D. 4"
+        ],
+        "answer": "C",
+        "explanation": "12/2=6。"
+      },
+      {
+        "id": "l8-m1-sc11",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "边权 1、2、10 的生成树权值是？",
+        "options": [
+          "A. 13",
+          "B. 10",
+          "C. 3",
+          "D. 12"
+        ],
+        "answer": "C",
+        "explanation": "选 1 和 2。"
+      },
+      {
+        "id": "l8-m1-sc12",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "n 个点的树有几条边？",
+        "options": [
+          "A. n+1",
+          "B. n",
+          "C. 2n",
+          "D. n-1"
+        ],
+        "answer": "D",
+        "explanation": "连通无环。"
+      },
+      {
+        "id": "l8-m1-sc13",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "Dijkstra 要求边权？",
+        "options": [
+          "A. 非负",
+          "B. 负数",
+          "C. 都是 1",
+          "D. 都相等"
+        ],
+        "answer": "A",
+        "explanation": "否则确定顺序失效。"
+      },
+      {
+        "id": "l8-m1-sc14",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "Floyd 的最外层 k 表示？",
+        "options": [
+          "A. 中转点",
+          "B. 队列",
+          "C. 随机数",
+          "D. 边数"
+        ],
+        "answer": "A",
+        "explanation": "允许使用的中转点。"
+      },
+      {
+        "id": "l8-m1-sc15",
+        "score": 2,
+        "kpIds": [
+          "L8-K07-COMPLEXITY"
+        ],
+        "stem": "n=100000 更合理的是？",
+        "options": [
+          "A. O(n^3)",
+          "B. O(2^n)",
+          "C. O(n log n)",
+          "D. O(n^2)"
+        ],
+        "answer": "C",
+        "explanation": "平方约为 10^10。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l8-m1-tf01",
+        "score": 2,
+        "kpIds": [
+          "L8-K01-COUNT"
+        ],
+        "stem": "两类对象一定使用乘法。",
+        "answer": false,
+        "explanation": "也可能是互斥分类。"
+      },
+      {
+        "id": "l8-m1-tf02",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "叉积为负时面积仍取正。",
+        "answer": true,
+        "explanation": "面积使用绝对值。"
+      },
+      {
+        "id": "l8-m1-tf03",
+        "score": 2,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "stem": "n×(n+1)/2 应先乘后除。",
+        "answer": true,
+        "explanation": "避免整数截断。"
+      },
+      {
+        "id": "l8-m1-tf04",
+        "score": 2,
+        "kpIds": [
+          "L8-K03-PASCAL"
+        ],
+        "stem": "杨辉三角每行两端都是 1。",
+        "answer": true,
+        "explanation": "组合边界。"
+      },
+      {
+        "id": "l8-m1-tf05",
+        "score": 2,
+        "kpIds": [
+          "L8-K02-PERM"
+        ],
+        "stem": "组合关心元素顺序。",
+        "answer": false,
+        "explanation": "排列才关心顺序。"
+      },
+      {
+        "id": "l8-m1-tf06",
+        "score": 2,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "stem": "快速幂复杂度是 O(log 指数)。",
+        "answer": true,
+        "explanation": "指数每次减半。"
+      },
+      {
+        "id": "l8-m1-tf07",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "不连通图也一定有最小生成树。",
+        "answer": false,
+        "explanation": "必须连接所有点。"
+      },
+      {
+        "id": "l8-m1-tf08",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "Prim 从不同起点得到的最优总权相同。",
+        "answer": true,
+        "explanation": "连通无向图中成立。"
+      },
+      {
+        "id": "l8-m1-tf09",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "Floyd 循环顺序是 k、i、j。",
+        "answer": true,
+        "explanation": "先定中转点。"
+      },
+      {
+        "id": "l8-m1-tf10",
+        "score": 2,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "stem": "prefix[r]-prefix[l] 正好是第 l 到 r 项。",
+        "answer": false,
+        "explanation": "应减 prefix[l-1]。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l8-m1-code01",
+        "score": 25,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "title": "最小生成树",
+        "description": "输出最小生成树权值，不连通输出 NO。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+            "output": "3"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nstruct Edge { int u, v, w; };\nint parent[205];\nint findRoot(int x) { return parent[x] == x ? x : parent[x] = findRoot(parent[x]); }\nint main() {\n    int n = 0, m = 0; cin >> n >> m; Edge edges[1005];\n    for (int i = 0; i < m; i++) cin >> edges[i].u >> edges[i].v >> edges[i].w;\n    for (int i = 1; i <= n; i++) parent[i] = i;\n    sort(edges, edges + m, [](const Edge& a, const Edge& b) { return a.w < b.w; });\n    long long answer = 0; int used = 0;\n    for (int i = 0; i < m; i++) { int x = findRoot(edges[i].u), y = findRoot(edges[i].v); if (x != y) { parent[x] = y; answer += edges[i].w; used++; } }\n    if (used != n - 1) cout << \"NO\\n\"; else cout << answer << endl; return 0;\n}"
+      },
+      {
+        "id": "l8-m1-code02",
+        "score": 25,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "title": "快速幂",
+        "description": "输出 a^b mod p。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "2 10 1000",
+            "output": "24"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long base = 0, exp = 0, mod = 0;\n    cin >> base >> exp >> mod;\n    long long result = 1 % mod;\n    base %= mod;\n    while (exp > 0) {\n        if (exp & 1) result = result * base % mod;\n        base = base * base % mod;\n        exp >>= 1;\n    }\n    cout << result << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

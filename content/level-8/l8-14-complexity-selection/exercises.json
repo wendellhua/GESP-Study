@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-14-complexity-selection",
+  "objectiveQuestions": [
+    {
+      "id": "l8-14-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "n=100000 时更合理的推荐是？",
+      "options": [
+        "A. SQUARE",
+        "B. NLOGN",
+        "C. 2^n",
+        "D. n^3"
+      ],
+      "answer": "B",
+      "explanation": "平方约为 10^10。"
+    },
+    {
+      "id": "l8-14-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "一秒预算常用来估算的简单操作数量级是？",
+      "options": [
+        "A. 10^3",
+        "B. 10^8",
+        "C. 10^18",
+        "D. 10"
+      ],
+      "answer": "B",
+      "explanation": "这是竞赛中的经验预算。"
+    },
+    {
+      "id": "l8-14-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "n=1000 的二重循环通常可以接受。",
+      "answer": true,
+      "explanation": "约 10^6 次操作。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "100000",
+          "output": "NLOGN"
+        }
+      ],
+      "hints": [
+        "提示：5000 输出 SQUARE。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 NLOGN",
+        "1000 与 10000000 已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-14-code-1",
+      "title": "算法族推荐器",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "description": "输入 n。n≤5000 输出 SQUARE，n≤1000000 输出 NLOGN，否则输出 LINEAR。",
+      "constraintsHint": "按范围分支，不要计算真正的 n²。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "规模",
+        "T": "算法族",
+        "A": "范围判断",
+        "R": "100000 输出 NLOGN"
+      },
+      "sample": {
+        "input": "100000",
+        "output": "NLOGN"
+      },
+      "checks": [
+        "样例输出 NLOGN",
+        "1000 与 10000000 已测试"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\nint main(){long long n;cin>>n;if(n<=5000)cout<<\"SQUARE\\n\";else if(n<=1000000)cout<<\"NLOGN\\n\";else cout<<\"LINEAR\\n\";return 0;}"
+    }
+  ]
+}

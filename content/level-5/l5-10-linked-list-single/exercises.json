@@ -1,0 +1,65 @@
+{
+  "lessonId": "l5-10-linked-list-single",
+  "objectiveQuestions": [
+    {
+      "id": "l5-10-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "在单链表节点 `p` 的后面插入一个新节点 `q`，以下操作顺序**唯一正确**的是？",
+      "options": [
+        "A. p->next = q; q->next = p->next;",
+        "B. q->next = p->next; p->next = q;",
+        "C. p->next = q->next; q->next = p;",
+        "D. q = p->next; p = q;"
+      ],
+      "answer": "B",
+      "explanation": "必须先让 q->next 接住 p 原来的后继节点，再把 p->next 改为指向 q；A 会导致 q->next 指向自己死循环且丢失原后半段链表！"
+    },
+    {
+      "id": "l5-10-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "相比长度为 `n` 的普通一维数组，在**单链表**中按序号查找第 `k` 个元素（随机访问）的时间复杂度是？",
+      "options": ["A. O(1)", "B. O(log n)", "C. O(n)", "D. O(n^2)"],
+      "answer": "C",
+      "explanation": "单链表不支持按偏移地址直接跳到第 k 个元素，必须从头指针 head 沿着 next 逐个向后遍历，最坏 O(n)。"
+    },
+    {
+      "id": "l5-10-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "在单链表中，已知某个非尾节点 `p` 的指针，删除 `p` 紧后面的那个节点的时间复杂度为 $O(1)$。",
+      "answer": true,
+      "explanation": "正确！只需修改 p->next = p->next->next 并释放被删节点，无需移动任何其他元素。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-10-code-1",
+      "tier": "required",
+      "title": "单链表实战：删除所有等于目标值 target 的节点",
+      "kpIds": ["L5-K04-LIST"],
+      "description": "输入整数 $n$（$1 \\le n \\le 1000$）、$n$ 个整数依次尾插建好一条单链表，再输入目标整数 `target`。\n请你删除链表中**所有值等于 `target` 的节点**，然后按顺序输出剩余节点的值（空格隔开；若删空了输出 `Empty`）。",
+      "constraintsHint": "引入“虚拟头节点（哨兵节点）” `Node dummy = {0, head};` 超级爽！无论删的是第一个节点还是中间节点，全部统一当成“删 p->next”，零特判！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nstruct Node { int val; Node *next; };\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个数构建的单链表与待删除数值 target",
+        "T": "删掉全部等于 target 的节点并输出剩余序列（空则输出 Empty）",
+        "A": "建虚拟头 dummy.next = head；cur = &dummy；只要 cur->next 存在：若值等于 target 就绕过并 delete，否则 cur = cur->next",
+        "R": "测 5 / 2 1 2 3 2 / target=2 → 1 3；测全删光 3 / 5 5 5 / 5 → Empty"
+      },
+      "samples": [
+        { "input": "5\n2 1 2 3 2\n2", "output": "1 3" },
+        { "input": "3\n5 5 5\n5", "output": "Empty" }
+      ],
+      "hints": [
+        "提示 1：删掉 `cur->next` 后，`cur` **不要**立刻往后移动（因为接上来的新 `cur->next` 可能还是 `target`！）！"
+      ],
+      "selfCheckChecklist": [
+        "已通过删头尾与连续重复节点样例 → 1 3 和全删光 → Empty",
+        "使用了虚拟头节点 dummy 优雅避免删头节点特判"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nstruct Node { int val; Node *next; };\n\nint main() {\n    int n = 0;\n    cin >> n;\n    Node dummy = {0, nullptr};\n    Node *tail = &dummy;\n    for (int i = 0; i < n; i++) {\n        int x = 0; cin >> x;\n        tail->next = new Node{x, nullptr};\n        tail = tail->next;\n    }\n    int target = 0;\n    cin >> target;\n    Node *cur = &dummy;\n    while (cur->next != nullptr) {\n        if (cur->next->val == target) {\n            Node *del = cur->next;\n            cur->next = del->next;\n            delete del;\n        } else {\n            cur = cur->next;\n        }\n    }\n    if (dummy.next == nullptr) {\n        cout << \"Empty\" << endl;\n    } else {\n        for (Node *p = dummy.next; p != nullptr; p = p->next) {\n            if (p != dummy.next) cout << \" \";\n            cout << p->val;\n        }\n        cout << endl;\n    }\n    while (dummy.next != nullptr) {\n        Node *tmp = dummy.next;\n        dummy.next = tmp->next;\n        delete tmp;\n    }\n    return 0;\n}"
+    }
+  ]
+}

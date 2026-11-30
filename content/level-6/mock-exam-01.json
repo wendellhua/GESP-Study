@@ -1,0 +1,318 @@
+{
+  "examId": "l6-mock-01",
+  "level": 6,
+  "title": "GESP C++ 六级全真模拟卷（第一套 · 180 分钟摸底诊断卷）",
+  "subtitle": "100% 对标 CCF GESP 六级 180 分钟高阶标准（全量覆盖树、编码、搜索、DP、OOP、栈队 6 大知识块）",
+  "durationMinutes": 180,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l6-m1-sc01",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-BASIC"],
+        "stem": "一棵包含 2026 个节点的无根树，它一共拥有多少条边？",
+        "options": ["A. 2024", "B. 2025", "C. 2026", "D. 2027"],
+        "answer": "B",
+        "explanation": "树的核心定理：n 个节点的树恰有 n - 1 条边，因此 2026 - 1 = 2025 条边。"
+      },
+      {
+        "id": "l6-m1-sc02",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-BASIC"],
+        "stem": "已知某二叉树的前序遍历序列为 `ABDECF`，中序遍历序列为 `DBEAFC`，则该二叉树的**后序遍历**序列是？",
+        "options": ["A. DEBFCA", "B. DBEFCA", "C. DEFBCA", "D. BDECAF"],
+        "answer": "A",
+        "explanation": "根为 A；中序中左子树 DBE（前序 BDE → 根 B，左 D 右 E，后序 DEB），右子树 FC（前序 CF → 根 C，左 F，后序 FC），合起来后序为 DEBFCA！"
+      },
+      {
+        "id": "l6-m1-sc03",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-TYPES"],
+        "stem": "在一棵根节点编号为 1 的完全二叉树中，编号为 `25` 的节点的**父节点**与**右孩子**编号分别是？",
+        "options": ["A. 12 和 50", "B. 12 和 51", "C. 13 和 50", "D. 13 和 51"],
+        "answer": "B",
+        "explanation": "父节点为 25 / 2 = 12（整除），右孩子为 2 * 25 + 1 = 51！"
+      },
+      {
+        "id": "l6-m1-sc04",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-TYPES"],
+        "stem": "一棵包含 65 个节点的完全二叉树，请问它一共有多少个**叶子节点**（度为 0 的节点）？",
+        "options": ["A. 31", "B. 32", "C. 33", "D. 34"],
+        "answer": "C",
+        "explanation": "完全二叉树最后一个非叶子节点编号为 65 / 2 = 32，因此编号 33 ~ 65 全是叶子，共 65 - 32 = 33 个（等价于 ceil(65 / 2) = 33）！"
+      },
+      {
+        "id": "l6-m1-sc05",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "四个字符的权值分别为 `2, 4, 7, 9`，用它们构造一棵哈夫曼树，这棵哈夫曼树的带权路径长度（WPL）最小值是多少？",
+        "options": ["A. 36", "B. 39", "C. 41", "D. 44"],
+        "answer": "C",
+        "explanation": "每次合并最小两个权值：2+4=6（累计6），6+7=13（累计19），13+9=22（累计41）！因此 WPL = 41！"
+      },
+      {
+        "id": "l6-m1-sc06",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "将十进制整数 `10`（二进制 `1010`）转换为标准格雷码（Gray Code），结果是？",
+        "options": ["A. 1111", "B. 1101", "C. 1011", "D. 0101"],
+        "answer": "A",
+        "explanation": "g(10) = 10 ^ (10 >> 1) = (1010)_2 ^ (0101)_2 = (1111)_2！"
+      },
+      {
+        "id": "l6-m1-sc07",
+        "score": 2,
+        "kpIds": ["L6-K03-DFS"],
+        "stem": "用 DFS 回溯算法求 `1 ~ 5` 的全排列时，如果不进行任何提前终止，算法总共会生成多少组不同的排列？",
+        "options": ["A. 25", "B. 60", "C. 120", "D. 3125"],
+        "answer": "C",
+        "explanation": "5 个不同元素的全排列总数为 5! = 5 × 4 × 3 × 2 × 1 = 120。"
+      },
+      {
+        "id": "l6-m1-sc08",
+        "score": 2,
+        "kpIds": ["L6-K03-BFS"],
+        "stem": "在一个 $100 \\times 100$ 的无权网格迷宫中，求从起点到终点的**最少步数**，下列哪种策略既保证正确又最稳妥？",
+        "options": [
+          "A. 用 DFS 第一次撞见终点立即返回当前步数",
+          "B. 用 BFS 队列按层扩展，且在邻居入队（push）瞬间立刻标记 dist 距离",
+          "C. 用 BFS 队列按层扩展，且等到元素出队（pop）之后再标记 dist 距离",
+          "D. 用哈夫曼树贪心合并相邻空地"
+        ],
+        "answer": "B",
+        "explanation": "无权图最短步数必须用 BFS，且必须在入队瞬间标记已访问以防止同一节点重复入队导致超时/爆内存！"
+      },
+      {
+        "id": "l6-m1-sc09",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-LINEAR"],
+        "stem": "对数组 `[-5, -2, -8, -1, -4]` 求非空连续子段的最大和（最大子段和 DP），正确答案应是？",
+        "options": ["A. 0", "B. -1", "C. -2", "D. -20"],
+        "answer": "B",
+        "explanation": "题目要求“非空”连续子段！全负数数组的最大非空连续子段是单个元素 [-1]，和为 -1（绝不能把 ans 初值误设为 0！）。"
+      },
+      {
+        "id": "l6-m1-sc10",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "stem": "背包容量 `W = 7`，有 3 件物品（每件最多选 1 次，0-1 背包）：`(重3, 值5)`、`(重4, 值6)`、`(重5, 值9)`。最大可装总价值是？",
+        "options": ["A. 9", "B. 11", "C. 14", "D. 15"],
+        "answer": "B",
+        "explanation": "选第 1 件 (3, 5) + 第 2 件 (4, 6)，总重 7 <= 7，总价值 5 + 6 = 11 > 单独选第 3 件的 9！"
+      },
+      {
+        "id": "l6-m1-sc11",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "stem": "若把上面第 10 题改成**完全背包**（同样的容量 `W = 7` 和 3 件物品，但每种物品都有无限件），那么最大总价值会变成多少？",
+        "options": ["A. 11", "B. 12", "C. 14", "D. 15"],
+        "answer": "A",
+        "explanation": "检查全部组合：两件第 1 件 (重6, 值10)；第 1+第 2 件 (重7, 值11)；单件第 3 件 (重5, 值9)。最大仍为 11！考场一定要老老实实算清楚，切忌盲猜变大！"
+      },
+      {
+        "id": "l6-m1-sc12",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "在 C++ 中，下列关于 `class` 与 `struct` 的说法，**正确**的是？",
+        "options": [
+          "A. struct 不能定义成员函数，也不能有构造函数",
+          "B. class 的成员默认是 private，而 struct 的成员默认是 public",
+          "C. class 不能被继承，只有 struct 可以被继承",
+          "D. class 的构造函数返回值必须声明为 int"
+        ],
+        "answer": "B",
+        "explanation": "C++ 中 class 与 struct 均支持成员函数、构造/析构和继承，最核心区别是默认成员访问权限（及默认继承权限）：class 为 private，struct 为 public。"
+      },
+      {
+        "id": "l6-m1-sc13",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "类 `Cat` 公有继承自基类 `Pet`，以下关于构造和析构顺序的描述完全正确的是？",
+        "options": [
+          "A. 先构造 Cat、再构造 Pet；先析构 Cat、再析构 Pet",
+          "B. 先构造 Pet、再构造 Cat；先析构 Pet、再析构 Cat",
+          "C. 先构造 Pet、再构造 Cat；先析构 Cat、再析构 Pet",
+          "D. 构造和析构顺序由编译器随机决定"
+        ],
+        "answer": "C",
+        "explanation": "先构造基类再构造派生类，销毁时严格相反：先析构派生类再析构基类！"
+      },
+      {
+        "id": "l6-m1-sc14",
+        "score": 2,
+        "kpIds": ["L6-K06-STACK-QUEUE"],
+        "stem": "元素 `1, 2, 3, 4` 依次按顺序进入一个初始为空的**栈**（期间可随时出栈），下列哪个出栈序列是**不可能**出现的？",
+        "options": ["A. 4, 3, 2, 1", "B. 2, 4, 3, 1", "C. 3, 2, 4, 1", "D. 3, 1, 2, 4"],
+        "answer": "D",
+        "explanation": "3 第一个出栈时，1 和 2 都已经在栈里且 2 压在 1 上面，所以 2 必须比 1 先出栈，不可能出现 3 之后先出 1 再出 2！"
+      },
+      {
+        "id": "l6-m1-sc15",
+        "score": 2,
+        "kpIds": ["L6-K06-STACK-QUEUE"],
+        "stem": "计算后缀表达式 `12 4 - 3 * 2 /` 的结果是？",
+        "options": ["A. -12", "B. 8", "C. 12", "D. 16"],
+        "answer": "C",
+        "explanation": "12 - 4 = 8 → 8 * 3 = 24 → 24 / 2 = 12！"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l6-m1-tf01",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-BASIC"],
+        "stem": "只给定一棵二叉树的**前序遍历**和**后序遍历**序列，就一定可以唯一确定这棵二叉树的形态。",
+        "answer": false,
+        "explanation": "错误！缺少中序遍历无法区分单个孩子是左孩子还是右孩子。"
+      },
+      {
+        "id": "l6-m1-tf02",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-TYPES"],
+        "stem": "对一棵合法的二叉排序树（BST，节点值互异）执行中序遍历，得到的序列必然是严格从小到大递增有序的。",
+        "answer": true,
+        "explanation": "正确！左 < 根 < 右的递归性质决定了中序遍历（左根右）必然严格升序。"
+      },
+      {
+        "id": "l6-m1-tf03",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "在合法的哈夫曼编码（前缀编码）方案中，任意一个字符的编码都不会是另一个字符编码的前缀。",
+        "answer": true,
+        "explanation": "正确！所有编码字符全落在叶子节点上，互不为祖先，天然满足无歧义前缀码性质。"
+      },
+      {
+        "id": "l6-m1-tf04",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "在标准 $n$ 位格雷码序列中，任意两个相邻格雷码的二进制表示恰好只有 1 个比特位不同。",
+        "answer": true,
+        "explanation": "正确！并且首尾两个格雷码也恰好只有 1 位不同。"
+      },
+      {
+        "id": "l6-m1-tf05",
+        "score": 2,
+        "kpIds": ["L6-K03-DFS"],
+        "stem": "在使用 DFS 统计从迷宫起点到终点的**所有简单路径总数**时，为了不漏走路径，每次递归调用返回后都必须把当前格子的 `vis` 标记重新改回 `false`（回溯）。",
+        "answer": true,
+        "explanation": "正确！统计所有路径必须撤销现场，让其他分支也能合法经过该格子。"
+      },
+      {
+        "id": "l6-m1-tf06",
+        "score": 2,
+        "kpIds": ["L6-K03-BFS"],
+        "stem": "广度优先搜索（BFS）由于需要保存同一层尚未扩展的节点，其底层辅助数据结构通常是栈（`std::stack`）。",
+        "answer": false,
+        "explanation": "错误！BFS 使用的是先进先出的队列（std::queue），DFS 才依赖栈。"
+      },
+      {
+        "id": "l6-m1-tf07",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "stem": "将 0-1 背包优化为一维数组 `dp[j]` 时，如果把内层循环误写成 `for (int j = w[i]; j <= W; j++)`（正序枚举），代码逻辑就会变成允许同一物品无限次装入的完全背包。",
+        "answer": true,
+        "explanation": "正确！正序枚举会让刚更新的 dp[j - w[i]] 在同一件物品内被再次叠加。"
+      },
+      {
+        "id": "l6-m1-tf08",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "C++ 中一个类的析构函数可以像构造函数一样，通过编写不同的参数列表来进行函数重载。",
+        "answer": false,
+        "explanation": "错误！一个类只能有一个析构函数，且绝不能带任何参数，不能重载。"
+      },
+      {
+        "id": "l6-m1-tf09",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "若基类 `Base` 的成员函数 `show()` 被声明为 `virtual`，派生类 `Sub` 重写了 `show()`，则通过 `Base* p = new Sub(); p->show();` 调用的是 `Sub::show()`。",
+        "answer": true,
+        "explanation": "正确！满足继承 + virtual 虚函数重写 + 基类指针调用，触发运行期动态多态。"
+      },
+      {
+        "id": "l6-m1-tf10",
+        "score": 2,
+        "kpIds": ["L6-K06-STACK-QUEUE"],
+        "stem": "在一个底层数组容量为 `M` 的循环队列中，若约定牺牲 1 个空位来区分队空与队满，则队列中最多能同时存放 `M - 1` 个元素。",
+        "answer": true,
+        "explanation": "正确！此时队空条件为 front == rear，队满条件为 (rear + 1) % M == front。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l6-m1-code01",
+        "score": 25,
+        "kpIds": ["L6-K03-BFS", "L6-K06-STACK-QUEUE"],
+        "title": "T1：星森迷宫逃生最少步数（BFS 最短路）",
+        "description": "输入一个 $n$ 行 $m$ 列的森罗迷宫（$1 \\le n, m \\le 100$），地图由 `.`（空地）、`#`（树墙）、`S`（起点）和 `E`（出口）组成。\n星仔每次可以向上下左右 4 个方向移动 1 步，不能走出边界也不能撞墙。\n请你用 **BFS 广度优先搜索** 求出从 `S` 走到 `E` 的**最少步数**；如果无法到达出口，请输出 `-1`！",
+        "constraintsHint": "标准网格 BFS！先扫描找到 S 和 E 的坐标，把 `dist` 全部 `memset` 为 `-1`，起点 `dist[sr][sc] = 0` 入队，入队邻居的瞬间立刻写 `dist[nr][nc] = dist[r][c] + 1`！",
+        "templateCode": "#include <iostream>\n#include <queue>\n#include <string>\n#include <cstring>\nusing namespace std;\n\nstruct Node { int r, c; };\nconst int MAXN = 105;\nconst int dr[4] = {-1, 1, 0, 0};\nconst int dc[4] = {0, 0, -1, 1};\nstring g[MAXN];\nint dist[MAXN][MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "n×m 迷宫，含起点 S、出口 E、空地 '.' 和树墙 '#'",
+          "T": "求 S 到 E 的最少步数（不可达输出 -1）",
+          "A": "找 S/E 坐标；memset(dist, -1)；dist[sr][sc]=0 入队；循环出队扩展四邻并在入队瞬间标 dist",
+          "R": "测 3 4 样例 S..# / .#.. / ...E → 5 步！"
+        },
+        "samples": [
+          { "input": "3 4\nS..#\n.#..\n...E", "output": "5" },
+          { "input": "2 2\nS#\n#E", "output": "-1" }
+        ],
+        "hints": [
+          "提示 1：注意地图里不仅 `.` 能走，出口 `E` 也是合法可踩的格子！只需判断 `if (g[nr][nc] == '#') continue;` 就最干净！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 3×4 迷宫 → 5 与 2×2 堵死 → -1",
+          "已在入队瞬间标记 dist[nr][nc] 防重复入队"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：误用 DFS 导致部分样例输出偏大或超时" },
+          { "points": 20, "label": "20 分：BFS 框架正确，但漏判目标格 'E' 可走或出队才标 vis" },
+          { "points": 25, "label": "25 分：标准队列 BFS + 入队即标记，时间 O(nm) 满分！" }
+        ],
+        "referenceCode": "#include <iostream>\n#include <queue>\n#include <string>\n#include <cstring>\nusing namespace std;\n\nstruct Node { int r, c; };\nconst int MAXN = 105;\nconst int dr[4] = {-1, 1, 0, 0};\nconst int dc[4] = {0, 0, -1, 1};\nstring g[MAXN];\nint dist[MAXN][MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    int sr = 0, sc = 0, er = 0, ec = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> g[i];\n        for (int j = 0; j < m; j++) {\n            if (g[i][j] == 'S') { sr = i; sc = j; }\n            if (g[i][j] == 'E') { er = i; ec = j; }\n        }\n    }\n    memset(dist, -1, sizeof(dist));\n    queue<Node> q;\n    dist[sr][sc] = 0;\n    q.push({sr, sc});\n    while (!q.empty()) {\n        Node cur = q.front(); q.pop();\n        if (cur.r == er && cur.c == ec) break;\n        for (int d = 0; d < 4; d++) {\n            int nr = cur.r + dr[d], nc = cur.c + dc[d];\n            if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;\n            if (g[nr][nc] == '#' || dist[nr][nc] != -1) continue;\n            dist[nr][nc] = dist[cur.r][cur.c] + 1;\n            q.push({nr, nc});\n        }\n    }\n    cout << dist[er][ec] << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l6-m1-code02",
+        "score": 25,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "title": "T2：星际饮水补给站（0-1 背包最小花费变形 · 对标 B3873）",
+        "description": "星仔需要准备**至少 $L$ 升**星际净水（$1 \\le L \\le 2000$）。商店里有 $N$ 桶不同规格的净水（$1 \\le N \\le 500$），**每桶最多买 1 次**！第 `i` 桶水有水量 `vol[i]` 升，售价 `cost[i]` 星币（$1 \\le \\text{cost}_i \\le 10^6$）。\n请你用 **0-1 背包变形 DP** 求出：凑够**至少 $L$ 升**净水所需支付的**最少总星币**；如果把全店所有水都买光也不够 $L$ 升，输出 `no solution`！",
+        "constraintsHint": "对标 2023 年 9 月六级真题《小杨买饮料》(B3873)！\n定义 `dp[j]` = 凑够“恰好或封顶为 `j` 升”（超过 `L` 升的部分统一记到 `dp[L]` 格子里！）的最少花费！\n初值 `dp[0] = 0`，`dp[1..L] = INF`（`long long` 级别 `1e18`）！对每桶水 `(vol, cost)` 倒序更新 `int nxt = min(L, j + vol); dp[nxt] = min(dp[nxt], dp[j] + cost);`（从 `j = L` 倒序到 `0`）！",
+        "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXL = 2005;\nconst long long INF = 1000000000000000000LL;\nlong long dp[MAXL];\n\nint main() {\n    int N = 0, L = 0;\n    cin >> N >> L;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "N 桶限量水（每桶 vol, cost）与至少目标 L 升",
+          "T": "输出凑够 >= L 升水的最小总花费（不够输出 no solution）",
+          "A": "dp[0]=0, dp[1..L]=INF；每桶水倒序 j=L downto 0，若 dp[j]<INF 则用 dp[j]+cost 更新 dp[min(L, j+vol)]",
+          "R": "测 N=3, L=10 / (4,5), (7,6), (6,8) → 买第 1+2 桶得 11 升花 11 星币最优！"
+        },
+        "samples": [
+          { "input": "3 10\n4 5\n7 6\n6 8", "output": "11" },
+          { "input": "2 20\n5 10\n8 15", "output": "no solution" }
+        ],
+        "hints": [
+          "提示 1：因为把大于 L 的水量全部封顶压进 `dp[L]`，所以最后只要看 `dp[L]` 是不是还等于 `INF` 就能直接知道有没有解！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 3 10 → 11（超出 L 升的 11 升被正确纳入）与 2 20 → no solution",
+          "已使用倒序 j-- 防止同一桶水被重复购买，且全程 long long"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：只算了“恰好等于 L 升”，漏掉了买到 > L 升更便宜的方案" },
+          { "points": 20, "label": "20 分：思路正确，但未倒序枚举或未开 long long" },
+          { "points": 25, "label": "25 分：封顶式 0-1 背包求最小花费，时间 O(NL) 满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "真题原型：洛谷 B3873 [GESP202309 六级] 小杨买饮料",
+          "url": "https://www.luogu.com.cn/problem/B3873"
+        },
+        "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXL = 2005;\nconst long long INF = 1000000000000000000LL;\nlong long dp[MAXL];\n\nint main() {\n    int N = 0, L = 0;\n    cin >> N >> L;\n    dp[0] = 0;\n    for (int j = 1; j <= L; j++) dp[j] = INF;\n    for (int i = 0; i < N; i++) {\n        int vol = 0;\n        long long cost = 0;\n        cin >> vol >> cost;\n        for (int j = L; j >= 0; j--) {\n            if (dp[j] == INF) continue;\n            int nxt = min(L, j + vol);\n            if (dp[j] + cost < dp[nxt]) dp[nxt] = dp[j] + cost;\n        }\n    }\n    if (dp[L] == INF) cout << \"no solution\" << endl;\n    else cout << dp[L] << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

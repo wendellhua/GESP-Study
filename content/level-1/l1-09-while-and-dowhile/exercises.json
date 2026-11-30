@@ -1,0 +1,122 @@
+{
+  "lessonId": "l1-09-while-and-dowhile",
+  "objectiveQuestions": [
+    {
+      "id": "l1-09-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-WHILE"],
+      "stem": "执行下面这段代码后，屏幕上输出的 `cnt` 是？\n```cpp\nint n = 2026, cnt = 0;\nwhile (n > 0) {\n    cnt++;\n    n /= 10;\n}\ncout << cnt;\n```",
+      "options": ["A. 3", "B. 4", "C. 5", "D. 死循环"],
+      "answer": "B",
+      "explanation": "n 依次变为 202 → 20 → 2 → 0，共循环 4 次，正好统计出 2026 是 4 位数。"
+    },
+    {
+      "id": "l1-09-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-WHILE"],
+      "stem": "执行以下代码后，`x` 的最终输出值是？\n```cpp\nint x = 10;\ndo {\n    x += 5;\n} while (x < 10);\ncout << x;\n```",
+      "options": ["A. 10", "B. 15", "C. 20", "D. 什么都不输出"],
+      "answer": "B",
+      "explanation": "do-while 先执行一次循环体让 x 从 10 变成 15，再判断 15 < 10 为假退出，最终输出 15。"
+    },
+    {
+      "id": "l1-09-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K04-WHILE", "L1-K03-LOOP"],
+      "stem": "在 C++ 中，任何一段使用 `for` 循环编写的程序，原则上都可以改写成等价的 `while` 循环。",
+      "answer": true,
+      "explanation": "正确！把初始化放在 while 之前，把步长更新放进循环体末尾，for 循环就能等价改写为 while 循环。"
+    },
+    {
+      "id": "l1-09-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-WHILE"],
+      "stem": "下面哪一段 `while` 循环会导致**死循环**（永远停不下来）？",
+      "options": [
+        "A. int i = 1; while (i <= 5) { i++; }",
+        "B. int i = 5; while (i > 0) { i--; }",
+        "C. int i = 1; while (i <= 5) { cout << i; }",
+        "D. int i = 10; while (i < 5) { cout << i; }"
+      ],
+      "answer": "C",
+      "explanation": "选项 C 循环体内没有修改 i 的值，i 永远等于 1，永远满足 i <= 5，因此陷入死循环。"
+    },
+    {
+      "id": "l1-09-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K04-WHILE"],
+      "stem": "用 `while (n > 0)` 拆解整数数位时，取出个位 `n % 10` 之后，为了砍掉个位让数字缩短一位，应该执行 `n ____ 10;`（填写复合赋值运算符）",
+      "answer": "/=",
+      "explanation": "n /= 10 等价于 n = n / 10，整数除法砍掉最后一位数字。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-09-code-1",
+      "tier": "required",
+      "title": "星舰能量衰减倒计时",
+      "kpIds": ["L1-K03-LOOP", "L1-K04-WHILE"],
+      "description": "一颗星际探测器的初始能量为正整数 $E$（$1 \\le E \\le 10^9$）。\n探测器每工作 1 秒，能量就会减半（按整数除法 `E /= 2` 计算）。\n请你用 `while` 循环算一算：一共经过多少秒后，探测器的能量会刚好降为 `0`？",
+      "constraintsHint": "未知次数循环经典模型！只要 E > 0 就把时间 sec 加 1 并让 E /= 2。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long E = 0;\n    cin >> E;\n    int sec = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "初始能量正整数 E（最高 10^9）",
+        "T": "输出能量变成 0 所需的总秒数 sec",
+        "A": "while (E > 0) { E /= 2; sec++; }",
+        "R": "输入 5（5→2→1→0，3 秒）；输入 1（1→0，1 秒）"
+      },
+      "samples": [
+        { "input": "5", "output": "3" },
+        { "input": "1", "output": "1" }
+      ],
+      "hints": [
+        "提示 1：循环条件是 `while (E > 0)`。",
+        "提示 2：每次循环体执行两句话：`E /= 2;` 和 `sec++;`。",
+        "提示 3：循环结束后输出 `sec` 即可。"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 5 → 3 和 1 → 1",
+        "已测试大数 1000000000（约 30 秒瞬间出答案，没有死循环！）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B2077 角谷猜想（while 必刷经典！）",
+        "url": "https://www.luogu.com.cn/problem/B2077"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long E = 0;\n    cin >> E;\n    int sec = 0;\n    while (E > 0) {\n        E /= 2;\n        sec++;\n    }\n    cout << sec << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-09-code-2",
+      "tier": "challenge",
+      "title": "密码数字倒着写",
+      "kpIds": ["L1-K04-WHILE", "L1-K06-ARITH"],
+      "description": "输入一个正整数 $n$（$1 \\le n \\le 10^9$），请你把它**倒序反转**成一个新的整数并输出（注意：如果原数末尾有 `0`，例如 `1200`，反转后前导零自动消去，输出 `21`）。",
+      "constraintsHint": "反转秘诀：初始化 rev = 0，每次剥下个位 d = n % 10 后执行 rev = rev * 10 + d！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    long long rev = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数 n（1 <= n <= 10^9）",
+        "T": "输出数字反转后的结果 rev（不含前导 0）",
+        "A": "while (n > 0) { rev = rev * 10 + n % 10; n /= 10; }",
+        "R": "输入 12345 输出 54321；输入 1200 输出 21"
+      },
+      "samples": [
+        { "input": "12345", "output": "54321" },
+        { "input": "1200", "output": "21" }
+      ],
+      "hints": [
+        "提示 1：想象把新数字往右边一位一位拼进去：原有数乘 10 腾出个位，再加上新剥下来的 `n % 10`。",
+        "提示 2：核心语句 `rev = rev * 10 + n % 10; n /= 10;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 12345 → 54321 和 1200 → 21",
+        "使用了 long long 防止反转后接近 10^9 溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B3839 [GESP202306 一级] 累计相加",
+        "url": "https://www.luogu.com.cn/problem/B3839"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    long long rev = 0;\n    while (n > 0) {\n        rev = rev * 10 + n % 10;\n        n /= 10;\n    }\n    cout << rev << endl;\n    return 0;\n}"
+    }
+  ]
+}

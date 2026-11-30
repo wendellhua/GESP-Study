@@ -1,0 +1,69 @@
+{
+  "lessonId": "l6-13-dp-knapsack-complete",
+  "objectiveQuestions": [
+    {
+      "id": "l6-13-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "将完全背包问题（每种物品有无限件）优化为一维滚动数组 `dp[j]` 时，内层容量 `j` 的循环方向必须是？",
+      "options": [
+        "A. 从 `w[i]` 到 `W` 从小到大正序枚举",
+        "B. 从 `W` 到 `w[i]` 从大到小倒序枚举",
+        "C. 每次步长为 2 跳跃枚举",
+        "D. 完全背包无法压缩为一维数组"
+      ],
+      "answer": "A",
+      "explanation": "正序枚举使 dp[j] 可以复用本轮刚更新完的 dp[j - w[i]]，等效于当前物品可以无限次放入！"
+    },
+    {
+      "id": "l6-13-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "把整数 `12` 拆分成若干个完全平方数（`1, 4, 9, ...`）之和，最少需要多少个完全平方数？",
+      "options": ["A. 2 个", "B. 3 个", "C. 4 个", "D. 5 个"],
+      "answer": "B",
+      "explanation": "12 = 4 + 4 + 4，只需 3 个！（贪心每次挑最大的 9 会拆成 9+1+1+1 共 4 个，反例证明贪心不行、必须用完全背包 DP！）"
+    },
+    {
+      "id": "l6-13-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "在使用完全背包求解“恰好凑出总金额 `M` 所需的**最少**硬币枚数”时，可以将 `dp[0..M]` 全部初始化为 `0`。",
+      "answer": false,
+      "explanation": "错误！求最小值时必须设 dp[0] = 0，而 dp[1..M] 初始化为极大值 INF，否则 min(0, ...) 永远得 0！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-13-code-1",
+      "tier": "required",
+      "title": "完全背包标准实战：疯狂的采药（注意 long long！）",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "description": "总采药时间为 $T$（$1 \\le T \\le 10^5$），山谷里共有 $M$ 种草药（$1 \\le M \\le 10^3$），每种草药都有**无限株**！采摘一株第 `i` 种草药耗时 `t[i]`、价值 `v[i]`（$1 \\le v_i \\le 10^4$）。\n请你用一维正序**完全背包**求出：在总时间 $T$ 内最多能采到总价值多少的草药？（提示：答案可能非常大，务必使用 `long long`！）",
+      "constraintsHint": "把 dp 数组开成 `long long dp[100005]`！对每种草药 `(t, v)` 正序循环 `for (int j = t; j <= T; j++) dp[j] = max(dp[j], dp[j - t] + v);`！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXT = 100005;\nlong long dp[MAXT];\n\nint main() {\n    int T = 0, M = 0;\n    cin >> T >> M;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "总时间 T (<=1e5)、M 种无限草药的耗时 t 与价值 v",
+        "T": "输出不超过总时间 T 的最大总价值（long long）",
+        "A": "对每种草药从 j=t 正序到 T 更新 dp[j] = max(dp[j], dp[j-t] + v)，输出 dp[T]",
+        "R": "测 T=70, M=3 / (71,100), (69,1), (1,2) → 全采 70 株第 3 种，价值 140！"
+      },
+      "samples": [
+        { "input": "70 3\n71 100\n69 1\n1 2", "output": "140" }
+      ],
+      "hints": [
+        "提示 1：正序循环 `for (int j = t; j <= T; j++)` 一行定乾坤，并切记用 `long long` 防爆 int！"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 70 3 → 140",
+        "已使用 long long 存储 dp 数组"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 P11246 [GESP202409 六级] 小杨和整数拆分",
+        "url": "https://www.luogu.com.cn/problem/P11246"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXT = 100005;\nlong long dp[MAXT];\n\nint main() {\n    int T = 0, M = 0;\n    cin >> T >> M;\n    for (int i = 0; i < M; i++) {\n        int t = 0;\n        long long v = 0;\n        cin >> t >> v;\n        for (int j = t; j <= T; j++) {\n            dp[j] = max(dp[j], dp[j - t] + v);\n        }\n    }\n    cout << dp[T] << endl;\n    return 0;\n}"
+    }
+  ]
+}

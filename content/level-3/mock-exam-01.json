@@ -1,0 +1,313 @@
+{
+  "examId": "l3-mock-01",
+  "level": 3,
+  "title": "GESP C++ 三级全真模拟卷（第一套 · 摸底诊断卷）",
+  "subtitle": "100% 对标 CCF GESP 三级官方标准（C++11，不含 VLA，全量覆盖 6 大知识块）",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l3-m1-sc01",
+        "score": 2,
+        "kpIds": ["L3-K01-ENCODE"],
+        "stem": "在 8 位有符号二进制表示中，十进制数 `-9` 的**补码**是？",
+        "options": ["A. 10001001", "B. 11110110", "C. 11110111", "D. 00001001"],
+        "answer": "C",
+        "explanation": "-9 原码 10001001 → 符号位不变其余取反得反码 11110110 → 末位加 1 得补码 11110111。"
+      },
+      {
+        "id": "l3-m1-sc02",
+        "score": 2,
+        "kpIds": ["L3-K01-ENCODE"],
+        "stem": "一个 8 位有符号整数的**补码**为 `10000000`，它表示的十进制数是？",
+        "options": ["A. -0", "B. -127", "C. -128", "D. +128"],
+        "answer": "C",
+        "explanation": "8 位补码把原码浪费的 -0（10000000）专门分配给了 -128，因此范围是 -128 ~ +127。"
+      },
+      {
+        "id": "l3-m1-sc03",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "将十进制整数 `45` 转换为二进制，结果是？",
+        "options": ["A. 101101", "B. 101011", "C. 110101", "D. 101110"],
+        "answer": "A",
+        "explanation": "45 = 32 + 8 + 4 + 1 = (101101)_2。"
+      },
+      {
+        "id": "l3-m1-sc04",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "二进制数 `(11010110)_2` 转换为**十六进制**是？",
+        "options": ["A. C6", "B. D6", "C. D5", "D. E6"],
+        "answer": "B",
+        "explanation": "从右往左每 4 位切开：1101 (8+4+1=13=D) | 0110 (4+2=6)，结果 D6。"
+      },
+      {
+        "id": "l3-m1-sc05",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "八进制数 `(34)_8` 加上十六进制数 `(10)_{16}` 的结果（用十进制表示）是？",
+        "options": ["A. 38", "B. 44", "C. 48", "D. 52"],
+        "answer": "B",
+        "explanation": "(34)_8 = 3×8 + 4 = 28；(10)_16 = 16；28 + 16 = 44。"
+      },
+      {
+        "id": "l3-m1-sc06",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "在 C++ 中，表达式 `(14 & 11) ^ 2` 的计算结果是？",
+        "options": ["A. 8", "B. 10", "C. 12", "D. 6"],
+        "answer": "A",
+        "explanation": "14=(1110)_2, 11=(1011)_2；14 & 11 = (1010)_2 = 10；10 ^ 2 = (1010 ^ 0010) = (1000)_2 = 8。"
+      },
+      {
+        "id": "l3-m1-sc07",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "已知 `int x = 7;`，表达式 `(x << 1) + (x >> 1)` 的值是？",
+        "options": ["A. 14", "B. 17", "C. 18", "D. 21"],
+        "answer": "B",
+        "explanation": "7 << 1 = 14；7 >> 1 = 3（整除 2）；14 + 3 = 17。"
+      },
+      {
+        "id": "l3-m1-sc08",
+        "score": 2,
+        "kpIds": ["L3-K04-DESC"],
+        "stem": "下列关于算法特征的叙述，**错误**的是？",
+        "options": [
+          "A. 算法必须在有限步之内结束",
+          "B. 算法的每一步都应当含义确切、无二义性",
+          "C. 算法可以没有输入，但至少必须有一个输出",
+          "D. 算法只能用 C++ 语言来描述，不能用自然语言或伪代码描述"
+        ],
+        "answer": "D",
+        "explanation": "算法可以用自然语言、流程图、伪代码以及各种编程语言描述。"
+      },
+      {
+        "id": "l3-m1-sc09",
+        "score": 2,
+        "kpIds": ["L3-K04-ENUM"],
+        "stem": "使用枚举算法在长度为 `8` 的数组中检查所有不同下标对 `(i, j)`（$0 \\le i < j < 8$），一共需要检验多少对？",
+        "options": ["A. 28", "B. 36", "C. 56", "D. 64"],
+        "answer": "A",
+        "explanation": "8 × 7 / 2 = 28 对。"
+      },
+      {
+        "id": "l3-m1-sc10",
+        "score": 2,
+        "kpIds": ["L3-K04-SIM"],
+        "stem": "机器人从坐标 `x = 0` 出发，遇到 `'R'` 加 2、遇到 `'L'` 减 1。执行指令串 `\"RRLRL\"` 后，最终 `x` 等于？",
+        "options": ["A. 3", "B. 4", "C. 5", "D. 6"],
+        "answer": "B",
+        "explanation": "共 3 个 R（+6）和 2 个 L（-2），最终位置 6 - 2 = 4。"
+      },
+      {
+        "id": "l3-m1-sc11",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-BASIC"],
+        "stem": "定义定长数组 `int a[5] = {2, 4, 6};`，则 `a[0] + a[2] + a[4]` 的值是？",
+        "options": ["A. 8", "B. 10", "C. 12", "D. 随机垃圾值"],
+        "answer": "A",
+        "explanation": "a[0]=2, a[1]=4, a[2]=6, 未写出的 a[3]=0, a[4]=0，故 2 + 6 + 0 = 8。"
+      },
+      {
+        "id": "l3-m1-sc12",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-APP"],
+        "stem": "运行以下代码后，`b[2]` 的值是？\n```cpp\nint a[5] = {1, 2, 2, 3, 2};\nint b[5] = {0};\nfor (int i = 0; i < 5; i++) b[a[i]]++;\n```",
+        "options": ["A. 1", "B. 2", "C. 3", "D. 4"],
+        "answer": "C",
+        "explanation": "b 是频次桶数组，数字 2 在 a 中出现了 3 次，所以 b[2] = 3。"
+      },
+      {
+        "id": "l3-m1-sc13",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-BASIC"],
+        "stem": "已知 `string s = \"gesp\";`，执行 `s[0] = s[0] - 'a' + 'A'; cout << s;` 后输出？",
+        "options": ["A. gesp", "B. Gesp", "C. GESP", "D. 71esp"],
+        "answer": "B",
+        "explanation": "只修改了下标 0 的第一个字符 'g' 为大写 'G'，因此输出 Gesp。"
+      },
+      {
+        "id": "l3-m1-sc14",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-FUNC"],
+        "stem": "已知 `string s = \"hello_world\";`，执行 `cout << s.substr(6, 5);` 后输出的是？",
+        "options": ["A. _worl", "B. world", "C. hello", "D. orld"],
+        "answer": "B",
+        "explanation": "h(0)e(1)l(2)l(3)o(4)_(5)w(6)o(7)r(8)l(9)d(10)，从下标 6 开始取长度 5 得到 \"world\"。"
+      },
+      {
+        "id": "l3-m1-sc15",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-FUNC"],
+        "stem": "已知 `string s = \"abcabc\";`，则 `s.find(\"bc\")` 的返回值是？",
+        "options": ["A. 0", "B. 1", "C. 4", "D. 2"],
+        "answer": "B",
+        "explanation": "find() 返回子串首次出现的下标，\"bc\" 第一次出现在下标 1。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l3-m1-tf01",
+        "score": 2,
+        "kpIds": ["L3-K01-ENCODE"],
+        "stem": "对于任意正整数，它的二进制原码、反码和补码都是完全相同的。",
+        "answer": true,
+        "explanation": "正确！正数三码合一。"
+      },
+      {
+        "id": "l3-m1-tf02",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "二进制数转为八进制数时，应从右往左每 3 位一组进行转换，不足 3 位时在最左边补 0。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l3-m1-tf03",
+        "score": 2,
+        "kpIds": ["L3-K02-BASE"],
+        "stem": "数字串 `178` 既可以表示十进制数，也可以表示合法的八进制数。",
+        "answer": false,
+        "explanation": "错误！八进制只允许出现 0~7，出现数字 8 一定不是八进制。"
+      },
+      {
+        "id": "l3-m1-tf04",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "对于任意整数 `a`，按位异或表达式 `a ^ a` 的结果恒等于 `0`。",
+        "answer": true,
+        "explanation": "正确！相同位异或全为 0。"
+      },
+      {
+        "id": "l3-m1-tf05",
+        "score": 2,
+        "kpIds": ["L3-K03-BITWISE"],
+        "stem": "在 C++ 中，按位与运算符 `&` 的优先级高于关系运算符 `==`，因此 `if (x & 1 == 1)` 可以安全判断奇数而无需加括号。",
+        "answer": false,
+        "explanation": "错误！& 的优先级低于 ==，必须加括号写成 if ((x & 1) == 1)。"
+      },
+      {
+        "id": "l3-m1-tf06",
+        "score": 2,
+        "kpIds": ["L3-K04-DESC"],
+        "stem": "伪代码可以直接表达算法逻辑，帮助理清思路，但不能直接交给 C++ 编译器编译运行。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l3-m1-tf07",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-BASIC"],
+        "stem": "定义数组 `int a[100];` 后，程序可以安全合法地读写 `a[100]`。",
+        "answer": false,
+        "explanation": "错误！合法下标是 0~99，访问 a[100] 会越界。"
+      },
+      {
+        "id": "l3-m1-tf08",
+        "score": 2,
+        "kpIds": ["L3-K05-ARR-APP"],
+        "stem": "把长度为 `n` 的一维数组原地首尾反转时，循环交换次数只需进行 `n / 2` 次。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l3-m1-tf09",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-BASIC"],
+        "stem": "使用 `cin >> s` 读入一个包含空格的英文句子时，可以把整行（含空格）完整读入到 `s` 中。",
+        "answer": false,
+        "explanation": "错误！cin 遇到空格就会停止，读含空格整行需要用 getline(cin, s)。"
+      },
+      {
+        "id": "l3-m1-tf10",
+        "score": 2,
+        "kpIds": ["L3-K06-STR-FUNC"],
+        "stem": "在 `string` 中，`s.find(\"cat\") == string::npos` 表示字符串 `s` 里没有出现过子串 `\"cat\"`。",
+        "answer": true,
+        "explanation": "正确！"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l3-m1-code01",
+        "score": 25,
+        "kpIds": ["L3-K05-ARR-BASIC", "L3-K05-ARR-APP", "L3-K04-SIM"],
+        "title": "T1：比特城图书借阅室统计",
+        "description": "比特密码城图书馆有 $N$ 本编号为 `1` 到 $N$ 的热门图书（$1 \\le N \\le 1000$），最初全部在馆（状态为 `1`）。\n接下来一天内发生了 $M$ 次操作（$1 \\le M \\le 2000$），每次操作输入两个整数 `op` 和 `id`（$1 \\le id \\le N$）：\n- 若 `op == 1`：尝试借出 `id` 号书——**只有当它当前在馆时**才借出成功（变为不在馆 `0`），同时让该书的**被借阅次数加 1**；若本就不在馆则忽略本次操作；\n- 若 `op == 2`：归还 `id` 号书（变为在馆 `1`）。\n\n操作全部结束后，请你输出两行：\n- 第一行：当前**仍在馆**的图书总本数；\n- 第二行：当天**被借阅次数最多**的图书编号（若并列，输出编号最小的那个）。",
+        "constraintsHint": "开两个全局定长数组（绝不用 VLA！）：bool inLib[1005]（1..N 初始化为 true）和 int borrowCnt[1005]（自动清零）！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nbool inLib[MAXN];\nint borrowCnt[MAXN];\n\nint main() {\n    int N = 0, M = 0;\n    cin >> N >> M;\n    for (int i = 1; i <= N; i++) inLib[i] = true;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "N 本书初始全在馆，M 次借(1)/还(2)操作（仅在馆可借并计次）",
+          "T": "第 1 行输出最终在馆总数，第 2 行输出借阅次数最多的最小编号",
+          "A": "维护 inLib[id] 与 borrowCnt[id]；op==1 且 inLib[id] 时置 false 并 borrowCnt[id]++；op==2 时置 true",
+          "R": "测 N=3, M=4: (1,2),(1,2)[忽略!],(2,2),(1,2) → 在馆 2 本(1和3)，借阅最多是 2 号(2次)"
+        },
+        "samples": [
+          { "input": "3 4\n1 2\n1 2\n2 2\n1 2", "output": "2\n2" }
+        ],
+        "hints": [
+          "提示 1：千万注意当 `id` 号书已经借出（`inLib[id] == false`）时，再来一次 `op == 1` 不能给 `borrowCnt[id]` 加 1！",
+          "提示 2：找最大借阅次数从 `1` 扫到 `N`，用严格大于 `>` 更新，自然保证并列时选最小编号（哪怕全是 0 次也输出 1 号）！"
+        ],
+        "selfCheckChecklist": [
+          "已通过样例（输出 2 和 2）",
+          "已测“全部借阅次数都是 0”时正确输出在馆 N 和最小编号 1"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：能维护在馆状态，但漏判“已借出时再次借阅不计次”" },
+          { "points": 20, "label": "20 分：主逻辑正确，但并列最大时误用了 >= 选成较大编号" },
+          { "points": 25, "label": "25 分：所有样例、重复借阅拦截与并列边界均满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3867 小杨的储蓄 & B3842 春游",
+          "url": "https://www.luogu.com.cn/problem/B3867"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nbool inLib[MAXN];\nint borrowCnt[MAXN];\n\nint main() {\n    int N = 0, M = 0;\n    cin >> N >> M;\n    for (int i = 1; i <= N; i++) inLib[i] = true;\n    for (int i = 0; i < M; i++) {\n        int op = 0, id = 0;\n        cin >> op >> id;\n        if (op == 1) {\n            if (inLib[id]) {\n                inLib[id] = false;\n                borrowCnt[id]++;\n            }\n        } else if (op == 2) {\n            inLib[id] = true;\n        }\n    }\n    int stayCnt = 0, bestId = 1, bestCnt = -1;\n    for (int i = 1; i <= N; i++) {\n        if (inLib[i]) stayCnt++;\n        if (borrowCnt[i] > bestCnt) {\n            bestCnt = borrowCnt[i];\n            bestId = i;\n        }\n    }\n    cout << stayCnt << endl << bestId << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l3-m1-code02",
+        "score": 25,
+        "kpIds": ["L3-K06-STR-FUNC", "L3-K06-STR-BASIC", "L3-K04-ENUM"],
+        "title": "T2：星际密文关键词频次与脱敏",
+        "description": "输入一行仅包含**英文字母与连字符 `-`** 的密文串 $S$（长度不超过 200），按 `-` 分割出若干个单词（保证不含连续的 `-` 且首尾不是 `-`）。\n第二行输入一个目标关键词 $W$（不含 `-`）。\n请你**忽略字母大小写差异**完成两件事：\n1. 统计分割出的单词中，与 $W$ 完全匹配（忽略大小写）的单词一共有多少个；\n2. 将原密文串中所有匹配到的单词全部替换成等长的星号 `*`（例如匹配 `Cat` 替换成 `***`），其余单词保持原大小写不变，输出脱敏后的完整密文串。",
+        "constraintsHint": "用“末尾补 '-' 分割法”逐个切出单词 token！把 token 和 W 都临时转小写做比较，匹配就输出 token.size() 个 '*'，否则原样输出 token！",
+        "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string S, W;\n    cin >> S >> W;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "连字符分隔的密文串 S 与目标词 W（忽略大小写匹配）",
+          "T": "第 1 行输出匹配次数；第 2 行输出匹配词变等长 '*' 后的密文",
+          "A": "先把 W 全转小写 lowW；给 S 补 '-' 切出每个 token，生成小写副本 lowT 与 lowW 对比",
+          "R": "测 Cat-dog-CAT-cater / cat → 2 次（注意 cater 不是完整词 cat！），输出 ***-dog-***-cater"
+        },
+        "samples": [
+          { "input": "Cat-dog-CAT-cater\ncat", "output": "2\n***-dog-***-cater" }
+        ],
+        "hints": [
+          "提示 1：千万不要直接对整串 `S` 用 `S.find(W)`，那样会把 `cater` 里的前缀 `cat` 误替换掉！必须先按 `-` 分割成独立单词再整词比对！",
+          "提示 2：生成一个与 `token` 等长的星号串可以直接写 `string(token.size(), '*')`！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 Cat-dog-CAT-cater / cat → 2 和 ***-dog-***-cater（未误伤 cater！）",
+          "确认输出末尾没有多出一个多余的连字符 '-'"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：忘记忽略大小写，或用 find 误替换了 cater 的前缀" },
+          { "points": 20, "label": "20 分：逻辑基本正确，但末尾多输出了一个多余的 '-'" },
+          { "points": 25, "label": "25 分：完整整词忽略大小写匹配与精准脱敏排版满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3843 [GESP202306 三级] 密码合规",
+          "url": "https://www.luogu.com.cn/problem/B3843"
+        },
+        "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string S, W;\n    cin >> S >> W;\n    string lowW = W;\n    for (int i = 0; i < (int)lowW.size(); i++) {\n        if (lowW[i] >= 'A' && lowW[i] <= 'Z') lowW[i] = lowW[i] - 'A' + 'a';\n    }\n    S += '-';\n    string token = \"\";\n    string out = \"\";\n    int cnt = 0;\n    bool first = true;\n    for (int i = 0; i < (int)S.size(); i++) {\n        if (S[i] != '-') {\n            token += S[i];\n            continue;\n        }\n        string lowT = token;\n        for (int j = 0; j < (int)lowT.size(); j++) {\n            if (lowT[j] >= 'A' && lowT[j] <= 'Z') lowT[j] = lowT[j] - 'A' + 'a';\n        }\n        if (!first) out += '-';\n        first = false;\n        if (lowT == lowW) {\n            cnt++;\n            out += string(token.size(), '*');\n        } else {\n            out += token;\n        }\n        token = \"\";\n    }\n    cout << cnt << endl << out << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

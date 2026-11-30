@@ -1,0 +1,383 @@
+{
+  "level": 6,
+  "title": "GESP C++ 六级静态扩展题库",
+  "description": "配合 L6 两套固定 180 分钟全真模拟卷聚合为 48 单选 · 32 判断 · 7 编程的大题池，支持一键生成全真均衡随机卷与薄弱点突击卷。",
+  "singleChoice": [
+    {
+      "id": "l6-bk-sc01",
+      "score": 2,
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "一个由 3 棵互不相连的树构成的森林，总共包含 15 个节点，那么这个森林一共有多少条边？",
+      "options": ["A. 12", "B. 13", "C. 14", "D. 15"],
+      "answer": "A",
+      "explanation": "每棵树边数比点数少 1，k 棵树的森林总边数 = n - k = 15 - 3 = 12！"
+    },
+    {
+      "id": "l6-bk-sc02",
+      "score": 2,
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "已知二叉树的前序遍历是 `ABDC`，中序遍历是 `DBAC`，则它的**后序遍历**是？",
+      "options": ["A. DBCA", "B. BDCA", "C. DCBA", "D. BCDA"],
+      "answer": "A",
+      "explanation": "根 A；左子树 DB（前序 BD → 根 B，左孩子 D，后序 DB），右子树 C，后序合为 DBCA！"
+    },
+    {
+      "id": "l6-bk-sc03",
+      "score": 2,
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "以下哪个数字**不可能**是一棵满二叉树的总节点数？",
+      "options": ["A. 7", "B. 15", "C. 31", "D. 62"],
+      "answer": "D",
+      "explanation": "满二叉树总节点数必须形如 2^h - 1（1, 3, 7, 15, 31, 63, ...），62 不是 2^h - 1！"
+    },
+    {
+      "id": "l6-bk-sc04",
+      "score": 2,
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "一棵包含 100 个节点的完全二叉树（根编号 1），编号为 `40` 的节点是它的左孩子还是右孩子？它的左孩子编号是多少？",
+      "options": [
+        "A. 左孩子，左孩子编号 80",
+        "B. 右孩子，左孩子编号 80",
+        "C. 左孩子，左孩子编号 81",
+        "D. 叶子节点，无左孩子"
+      ],
+      "answer": "A",
+      "explanation": "40 是偶数，故为父节点 20 的左孩子；其左孩子编号为 2 * 40 = 80 <= 100！"
+    },
+    {
+      "id": "l6-bk-sc05",
+      "score": 2,
+      "kpIds": ["L6-K02-CODING"],
+      "stem": "有 4 个字符的频次分别为 `3, 5, 6, 10`，用它们构造最优哈夫曼树的带权路径长度 WPL 等于？",
+      "options": ["A. 42", "B. 46", "C. 48", "D. 52"],
+      "answer": "B",
+      "explanation": "合并 3+5=8(累计8)，6+8=14(累计22)，10+14=24(累计46)！WPL = 46！"
+    },
+    {
+      "id": "l6-bk-sc06",
+      "score": 2,
+      "kpIds": ["L6-K02-CODING"],
+      "stem": "下列哪组二进制编码满足**合法前缀编码**（任意一个码字都不是另一个码字的前缀）？",
+      "options": [
+        "A. {0, 01, 10, 11}",
+        "B. {00, 01, 10, 101}",
+        "C. {0, 10, 110, 111}",
+        "D. {1, 11, 111, 0}"
+      ],
+      "answer": "C",
+      "explanation": "A 中 0 是 01 的前缀；B 中 10 是 101 的前缀；D 中 1 是 11 的前缀；只有 C 两两互不为前缀！"
+    },
+    {
+      "id": "l6-bk-sc07",
+      "score": 2,
+      "kpIds": ["L6-K02-CODING"],
+      "stem": "十进制整数 `13`（二进制 `1101`）对应的标准格雷码（Gray Code）是？",
+      "options": ["A. 1011", "B. 1010", "C. 1111", "D. 0110"],
+      "answer": "A",
+      "explanation": "g(13) = (1101)_2 ^ (0110)_2 = (1011)_2！"
+    },
+    {
+      "id": "l6-bk-sc08",
+      "score": 2,
+      "kpIds": ["L6-K03-DFS"],
+      "stem": "从集合 `{1, 2, 3, 4, 5}` 中用 DFS 选出任意 `3` 个不同数字组成无序组合，一共会找到多少种不同组合？",
+      "options": ["A. 10", "B. 15", "C. 20", "D. 60"],
+      "answer": "A",
+      "explanation": "组合数 C(5, 3) = (5 × 4 × 3) / (3 × 2 × 1) = 10 种。"
+    },
+    {
+      "id": "l6-bk-sc09",
+      "score": 2,
+      "kpIds": ["L6-K03-DFS"],
+      "stem": "在一个 $10 \\times 10$ 的由 0 和 1 组成的矩阵中，统计“上下左右相连的 1 构成的岛屿（连通块）总个数”，使用 DFS 染色时，每个为 1 的格子在标记已访问后应当？",
+      "options": [
+        "A. 不需要撤销标记，因为每个陆地格子只需归属 1 个岛屿",
+        "B. 递归返回后必须撤销标记，以便其他岛屿再次染色",
+        "C. 必须先把矩阵排序",
+        "D. 必须改成用哈夫曼树求解"
+      ],
+      "answer": "A",
+      "explanation": "连通块染色/判连通时，每个点最多访问 1 次、绝不撤销 vis，总时间严格 O(nm)！"
+    },
+    {
+      "id": "l6-bk-sc10",
+      "score": 2,
+      "kpIds": ["L6-K03-BFS"],
+      "stem": "在一个无权图中，起点 `S` 到目标 `T` 的最短距离是 4 条边。使用标准 BFS 从 `S` 出发搜索，当目标 `T` 第一次被放入队列时，队列里刚刚弹出的节点到 `S` 的距离是？",
+      "options": ["A. 2", "B. 3", "C. 4", "D. 5"],
+      "answer": "B",
+      "explanation": "距离为 4 的节点一定是由距离为 3 的节点向外扩展 1 步首次发现并入队的！"
+    },
+    {
+      "id": "l6-bk-sc11",
+      "score": 2,
+      "kpIds": ["L6-K04-DP-LINEAR"],
+      "stem": "青蛙爬 6 级台阶，每次只能爬 1 级或 2 级（`dp[1]=1, dp[2]=2`），爬到第 6 级台阶的方案数是？",
+      "options": ["A. 8", "B. 13", "C. 21", "D. 34"],
+      "answer": "B",
+      "explanation": "斐波那契数列：1, 2, 3, 5, 8, 13，dp[6] = 13！"
+    },
+    {
+      "id": "l6-bk-sc12",
+      "score": 2,
+      "kpIds": ["L6-K04-DP-LINEAR"],
+      "stem": "对数组 `[3, -4, 2, 5, -1, 4, -6]` 求最大连续子段和，答案是多少？",
+      "options": ["A. 7", "B. 9", "C. 10", "D. 11"],
+      "answer": "C",
+      "explanation": "子段 [2, 5, -1, 4] 的和为 2 + 5 - 1 + 4 = 10 最大！"
+    },
+    {
+      "id": "l6-bk-sc13",
+      "score": 2,
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "有 3 种无限供应的硬币，面值分别为 `1, 3, 4` 元。想恰好凑出 `6` 元，最少需要多少枚硬币？",
+      "options": ["A. 1 枚", "B. 2 枚", "C. 3 枚", "D. 4 枚"],
+      "answer": "B",
+      "explanation": "6 = 3 + 3 只需 2 枚！（反例再破贪心：贪心先拿 4 会凑出 4+1+1 共 3 枚！）"
+    },
+    {
+      "id": "l6-bk-sc14",
+      "score": 2,
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "箱子总容积 `V = 10`，有 3 件不可切分的物品（每件最多选 1 次），体积分别为 `4, 6, 7`。装入后箱子最小的剩余空间是？",
+      "options": ["A. 0", "B. 1", "C. 2", "D. 3"],
+      "answer": "A",
+      "explanation": "装入体积为 4 和 6 的两件物品，总占 10，剩余空间为 0！"
+    },
+    {
+      "id": "l6-bk-sc15",
+      "score": 2,
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "在 C++ 类的成员函数内部，哪一个内置隐含指针总是指向正在调用该成员函数的**当前对象自身**？",
+      "options": ["A. self", "B. this", "C. super", "D. root"],
+      "answer": "B",
+      "explanation": "C++ 中每个非静态成员函数内部都隐含 `this` 指针指向当前调用对象本身。"
+    },
+    {
+      "id": "l6-bk-sc16",
+      "score": 2,
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "以下关于 C++ 成员函数声明 `virtual void draw() = 0;` 的说法，正确的是？",
+      "options": [
+        "A. 这是静态成员函数，直接返回整数 0",
+        "B. 这是纯虚函数，包含它的类成为抽象基类，不能直接实例化对象",
+        "C. 这是编译语法错误",
+        "D. 这表示禁止任何派生类重写 draw()"
+      ],
+      "answer": "B",
+      "explanation": "`= 0` 声明纯虚函数，使所在类成为抽象基类（不能直接创建对象），强制具体派生类必须实现该函数。"
+    },
+    {
+      "id": "l6-bk-sc17",
+      "score": 2,
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "将队列中元素 `A, B, C, D` 依次出队并压入一个空栈，然后再把栈内元素全部弹出，则最终得到的输出顺序是？",
+      "options": ["A. A, B, C, D", "B. D, C, B, A", "C. B, A, D, C", "D. C, D, A, B"],
+      "answer": "B",
+      "explanation": "队列保持原序 A,B,C,D 吐出，经过栈的后进先出（LIFO）彻底翻转为 D, C, B, A！"
+    },
+    {
+      "id": "l6-bk-sc18",
+      "score": 2,
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "后缀表达式 `5 9 3 - * 2 +` 的求值结果是？",
+      "options": ["A. 22", "B. 32", "C. 44", "D. -28"],
+      "answer": "B",
+      "explanation": "9 - 3 = 6 → 5 * 6 = 30 → 30 + 2 = 32！"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l6-bk-tf01",
+      "score": 2,
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "高度为 $h$（根为第 1 层）的任意二叉树，第 $h$ 层最多可以有 $2^{h-1}$ 个节点。",
+      "answer": true,
+      "explanation": "正确！第 k 层最多有 2^(k-1) 个节点。"
+    },
+    {
+      "id": "l6-bk-tf02",
+      "score": 2,
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "每一棵满二叉树必然也是一棵完全二叉树，但完全二叉树不一定是满二叉树。",
+      "answer": true,
+      "explanation": "正确！满二叉树是完全二叉树最饱满的特例。"
+    },
+    {
+      "id": "l6-bk-tf03",
+      "score": 2,
+      "kpIds": ["L6-K02-CODING"],
+      "stem": "对于同一组给定的字符频次，构造出的最优哈夫曼树的最小带权路径长度（WPL）一定是唯一的，但树的具体左右形态可能不唯一。",
+      "answer": true,
+      "explanation": "正确！交换左右子树或相等权值合并顺序不同会改变树形态，但最优 WPL 数值唯一。"
+    },
+    {
+      "id": "l6-bk-tf04",
+      "score": 2,
+      "kpIds": ["L6-K02-CODING"],
+      "stem": "在格雷码中，整数 `0` 对应的 4 位格雷码是 `1111`。",
+      "answer": false,
+      "explanation": "错误！g(0) = 0 ^ (0 >> 1) = 0，对应的 4 位格雷码是 0000。"
+    },
+    {
+      "id": "l6-bk-tf05",
+      "score": 2,
+      "kpIds": ["L6-K03-DFS"],
+      "stem": "DFS 回溯算法通过合理的可行性剪枝或最优性剪枝，可以在保证结果完全正确的前提下显著减少搜索状态数。",
+      "answer": true,
+      "explanation": "正确！剪枝是加速搜索最核心的技巧之一。"
+    },
+    {
+      "id": "l6-bk-tf06",
+      "score": 2,
+      "kpIds": ["L6-K03-BFS"],
+      "stem": "如果一个迷宫每走不同格子的体力花费**不相同**（带权图），那么普通的无权 BFS 第一次到达终点时也一定保证总花费最少。",
+      "answer": false,
+      "explanation": "错误！普通 BFS 只能保证边数（步数）最少，带权图最短路需要八级的 Dijkstra 算法！"
+    },
+    {
+      "id": "l6-bk-tf07",
+      "score": 2,
+      "kpIds": ["L6-K04-DP-LINEAR"],
+      "stem": "在二维带障碍网格（只能向右或向下走）路径计数 DP 中，转移方程 `dp[i][j] = dp[i-1][j] + dp[i][j-1]` 满足无后效性。",
+      "answer": true,
+      "explanation": "正确！因为只能向右向下走、没有回头环路，状态转移呈现清晰的有向无环顺序。"
+    },
+    {
+      "id": "l6-bk-tf08",
+      "score": 2,
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "0-1 背包的二维数组 `dp[i][j]` 之所以能压缩为一维数组 `dp[j]`，是因为计算第 `i` 行时只依赖于上一行（第 `i - 1` 行）的数据。",
+      "answer": true,
+      "explanation": "正确！并且由于依赖正上方和左上方，一维更新时必须按 j 从大到小倒序遍历。"
+    },
+    {
+      "id": "l6-bk-tf09",
+      "score": 2,
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "在 C++ 类定义 `class Foo { ... }` 的右大括号后面，必须加上分号 `;`，否则会导致编译错误。",
+      "answer": true,
+      "explanation": "正确！类与结构体定义末尾都必须以分号结尾。"
+    },
+    {
+      "id": "l6-bk-tf10",
+      "score": 2,
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "函数重载（同一作用域内同名函数参数列表不同）属于面向对象编程中的**编译期静态多态**。",
+      "answer": true,
+      "explanation": "正确！编译阶段即根据实参类型与个数绑定具体函数版本。"
+    },
+    {
+      "id": "l6-bk-tf11",
+      "score": 2,
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "在 C++ STL 中，调用 `std::stack::pop()` 会直接返回并删除栈顶元素。",
+      "answer": false,
+      "explanation": "错误！STL 的 stack::pop() 返回值是 void，只负责弹栈不返回值，取值必须先调 st.top()！"
+    },
+    {
+      "id": "l6-bk-tf12",
+      "score": 2,
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "用两个栈可以模拟实现一个标准先进先出（FIFO）队列的全部入队和出队操作。",
+      "answer": true,
+      "explanation": "正确！一个当入队栈、一个当出队栈，出队栈空时把入队栈全部倒进去即负负得正变成 FIFO！"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l6-bk-code01",
+      "score": 25,
+      "kpIds": ["L6-K01-TREE-BASIC", "L6-K03-DFS"],
+      "title": "扩展大题 A：已知前序与中序，还原输出二叉树后序遍历",
+      "description": "输入两行长度相等的仅含不同大写字母的字符串（长度 $\\le 26$），第一行是一棵二叉树的**前序遍历**，第二行是它的**中序遍历**。\n请你通过递归分治还原这棵树的结构，直接输出这棵二叉树的**后序遍历**字符串！",
+      "constraintsHint": "前序首字母 `root = pre[pl]` 就是当前子树根！在中序 `in[il..ir]` 里找到 `root` 的下标 `pos`，算出左子树长度 `leftLen = pos - il`；先递归左子树、再递归右子树，最后 `cout << root;`——连建树数组都不用开！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring pre, in;\n\nvoid solve(int pl, int pr, int il, int ir) {\n    // 补全分治递归：左 → 右 → 输出根\n}\n\nint main() {\n    cin >> pre >> in;\n    solve(0, (int)pre.size() - 1, 0, (int)in.size() - 1);\n    cout << endl;\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "同一棵二叉树的前序遍历 pre 与中序遍历 in",
+        "T": "直接输出它的后序遍历字符串",
+        "A": "若 pl > pr 返回；取根 pre[pl] 在 in 中定界 pos，算 leftLen=pos-il；先 solve 左再 solve 右最后输出根",
+        "R": "测 ABDECF / DBEAFC → DEBFCA！"
+      },
+      "samples": [
+        { "input": "ABDECF\nDBEAFC", "output": "DEBFCA" }
+      ],
+      "hints": [
+        "提示 1：左子树区间：前序 `[pl + 1, pl + leftLen]`，中序 `[il, pos - 1]`；右子树区间：前序 `[pl + leftLen + 1, pr]`，中序 `[pos + 1, ir]`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 ABDECF / DBEAFC → DEBFCA",
+        "已测试只有 1 个节点或斜链树的边界"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 12, "label": "12 分：边界下标偏移 1 位导致死循环或漏字" },
+        { "points": 25, "label": "25 分：15 行分治递归干净利落输出精确后序，满分！" }
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring pre, in;\n\nvoid solve(int pl, int pr, int il, int ir) {\n    if (pl > pr) return;\n    char root = pre[pl];\n    int pos = il;\n    while (in[pos] != root) pos++;\n    int leftLen = pos - il;\n    solve(pl + 1, pl + leftLen, il, pos - 1);\n    solve(pl + leftLen + 1, pr, pos + 1, ir);\n    cout << root;\n}\n\nint main() {\n    cin >> pre >> in;\n    solve(0, (int)pre.size() - 1, 0, (int)in.size() - 1);\n    cout << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l6-bk-code02",
+      "score": 25,
+      "kpIds": ["L6-K03-DFS"],
+      "title": "扩展大题 B：星际群岛统计与最大岛屿面积（DFS 连通块）",
+      "description": "给出一张 $n \\times m$（$1 \\le n, m \\le 100$）的星海扫描图，`1` 表示陆地、`0` 表示海水。\n上下左右直接相邻的陆地连成同一座岛屿。\n请你用 **DFS** 统计：图上一共有多少座独立岛屿，以及面积**最大**的那座岛屿包含多少块陆地？（若全为海水则输出 `0 0`）",
+      "constraintsHint": "标准网格连通块染色 DFS！遇到未访问的 `'1'` 时岛屿数 `cnt++`，调用 `int area = dfs(r, c)`（把相连陆地全部标 `vis` 并累加返回面积），打擂台更新 `maxArea`！注意：连通块问题绝不撤销 `vis`！",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nconst int dr[4] = {-1, 1, 0, 0};\nconst int dc[4] = {0, 0, -1, 1};\nint n = 0, m = 0;\nstring g[MAXN];\nbool vis[MAXN][MAXN];\n\nint dfs(int r, int c) {\n    // 标记当前格并递归统计四向连通陆地数\n}\n\nint main() {\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n×m 的 0/1 星海扫描图",
+        "T": "输出独立岛屿总数与最大岛屿面积",
+        "A": "双重循环扫全图，遇未访问 '1' 令 cnt++ 并 dfs(i, j) 染色算面积打擂台",
+        "R": "测 4 5 示例 → 3 座岛屿，最大面积 4！"
+      },
+      "samples": [
+        { "input": "4 5\n11000\n11000\n00100\n00011", "output": "3 4" }
+      ],
+      "hints": [
+        "提示 1：进入 `dfs(r, c)` 先设 `vis[r][c] = true; int sz = 1;`，对合法未访问的陆地邻居累加 `sz += dfs(nr, nc);` 最后 `return sz;`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4×5 样例 → 3 4",
+        "已测试全 0 图 → 0 0，且没有错误撤销 vis"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 12, "label": "12 分：仅算出了岛屿个数或漏判全 0 地图" },
+        { "points": 25, "label": "25 分：DFS 连通块染色 O(nm) 一次算出数量与最大面积，满分！" }
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nconst int dr[4] = {-1, 1, 0, 0};\nconst int dc[4] = {0, 0, -1, 1};\nint n = 0, m = 0;\nstring g[MAXN];\nbool vis[MAXN][MAXN];\n\nint dfs(int r, int c) {\n    vis[r][c] = true;\n    int sz = 1;\n    for (int d = 0; d < 4; d++) {\n        int nr = r + dr[d], nc = c + dc[d];\n        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;\n        if (g[nr][nc] != '1' || vis[nr][nc]) continue;\n        sz += dfs(nr, nc);\n    }\n    return sz;\n}\n\nint main() {\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    int cnt = 0, maxArea = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (g[i][j] == '1' && !vis[i][j]) {\n                cnt++;\n                maxArea = max(maxArea, dfs(i, j));\n            }\n        }\n    }\n    cout << cnt << \" \" << maxArea << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l6-bk-code03",
+      "score": 25,
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "title": "扩展大题 C：星际宝藏等额平分判定（0-1 背包可行性 DP）",
+      "description": "星仔和比特狗探险挖到了 $n$（$1 \\le n \\le 100$）颗星能宝石，第 `i` 颗宝石价值 `a[i]`（$1 \\le a_i \\le 1000$）。\n请你判断：能否把这 $n$ 颗宝石分成两堆，使得**两堆宝石的总价值完全相等**？（不能把单颗宝石敲碎！）如果可以输出 `YES`，否则输出 `NO`。",
+      "constraintsHint": "算出所有宝石总价值 `sum`！如果 `sum` 是奇数直接输出 `NO`！否则目标转化为：**能否从这 `n` 件物品里选出若干件（每件最多选 1 次），恰好凑出 `target = sum / 2`？**用布尔型一维倒序 0-1 背包 `bool dp[50005]`（`dp[0] = true`）秒解！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint a[105];\nbool dp[50005];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 颗不可分割的宝石价值 a[1..n]",
+        "T": "判断能否平分成总价值完全相等的两堆（YES/NO）",
+        "A": "求和 sum；若 sum%2!=0 输 NO；否则 target=sum/2，dp[0]=true，每颗倒序更新 dp[j] |= dp[j - a[i]]",
+        "R": "测 4 / 1 5 11 5 → {1,5,5} 与 {11} 均 11，YES；测 4 / 1 2 3 5 → 总和 11 奇数，NO！"
+      },
+      "samples": [
+        { "input": "4\n1 5 11 5", "output": "YES" },
+        { "input": "4\n1 2 3 5", "output": "NO" }
+      ],
+      "hints": [
+        "提示 1：布尔型可行性 0-1 背包转移方程：`if (dp[j - a[i]]) dp[j] = true;`（一定记得 `j` 从 `target` 倒序到 `a[i]`！）！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 5 11 5 → YES 与 1 2 3 5 → NO",
+        "已特判总和为奇数，且内层使用倒序 j--"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 12, "label": "12 分：写指数级 DFS 暴力枚举，n=100 时超时" },
+        { "points": 25, "label": "25 分：转化为 target=sum/2 的可行性 0-1 背包 O(n * sum) 满分！" }
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint a[105];\nbool dp[50005];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n        sum += a[i];\n    }\n    if (sum % 2 != 0) {\n        cout << \"NO\" << endl;\n        return 0;\n    }\n    int target = sum / 2;\n    dp[0] = true;\n    for (int i = 0; i < n; i++) {\n        for (int j = target; j >= a[i]; j--) {\n            if (dp[j - a[i]]) dp[j] = true;\n        }\n    }\n    cout << (dp[target] ? \"YES\" : \"NO\") << endl;\n    return 0;\n}"
+    }
+  ]
+}

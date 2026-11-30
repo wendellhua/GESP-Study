@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-11-hash-theory",
+  "objectiveQuestions": [
+    {
+      "id": "l7-11-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-BASIC"
+      ],
+      "stem": "7 和 12 对 5 取模后落在哪个桶？",
+      "options": [
+        "A. 不同桶",
+        "B. 都在 2 号桶",
+        "C. 都在 0 号桶",
+        "D. 无法确定"
+      ],
+      "answer": "B",
+      "explanation": "7%5 与 12%5 都是 2。"
+    },
+    {
+      "id": "l7-11-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-BASIC"
+      ],
+      "stem": "拉链法处理冲突的方式是？",
+      "options": [
+        "A. 丢掉后放的钥匙",
+        "B. 同一桶串起多个 key",
+        "C. 禁止取模",
+        "D. 改用排序树"
+      ],
+      "answer": "B",
+      "explanation": "冲突 key 保存在同一桶的链上。"
+    },
+    {
+      "id": "l7-11-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K05-HASH-BASIC"
+      ],
+      "stem": "两个不同 key 的哈希值相同，说明它们的原始值也一定相同。",
+      "answer": false,
+      "explanation": "这正是冲突，必须继续比较原始 key。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "5\\n7 12 7 3 4\\n7",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：7 出现两次，12 虽然同桶但不能计数。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 2",
+        "同桶的 12 没有被算成 7"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-11-code-1",
+      "title": "抽屉拉链计数",
+      "kpIds": [
+        "L7-K05-HASH-BASIC"
+      ],
+      "description": "输入 n 个整数和查询值 x。用取模桶与桶内精确比较，输出 x 出现的次数。",
+      "constraintsHint": "先按模选桶，再逐个比较原始值；注意负数。",
+      "templateCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "整数和查询",
+        "T": "输出出现次数",
+        "A": "取模拉链",
+        "R": "样例输出 2"
+      },
+      "sample": {
+        "input": "5\\n7 12 7 3 4\\n7",
+        "output": "2"
+      },
+      "checks": [
+        "样例输出 2",
+        "同桶的 12 没有被算成 7"
+      ],
+      "referenceCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    const int MOD = 10007;\n    vector<int> buckets[MOD];\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        int x = 0;\n        cin >> x;\n        buckets[(x % MOD + MOD) % MOD].push_back(x);\n    }\n    int query = 0;\n    cin >> query;\n    int count = 0;\n    for (int value : buckets[(query % MOD + MOD) % MOD]) if (value == query) count++;\n    cout << count << endl;\n    return 0;\n}"
+    }
+  ]
+}

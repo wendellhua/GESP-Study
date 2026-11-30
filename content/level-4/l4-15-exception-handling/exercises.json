@@ -1,0 +1,72 @@
+{
+  "lessonId": "l4-15-exception-handling",
+  "objectiveQuestions": [
+    {
+      "id": "l4-15-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "运行下面这段代码后，屏幕上最终输出的内容是？\n```cpp\ntry {\n    cout << \"A\";\n    throw 404;\n    cout << \"B\";\n} catch (int code) {\n    cout << \"C\" << code;\n}\ncout << \"D\";\n```",
+      "options": ["A. ABCD", "B. AC404D", "C. ABC404D", "D. AC404"],
+      "answer": "B",
+      "explanation": "先输出 A；throw 404 立刻跳过后面的 B，飞进 catch(int code) 输出 C404；处理完异常后继续执行后续代码输出 D，合起来 AC404D。"
+    },
+    {
+      "id": "l4-15-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "在 C++ 异常处理机制中，用来**捕获任意类型异常**的万能兜底写法是？",
+      "options": ["A. catch (all)", "B. catch (any)", "C. catch (...)", "D. catch ()"],
+      "answer": "C",
+      "explanation": "catch (...) 三个点表示匹配并捕获任意类型的异常，应当放在所有具体类型 catch 分支之后。"
+    },
+    {
+      "id": "l4-15-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "一个 `try` 代码块后面可以同时跟随多个不同类型的 `catch` 代码块，分别处理不同种类的异常。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-15-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "在 C++ 异常处理中，主动向上抛出异常所使用的关键字是 `____`（填写 5 个小写字母）",
+      "answer": "throw",
+      "explanation": "try 监视、throw 抛出、catch 捕获，合称异常处理三剑客。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-15-code-1",
+      "tier": "required",
+      "title": "真题演练：相似字符串判定器（B3958）",
+      "kpIds": ["L4-K08-EXCEPT", "L4-K04-FUNC-BASIC"],
+      "description": "挑战 2024 年 3 月 CCF GESP 四级真题《相似字符串》！\n如果两个字符串 $A$ 和 $B$ 完全相同，或者可以通过**最多一次**操作（插入 1 个字符、删除 1 个字符、或替换 1 个字符）把 $A$ 变成 $B$，就称它们是**相似字符串**。\n输入 $T$（$1 \\le T \\le 100$）组字符串对 $A, B$，每组输出 `similar` 或 `not similar`！",
+      "constraintsHint": "切蛋糕法则分 3 种情况：① 长度差 > 1 必不相似；② 长度相等 → 最多允许 1 处字符不同；③ 长度差正好为 1 → 让短串在前、长串在后，用双指针最多跳过长串 1 个多余字符！封装成 `bool isSimilar(string a, string b)`！",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <cmath>\n#include <algorithm>\nusing namespace std;\n\nbool isSimilar(string a, string b) {\n    // 补全相似字符串判定逻辑\n}\n\nint main() {\n    int T = 0;\n    cin >> T;\n    while (T--) {\n        string a, b;\n        cin >> a >> b;\n        cout << (isSimilar(a, b) ? \"similar\" : \"not similar\") << endl;\n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "T 组字符串对 A, B",
+        "T": "判断最多 1 次增/删/改能否相等（similar / not similar）",
+        "A": "若长度差>1 返回 false；长度相等统计不同位数 <= 1；长度差 1 时令短的为 a、长的为 b，双指针扫最多跳过 b 中 1 位",
+        "R": "测 (abc, abdc)→similar、(abc, axc)→similar、(abc, abde)→not similar"
+      },
+      "samples": [
+        { "input": "3\nabc abdc\nabc axc\nabc abde", "output": "similar\nsimilar\nnot similar" }
+      ],
+      "hints": [
+        "提示 1：长度差为 1 时，先用 `if (a.size() > b.size()) swap(a, b);` 保证 `a` 总是较短的串，代码量瞬间减半！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 组样例（插入、替换、超 1 次不相似）",
+        "已测试完全相同字符串 (abc, abc) → similar"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3958 [GESP202403 四级] 相似字符串",
+        "url": "https://www.luogu.com.cn/problem/B3958"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <cmath>\n#include <algorithm>\nusing namespace std;\n\nbool isSimilar(string a, string b) {\n    int la = (int)a.size(), lb = (int)b.size();\n    if (abs(la - lb) > 1) return false;\n    if (la == lb) {\n        int diff = 0;\n        for (int i = 0; i < la; i++) {\n            if (a[i] != b[i]) diff++;\n        }\n        return diff <= 1;\n    }\n    if (la > lb) { swap(a, b); swap(la, lb); }\n    int i = 0, j = 0, skipped = 0;\n    while (i < la && j < lb) {\n        if (a[i] == b[j]) {\n            i++; j++;\n        } else {\n            if (skipped > 0) return false;\n            skipped++;\n            j++;\n        }\n    }\n    return true;\n}\n\nint main() {\n    int T = 0;\n    cin >> T;\n    while (T--) {\n        string a, b;\n        cin >> a >> b;\n        cout << (isSimilar(a, b) ? \"similar\" : \"not similar\") << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

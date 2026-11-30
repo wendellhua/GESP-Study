@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-17-l8-review",
+  "objectiveQuestions": [
+    {
+      "id": "l8-17-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K03-PASCAL"
+      ],
+      "stem": "C(6,2) 是？",
+      "options": [
+        "A. 15",
+        "B. 12",
+        "C. 36",
+        "D. 6"
+      ],
+      "answer": "A",
+      "explanation": "杨辉三角可复核。"
+    },
+    {
+      "id": "l8-17-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "出现负边权时不能直接使用？",
+      "options": [
+        "A. Dijkstra",
+        "B. 输入",
+        "C. long long",
+        "D. 前缀和"
+      ],
+      "answer": "A",
+      "explanation": "Dijkstra 依赖非负边。"
+    },
+    {
+      "id": "l8-17-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "最小生成树必须连接全部顶点。",
+      "answer": true,
+      "explanation": "只连接一部分不是生成树。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "6 2",
+          "output": "15"
+        }
+      ],
+      "hints": [
+        "提示：两端始终是 1。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 15",
+        "k=0 输出 1"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-17-code-1",
+      "title": "复盘组合数",
+      "kpIds": [
+        "L8-K03-PASCAL"
+      ],
+      "description": "输入 n k，输出 C(n,k)，0≤k≤n≤30。",
+      "constraintsHint": "使用递推表。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "n k",
+        "T": "组合数",
+        "A": "杨辉三角",
+        "R": "输出 15"
+      },
+      "sample": {
+        "input": "6 2",
+        "output": "15"
+      },
+      "checks": [
+        "样例输出 15",
+        "k=0 输出 1"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\nint main(){int n,k;cin>>n>>k;long long c[35][35]={};for(int i=0;i<=n;i++){c[i][0]=c[i][i]=1;for(int j=1;j<i;j++)c[i][j]=c[i-1][j-1]+c[i-1][j];}cout<<c[n][k]<<endl;return 0;}"
+    }
+  ]
+}

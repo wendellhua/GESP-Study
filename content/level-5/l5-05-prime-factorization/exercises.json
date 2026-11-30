@@ -1,0 +1,65 @@
+{
+  "lessonId": "l5-05-prime-factorization",
+  "objectiveQuestions": [
+    {
+      "id": "l5-05-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-FACTOR"],
+      "stem": "一个正整数 $n$ 在试除法质因数分解至 $\\sqrt{n}$ 后，最多可能剩下多少个大于 $\\sqrt{n}$ 的质因数？",
+      "options": ["A. 0 个", "B. 最多 1 个", "C. 最多 2 个", "D. 可能有无数个"],
+      "answer": "B",
+      "explanation": "如果存在 2 个大于 √n 的质因数，它们的乘积就会严格大于 √n × √n = n，矛盾！因此最多只剩 1 个。"
+    },
+    {
+      "id": "l5-05-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-FACTOR", "L5-K02-COMPLEXITY"],
+      "stem": "使用试除法对正整数 $n$（$n \\le 10^{12}$）进行质因数分解，最坏时间复杂度是？",
+      "options": ["A. O(log n)", "B. O(sqrt(n))", "C. O(n)", "D. O(n^2)"],
+      "answer": "B",
+      "explanation": "试除因子最多枚举到 √n，当 n 为大素数时最坏运行约 √n 次（10^12 只需 10^6 次，瞬间完成）。"
+    },
+    {
+      "id": "l5-05-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K01-FACTOR"],
+      "stem": "对正整数 `n` 做试除法质因数分解时，若循环结束后忘了写 `if (n > 1)` 处理剩余值，当输入一个本身就是素数的数（如 `13`）时，程序会什么都不输出。",
+      "answer": true,
+      "explanation": "正确！p = 2, 3 都不能整除 13，循环结束时 n 仍等于 13，必须靠 if (n > 1) 输出它。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-05-code-1",
+      "tier": "required",
+      "title": "用质因数分解求正约数总个数与最大质因数",
+      "kpIds": ["L5-K01-FACTOR"],
+      "description": "输入一个正整数 $n$（$2 \\le n \\le 10^{12}$），请你用试除法质因数分解，第一行输出 $n$ 的**正约数总个数**（套用唯一分解公式 $(e_1+1)(e_2+1)\\dots$），第二行输出 $n$ 的**最大质因数**！",
+      "constraintsHint": "在试除法模板里维护 `long long divCnt = 1;` 与 `long long maxP = 1;`，每拆出质因数 p 的指数 cnt，就执行 `divCnt *= (cnt + 1); maxP = p;`！最后若 n > 1 则 `divCnt *= 2; maxP = n;`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    long long divCnt = 1, maxP = 1;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数 n（2 <= n <= 10^12）",
+        "T": "第 1 行输出正约数总个数，第 2 行输出最大质因数",
+        "A": "试除分解每个质因数 p 的指数 cnt，divCnt *= (cnt + 1), maxP = p；若末尾 n > 1，divCnt *= 2, maxP = n",
+        "R": "测 36（2^2*3^2 → 约数 9 个，最大质因数 3）；测 17（约数 2 个，最大质因数 17）"
+      },
+      "samples": [
+        { "input": "36", "output": "9\n3" },
+        { "input": "17", "output": "2\n17" }
+      ],
+      "hints": [
+        "提示 1：剩下的大质因数 `n > 1` 的指数一定是 `1`，所以它给约数个数带来的贡献是 `(1 + 1) = 2` 倍！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 36 → 9 / 3 和素数 17 → 2 / 17",
+        "使用 long long 与 p <= n / p 防止 10^12 溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B3871 因数分解 & B4070 奇妙数字",
+        "url": "https://www.luogu.com.cn/problem/B3871"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    long long divCnt = 1, maxP = 1;\n    for (long long p = 2; p <= n / p; p++) {\n        if (n % p != 0) continue;\n        int cnt = 0;\n        while (n % p == 0) { n /= p; cnt++; }\n        divCnt *= (cnt + 1);\n        maxP = p;\n    }\n    if (n > 1) {\n        divCnt *= 2;\n        maxP = n;\n    }\n    cout << divCnt << endl << maxP << endl;\n    return 0;\n}"
+    }
+  ]
+}

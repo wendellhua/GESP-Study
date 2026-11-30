@@ -1,0 +1,65 @@
+{
+  "lessonId": "l6-03-stack-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l6-03-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "元素按 `1, 2, 3, 4` 的顺序依次入栈（入栈过程中允许随时出栈），以下哪一个出栈序列是**不可能**出现的？",
+      "options": ["A. 4, 3, 2, 1", "B. 2, 1, 4, 3", "C. 3, 1, 2, 4", "D. 1, 3, 2, 4"],
+      "answer": "C",
+      "explanation": "3 出栈时 1 和 2 已在栈内且 2 在 1 上面，不可能先出 1 再出 2，因此 3, 1, 2, 4 非法！"
+    },
+    {
+      "id": "l6-03-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "栈（Stack）最核心的存取特性是？",
+      "options": [
+        "A. 先进先出（FIFO）",
+        "B. 后进先出（LIFO）",
+        "C. 任意中间随机删除",
+        "D. 自动按数值从小到大排序"
+      ],
+      "answer": "B",
+      "explanation": "栈是 Last-In First-Out（LIFO，后进先出）线性表。"
+    },
+    {
+      "id": "l6-03-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "在使用 `std::stack` 时，如果不先检查 `!st.empty()` 就直接对空栈调用 `st.top()` 或 `st.pop()`，会产生未定义行为甚至导致程序崩溃。",
+      "answer": true,
+      "explanation": "正确！读栈顶或弹栈前务必先判空。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-03-code-1",
+      "tier": "required",
+      "title": "验证进出栈序列是否合法",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "description": "输入整数 $n$（$1 \\le n \\le 10^5$），第 2 行给出入栈序列 $a_0, \\dots, a_{n-1}$，第 3 行给出目标出栈序列 $b_0, \\dots, b_{n-1}$（均是 $1 \\sim n$ 的排列）。\n请你用一个 `std::stack<int>` 真实模拟入栈和出栈过程，判断能否按 `a` 的顺序入栈得到 `b` 的出栈顺序？能输出 `Yes`，不能输出 `No`！",
+      "constraintsHint": "维护指针 j = 0 指向当前想弹出的 b[j]：依次把 a[i] 压栈，每次压完就 `while (!st.empty() && st.top() == b[j]) { st.pop(); j++; }`！最后若 `st.empty()` 即合法！",
+      "templateCode": "#include <iostream>\n#include <stack>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], b[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = 0; i < n; i++) cin >> b[i];\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "入栈排列 a 与期望出栈排列 b（n <= 10^5）",
+        "T": "判断 b 是否为合法的出栈序列（Yes / No）",
+        "A": "依次 push(a[i])，只要栈非空且 st.top() == b[j] 就立刻 pop 且 j++；结束后判 st.empty()",
+        "R": "测 4 / 1 2 3 4 / 3 2 4 1 → Yes；测 4 / 1 2 3 4 / 3 1 2 4 → No"
+      },
+      "samples": [
+        { "input": "4\n1 2 3 4\n3 2 4 1", "output": "Yes" },
+        { "input": "4\n1 2 3 4\n3 1 2 4", "output": "No" }
+      ],
+      "hints": [
+        "提示 1：只要栈顶正好撞上当前需要的 `b[j]`，立刻弹栈一定不吃亏（贪心唯一选择）！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 2 4 1 → Yes 和 3 1 2 4 → No",
+        "每个元素最多入栈 1 次、出栈 1 次，总时间 O(n)"
+      ],
+      "referenceCode": "#include <iostream>\n#include <stack>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], b[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = 0; i < n; i++) cin >> b[i];\n    stack<int> st;\n    int j = 0;\n    for (int i = 0; i < n; i++) {\n        st.push(a[i]);\n        while (!st.empty() && st.top() == b[j]) {\n            st.pop();\n            j++;\n        }\n    }\n    cout << (st.empty() ? \"Yes\" : \"No\") << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-16-csp-bridge",
+  "objectiveQuestions": [
+    {
+      "id": "l7-16-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "n=100000 时，O(n²) 算法大约执行多少次基本操作？",
+      "options": [
+        "A. 10^5",
+        "B. 10^8",
+        "C. 10^10",
+        "D. 10^3"
+      ],
+      "answer": "C",
+      "explanation": "100000 的平方是 10^10。"
+    },
+    {
+      "id": "l7-16-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "CSP 复赛与 GESP 机考最关键的差别是？",
+      "options": [
+        "A. 不能使用 C++",
+        "B. 提交后没有实时分数",
+        "C. 没有编程题",
+        "D. 不需要复杂度"
+      ],
+      "answer": "B",
+      "explanation": "复赛更依赖自己构造测试。"
+    },
+    {
+      "id": "l7-16-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "n=1000 的二重循环通常可以在一秒时限内完成。",
+      "answer": true,
+      "explanation": "约 10^6 次操作，远低于常见 10^8 预算。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "1000",
+          "output": "YES"
+        }
+      ],
+      "hints": [
+        "提示：100000 应输出 NO。"
+      ],
+      "selfCheckChecklist": [
+        "1000 输出 YES",
+        "100000 输出 NO"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-16-code-1",
+      "title": "平方算法安全检查",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "description": "输入 n。若 n 不超过 5000，输出 YES，否则输出 NO。",
+      "constraintsHint": "这是复杂度预算的最小练习，用 long long 读取 n。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "数据规模",
+        "T": "判断平方算法",
+        "A": "与 5000 比较",
+        "R": "1000 输出 YES，100000 输出 NO"
+      },
+      "sample": {
+        "input": "1000",
+        "output": "YES"
+      },
+      "checks": [
+        "1000 输出 YES",
+        "100000 输出 NO"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    cout << (n <= 5000 ? \"YES\" : \"NO\") << endl;\n    return 0;\n}"
+    }
+  ]
+}

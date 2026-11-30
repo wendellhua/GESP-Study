@@ -1,0 +1,74 @@
+{
+  "lessonId": "l3-13-sim-algorithm-1",
+  "objectiveQuestions": [
+    {
+      "id": "l3-13-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K04-SIM"],
+      "stem": "关于模拟算法的核心思想，以下描述最准确的是？",
+      "options": [
+        "A. 必须推导高深数学公式，绝对不能用循环一步步算",
+        "B. 忠实按照题目给出的规则与操作步骤，用程序维护状态变量完整仿真过程",
+        "C. 模拟算法只能处理数字，不能处理字符串",
+        "D. 模拟算法不需要关心边界特例条件"
+      ],
+      "answer": "B",
+      "explanation": "模拟算法的精髓是按题面规则精准维护状态并逐步仿真，细节和边界处理是成败关键。"
+    },
+    {
+      "id": "l3-13-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K04-SIM"],
+      "stem": "游戏角色当前血量 `hp`，遭到攻击扣减 `dmg` 点血，但血量最低只能扣到 `0`（不能变负数）。以下哪一行代码最简洁准确？",
+      "options": [
+        "A. hp = min(0, hp - dmg);",
+        "B. hp = max(0, hp - dmg);",
+        "C. hp = abs(hp - dmg);",
+        "D. hp -= dmg;"
+      ],
+      "answer": "B",
+      "explanation": "用 max(0, hp - dmg) 做保底截断：若 hp - dmg 为负数则自动取 0；abs 会把 -5 错变成 +5 血！"
+    },
+    {
+      "id": "l3-13-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K04-SIM", "L3-K04-ENUM"],
+      "stem": "在许多实际编程题中，**枚举算法**和**模拟算法**经常联手使用：外层枚举可能的初始方案，内层用模拟检验该方案是否满足所有规则。",
+      "answer": true,
+      "explanation": "正确！下节课的真题《小猫分鱼》正是“枚举 + 模拟”强强联手的绝佳范例！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-13-code-1",
+      "tier": "required",
+      "title": "星舰护盾能量模拟站",
+      "kpIds": ["L3-K04-SIM"],
+      "description": "机械萌芽号的护盾初始能量为 $S$，最大容量为 $M$（$0 \\le S \\le M \\le 1000$）。\n接下来发生 $n$ 个事件（$1 \\le n \\le 1000$），每个事件输入一个整数 $v$：\n- 如果 $v > 0$：表示补充 $v$ 点能量（但不能超过上限 $M$）；\n- 如果 $v < 0$：表示遭到陨石撞击扣除 $|v|$ 点能量（最低降到 `0`）；\n- 统计整个过程中，护盾能量**曾经降到 `0` 的次数**（仅在某个事件结束后恰好等于 `0` 时计一次），并在最后输出「最终剩余能量」和「归零次数」（空格隔开）。",
+      "constraintsHint": "每处理完一个事件 v：先 S = min(M, max(0, S + v)); 再检查 if (S == 0) zeroCnt++;！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int S = 0, M = 0, n = 0;\n    cin >> S >> M >> n;\n    int zeroCnt = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "初始能量 S、上限 M、n 个正负事件值 v",
+        "T": "输出最终能量 S 与事件后归零次数 zeroCnt",
+        "A": "循环 n 次读入 v，执行 S = min(M, max(0, S + v)); 若 S == 0 则 zeroCnt++",
+        "R": "测 S=10, M=15, n=4, 事件 [-12, +20, -15, +5] → 过程 0(计1), 15, 0(计2), 5 → 输出 5 2"
+      },
+      "samples": [
+        { "input": "10 15 4\n-12 20 -15 5", "output": "5 2" }
+      ],
+      "hints": [
+        "提示 1：因为 v 本身就带正负号，直接 `S += v;`，然后用 `if (S > M) S = M; if (S < 0) S = 0;` 截断最不容易写错！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 10 15 4 / -12 20 -15 5 → 5 2",
+        "确认初始护盾为 0 时不算在事件后的归零次数里"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题加练：洛谷 B3867 小杨的储蓄 & B4003 移位",
+        "url": "https://www.luogu.com.cn/problem/B3867"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int S = 0, M = 0, n = 0;\n    cin >> S >> M >> n;\n    int zeroCnt = 0;\n    for (int i = 0; i < n; i++) {\n        int v = 0;\n        cin >> v;\n        S = min(M, max(0, S + v));\n        if (S == 0) zeroCnt++;\n    }\n    cout << S << \" \" << zeroCnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "lessonId": "l6-17-l6-review-pitfalls",
+  "objectiveQuestions": [
+    {
+      "id": "l6-17-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K02-CODING"],
+      "stem": "【全真综合热身】十进制数 `6` 对应的标准格雷码（Gray Code）的二进制形式是？",
+      "options": ["A. 010", "B. 100", "C. 101", "D. 110"],
+      "answer": "C",
+      "explanation": "g(6) = 6 ^ (6 >> 1) = (110)_2 ^ (011)_2 = (101)_2！"
+    },
+    {
+      "id": "l6-17-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K04-DP-KNAPSACK", "L6-K03-BFS"],
+      "stem": "【避坑红灯排查】下面四句算法操作口诀中，有**唯一一句写错了**，请把它揪出来！",
+      "options": [
+        "A. 一维 0-1 背包内层容量 j 应从大到小倒序枚举",
+        "B. 一维完全背包内层容量 j 应从小到大正序枚举",
+        "C. 迷宫无权最短路 BFS 应在元素出队（pop）之后再标记 dist 已访问",
+        "D. 求最少硬币数的完全背包应初始化 dp[0]=0，其余 dp[1..M]=INF"
+      ],
+      "answer": "C",
+      "explanation": "C 错！BFS 必须在元素入队（push）的那一瞬间立刻标记已访问，绝不能拖到出队后再标记！"
+    },
+    {
+      "id": "l6-17-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K05-OOP", "L6-K01-TREE-TYPES"],
+      "stem": "二叉排序树（BST）的中序遍历一定是有序序列；而 C++ 中只有将基类成员函数声明为 `virtual` 虚函数，才能通过基类指针或引用触发运行期动态多态。",
+      "answer": true,
+      "explanation": "正确！这两条都是 GESP 六级超高频核心定理。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-17-code-1",
+      "tier": "required",
+      "title": "六级考前综合热身：带障碍网格的路径方案计数（二维线性 DP）",
+      "kpIds": ["L6-K04-DP-LINEAR"],
+      "description": "给定一个 $n \\times m$ 的网格（$1 \\le n, m \\le 30$），`.` 表示可通行，`#` 表示障碍物。\n星仔从左上角 `(0, 0)` 出发，每次只能**向右**或**向下**走 1 格。\n请你用二维动态规划求出：从 `(0, 0)` 走到右下角 `(n - 1, m - 1)` 一共有多少条不同的合法路径？（结果可能很大，请用 `long long`！）",
+      "constraintsHint": "若 `g[0][0] == '.'` 则 `dp[0][0] = 1`；否则 `0`。对每个可通行格 `(i, j)`，`dp[i][j] = (i>0 ? dp[i-1][j] : 0) + (j>0 ? dp[i][j-1] : 0)`；遇 `#` 则保持 `0`！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring g[35];\nlong long dp[35][35];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n×m (<=30) 带障碍网格，仅向右或向下移动",
+        "T": "输出 (0,0) 到 (n-1,m-1) 的路径方案总数（long long）",
+        "A": "起点非障碍设 dp[0][0]=1；双重循环转移 dp[i][j] += dp[i-1][j] + dp[i][j-1]（遇 '#' 置 0）",
+        "R": "测 3 3 / ... / .#. / ... → 2 条路径！"
+      },
+      "samples": [
+        { "input": "3 3\n...\n.#.\n...", "output": "2" }
+      ],
+      "hints": [
+        "提示 1：千万记得特判起点 `(0, 0)` 本身就是 `#` 的极端情况，此时方案数直接为 0！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3×3 中心障碍 → 2",
+        "已使用 long long 并处理了起点为 '#' 的情况"
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring g[35];\nlong long dp[35][35];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    if (g[0][0] == '.') dp[0][0] = 1;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (g[i][j] == '#' || (i == 0 && j == 0)) continue;\n            if (i > 0) dp[i][j] += dp[i - 1][j];\n            if (j > 0) dp[i][j] += dp[i][j - 1];\n        }\n    }\n    cout << dp[n - 1][m - 1] << endl;\n    return 0;\n}"
+    }
+  ]
+}

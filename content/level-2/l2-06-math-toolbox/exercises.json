@@ -1,0 +1,87 @@
+{
+  "lessonId": "l2-06-math-toolbox",
+  "objectiveQuestions": [
+    {
+      "id": "l2-06-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K08-ABS-SQRT"],
+      "stem": "引入 `<cmath>` 后，表达式 `abs(-9) + (int)sqrt(49)` 的计算结果是？",
+      "options": ["A. -2", "B. 16", "C. 40", "D. 58"],
+      "answer": "B",
+      "explanation": "abs(-9) = 9，sqrt(49) = 7，9 + 7 = 16。"
+    },
+    {
+      "id": "l2-06-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K08-RAND"],
+      "stem": "想要使用 `rand()` 随机生成一个 `[10, 20]` 之间（包含 10 和 20）的整数，下列哪个表达式正确？",
+      "options": [
+        "A. rand() % 10 + 10",
+        "B. rand() % 11 + 10",
+        "C. rand() % 20 + 10",
+        "D. rand() % 11 + 9"
+      ],
+      "answer": "B",
+      "explanation": "套用公式 rand() % (R - L + 1) + L = rand() % (20 - 10 + 1) + 10 = rand() % 11 + 10，范围恰好是 10 ~ 20。"
+    },
+    {
+      "id": "l2-06-q3",
+      "type": "singleChoice",
+      "kpIds": ["L2-K08-MAX-MIN"],
+      "stem": "表达式 `max(min(8, 12), abs(-10))` 的结果是？",
+      "options": ["A. 8", "B. 10", "C. 12", "D. -10"],
+      "answer": "B",
+      "explanation": "min(8, 12) = 8，abs(-10) = 10，max(8, 10) = 10。"
+    },
+    {
+      "id": "l2-06-q4",
+      "type": "trueFalse",
+      "kpIds": ["L2-K08-ABS-SQRT"],
+      "stem": "在 C++ 实数运算中，`sqrt(-4)` 可以直接返回一个合法的实数 `-2`。",
+      "answer": false,
+      "explanation": "错误！实数范围内负数没有平方根，调用 sqrt(-4) 会返回非数字（NaN）。"
+    },
+    {
+      "id": "l2-06-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K08-MAX-MIN"],
+      "stem": "在 C++ 中使用标准库函数 `max()` 和 `min()` 时，推荐引入的头文件是 `#include <____>`（填写 9 个小写字母）",
+      "answer": "algorithm",
+      "explanation": "max() 与 min() 定义在标准算法头文件 <algorithm> 中。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-06-code-1",
+      "tier": "required",
+      "title": "真题演练：两个正整数的平方之和",
+      "kpIds": ["L2-K08-ABS-SQRT", "L2-K07-ENUM"],
+      "description": "挑战 2024 年 6 月 CCF GESP 二级官方真题《平方之和》！\n输入正整数 $n$（$1 \\le n \\le 10$），接下来 $n$ 行每行输入一个正整数 $a_i$（$1 \\le a_i \\le 10^6$）。\n请你判断是否存在两个**正整数** $x$ 和 $y$（$x \\ge 1, y \\ge 1$），满足 $x \\times x + y \\times y = a_i$？如果存在输出 `Yes`，否则输出 `No`。",
+      "constraintsHint": "巧用 sqrt() 只需 1 层内循环！枚举 x 从 1 开始满足 x * x < a，算出剩余 rem = a - x * x，再用 y = (int)sqrt(rem) 检查 y >= 1 && y * y == rem 即可！",
+      "templateCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        int a = 0;\n        cin >> a;\n        bool ok = false;\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个不超过 10^6 的正整数，求是否存在正整数 x, y 使 x^2 + y^2 = a",
+        "T": "逐行输出 Yes 或 No",
+        "A": "对每个 a，for (int x = 1; x * x < a; x++) { rem = a - x*x; y = (int)sqrt(rem); if (y >= 1 && y * y == rem) ok = true; break; }",
+        "R": "测 5（1^2+2^2=5 → Yes）、4（注意 0^2+2^2 不行！x,y 必须是正整数 → No！）和 2（1^2+1^2=2 → Yes）"
+      },
+      "samples": [
+        { "input": "3\n5\n4\n2", "output": "Yes\nNo\nYes" }
+      ],
+      "hints": [
+        "提示 1：特别注意题目要求 x 和 y 必须是**正整数**（>= 1），所以 x * x 必须严格小于 a（保证 rem >= 1）！",
+        "提示 2：因为 a <= 10^6，x 最大只跑到 1000，速度飞快！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 → Yes、4 → No（排除了 0^2+2^2！）、2 → Yes",
+        "引入了 <cmath> 头文件"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4002 [GESP202406 二级] 平方之和",
+        "url": "https://www.luogu.com.cn/problem/B4002"
+      },
+      "referenceCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        int a = 0;\n        cin >> a;\n        bool ok = false;\n        for (int x = 1; x * x < a; x++) {\n            int rem = a - x * x;\n            int y = (int)sqrt(rem);\n            if (y >= 1 && y * y == rem) {\n                ok = true;\n                break;\n            }\n        }\n        cout << (ok ? \"Yes\" : \"No\") << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

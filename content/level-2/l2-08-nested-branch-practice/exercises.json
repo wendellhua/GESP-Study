@@ -1,0 +1,79 @@
+{
+  "lessonId": "l2-08-nested-branch-practice",
+  "objectiveQuestions": [
+    {
+      "id": "l2-08-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K08-MAX-MIN"],
+      "stem": "已知三个整数 `a = 9, b = 4, c = 7`，执行 `mx = max(a, max(b, c)); mn = min(a, min(b, c)); mid = a + b + c - mx - mn;` 后，`mid` 等于？",
+      "options": ["A. 4", "B. 7", "C. 9", "D. 20"],
+      "answer": "B",
+      "explanation": "mx = 9, mn = 4，总和 9 + 4 + 7 = 20，20 - 9 - 4 = 7，正好得到排在中间的数字。"
+    },
+    {
+      "id": "l2-08-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "对于数字黑洞规则，如果输入的三位数是 `100`（重排最大 `100`，最小 `001` 即 `1`），经过 **1 次**变换后得到的数字是？",
+      "options": ["A. 0", "B. 99", "C. 100", "D. 495"],
+      "answer": "B",
+      "explanation": "最大数 100 减去最小数 1 等于 99（下一次 99 的百位自动为 0，即 990 - 99 = 891，依然会一路走进 495！）。"
+    },
+    {
+      "id": "l2-08-q3",
+      "type": "trueFalse",
+      "kpIds": ["L2-K06-NEST-IF"],
+      "stem": "在数字黑洞程序中，如果输入本身就是 `495`，使用 `while (n != 495)` 循环会正确输出变换次数 `0`。",
+      "answer": true,
+      "explanation": "正确！while 是先判断条件，495 != 495 为假，直接跳过循环输出 0。"
+    },
+    {
+      "id": "l2-08-q4",
+      "type": "singleChoice",
+      "kpIds": ["L2-K06-NEST-IF", "L2-K08-MAX-MIN"],
+      "stem": "用三次 `if` 交换将 `a, b, c` 排成从小到大顺序，如果前两步是 `if (a > b) swap(a, b);` 和 `if (a > c) swap(a, c);`，那么第 3 步应该是？",
+      "options": [
+        "A. if (a > b) swap(a, b);",
+        "B. if (b > c) swap(b, c);",
+        "C. if (b < c) swap(b, c);",
+        "D. 不需要第 3 步"
+      ],
+      "answer": "B",
+      "explanation": "前两步已经确定 a 是最小值，第 3 步只需比较剩下的 b 和 c，若 b > c 则交换即可保证 a <= b <= c。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-08-code-1",
+      "tier": "required",
+      "title": "三名星际选手按成绩从高到低排榜",
+      "kpIds": ["L2-K06-NEST-IF", "L2-K08-MAX-MIN"],
+      "description": "输入 3 个整数 $a, b, c$（$0 \\le a, b, c \\le 1000$），请你不用数组，将这 3 个数按**从大到小**的顺序在一行内输出（空格隔开）。",
+      "constraintsHint": "既可以用总和减极值法（mx, mid, mn），也可以用 3 次 if + swap，任选你最顺手的一种！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "3 个整数 a, b, c",
+        "T": "一行从大到小输出这 3 个数",
+        "A": "mx = max(a, max(b, c)); mn = min(a, min(b, c)); mid = a + b + c - mx - mn;",
+        "R": "测 5 12 8 → 12 8 5；测含相等数的 7 7 3 → 7 7 3"
+      },
+      "samples": [
+        { "input": "5 12 8", "output": "12 8 5" },
+        { "input": "7 7 3", "output": "7 7 3" }
+      ],
+      "hints": [
+        "提示 1：即使有两个数相等（如 7 7 3），总和减极值法依然完全准确：mx=7, mn=3, mid=17-7-3=7！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 12 8 → 12 8 5 与 7 7 3 → 7 7 3",
+        "确认是从大到小输出，没有排反"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3866 [GESP202309 二级] 数字黑洞",
+        "url": "https://www.luogu.com.cn/problem/B3866"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    int mx = max(a, max(b, c));\n    int mn = min(a, min(b, c));\n    int mid = a + b + c - mx - mn;\n    cout << mx << \" \" << mid << \" \" << mn << endl;\n    return 0;\n}"
+    }
+  ]
+}

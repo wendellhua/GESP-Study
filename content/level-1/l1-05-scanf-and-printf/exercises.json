@@ -1,0 +1,128 @@
+{
+  "lessonId": "l1-05-scanf-and-printf",
+  "objectiveQuestions": [
+    {
+      "id": "l1-05-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-IO-C", "L1-K07-FLOAT"],
+      "stem": "已知 `double x = 2.71828;`，如果想使用 `printf` 保留 **3 位小数**输出 `2.718`，正确的写法是？",
+      "options": [
+        "A. printf(\"%.3d\", x);",
+        "B. printf(\"%.3lf\", x);",
+        "C. printf(\"%3lf\", x);",
+        "D. printf(\"%.3lf\", &x);"
+      ],
+      "answer": "B",
+      "explanation": "double 类型保留 3 位小数使用 %.3lf，printf 输出变量时不需要也不应该加取址符 &。"
+    },
+    {
+      "id": "l1-05-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-IO-C"],
+      "stem": "使用 `scanf` 从键盘读入一个 `long long` 类型的整数变量 `n`，下列写法正确的是？",
+      "options": [
+        "A. scanf(\"%d\", &n);",
+        "B. scanf(\"%lld\", n);",
+        "C. scanf(\"%lld\", &n);",
+        "D. scanf(\"%lf\", &n);"
+      ],
+      "answer": "C",
+      "explanation": "long long 对应的格式占位符是 %lld，且 scanf 的变量前必须加上取址符 &。"
+    },
+    {
+      "id": "l1-05-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K04-IO-C"],
+      "stem": "在 `printf` 的双引号格式串中，想要在屏幕上输出一个真实的百分号 `%`，需要写成 `%%`。",
+      "answer": true,
+      "explanation": "正确！因为单个 % 被用作格式占位符开头，所以必须连续写两个 %% 才能打印出一个普通的百分号。"
+    },
+    {
+      "id": "l1-05-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-IO-C", "L1-K04-IO-CPP"],
+      "stem": "运行代码 `int a = 6, b = 7; printf(\"%d*%d=%d\", a, b, a * b);` 后，屏幕输出是？",
+      "options": ["A. 6*7=42", "B. a*b=42", "C. %d*%d=%d", "D. 6 7 42"],
+      "answer": "A",
+      "explanation": "三个 %d 会依次被后面的 a(6)、b(7) 和 a*b(42) 替换，其余普通字符 * 和 = 原样输出，得到 6*7=42。"
+    },
+    {
+      "id": "l1-05-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K04-IO-C"],
+      "stem": "使用 `scanf` 和 `printf` 时，C++ 程序顶部推荐引入的标准头文件是 `#include <____>`（请填写 6 个小写字母）",
+      "answer": "cstdio",
+      "explanation": "cstdio 是 C++ 兼容 C 标准输入输出库（stdio.h）的规范头文件名称。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-05-code-1",
+      "tier": "required",
+      "title": "圆形着陆坪周长与面积",
+      "kpIds": ["L1-K04-IO-C", "L1-K07-FLOAT"],
+      "description": "机械萌芽岛要新建一座圆形星舰着陆坪，取圆周率 $\\pi = 3.14159$。\n请用 `scanf` 读入圆的半径 $r$（`double` 类型，$0 < r \\le 1000$），然后用 `printf` 分两行依次输出着陆坪的**周长**（$2 \\pi r$）和**面积**（$\\pi r^2$），均**精确保留 2 位小数**。",
+      "constraintsHint": "周长 = 2 * pi * r，面积 = pi * r * r；务必用 %lf 读入，用 %.2lf\\n 分两行输出！",
+      "templateCode": "#include <cstdio>\nusing namespace std;\n\nint main() {\n    const double PI = 3.14159;\n    double r = 0;\n    scanf(\"%lf\", &r);\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "实数半径 r（double），圆周率 PI = 3.14159",
+        "T": "分两行输出周长和面积，都保留 2 位小数",
+        "A": "c = 2 * PI * r; s = PI * r * r; 用 printf(\"%.2lf\\n\", ...) 输出",
+        "R": "输入 3.0，核验输出是否为 18.85 和 28.27"
+      },
+      "samples": [
+        { "input": "3.0", "output": "18.85\n28.27" },
+        { "input": "1.0", "output": "6.28\n3.14" }
+      ],
+      "hints": [
+        "提示 1：别忘了 scanf 读入 r 要加 &：`scanf(\"%lf\", &r);`。",
+        "提示 2：面积公式写成 `PI * r * r`，C++ 里没有乘方运算符 `^` 哦！",
+        "提示 3：输出写法：`printf(\"%.2lf\\n%.2lf\\n\", 2 * PI * r, PI * r * r);`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 3.0（输出 18.85 和 28.27）",
+        "已通过样例 1.0（输出 6.28 和 3.14）",
+        "确认 scanf 用的是 %lf 而不是 %f"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B2006 地球人口承载力估计（%.2lf 实战）",
+        "url": "https://www.luogu.com.cn/problem/B2006"
+      },
+      "referenceCode": "#include <cstdio>\nusing namespace std;\n\nint main() {\n    const double PI = 3.14159;\n    double r = 0;\n    scanf(\"%lf\", &r);\n    double c = 2.0 * PI * r;\n    double s = PI * r * r;\n    printf(\"%.2lf\\n%.2lf\\n\", c, s);\n    return 0;\n}"
+    },
+    {
+      "id": "l1-05-code-2",
+      "tier": "challenge",
+      "title": "星际任务达标率（百分数排版）",
+      "kpIds": ["L1-K04-IO-C", "L1-K07-FLOAT"],
+      "description": "小队一共执行了 $a$ 次星际探索任务，其中有 $b$ 次完美达标（$1 \\le b \\le a \\le 10^4$）。\n请输出达标率的**百分数形式**，精确到小数点后 **3 位**，并在末尾带上一个 `%` 号。",
+      "constraintsHint": "千万警惕整数除法陷阱！达标率百分数 = 100.0 * b / a，末尾用 %% 打印百分号！",
+      "templateCode": "#include <cstdio>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    scanf(\"%d %d\", &a, &b);\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个整数 a（总次数）和 b（达标次数）",
+        "T": "输出形如 66.667% 的百分数（保留 3 位小数）",
+        "A": "rate = 100.0 * b / a; printf(\"%.3lf%%\\n\", rate);",
+        "R": "输入 3 2 核验输出 66.667%；输入 4 4 核验输出 100.000%"
+      },
+      "samples": [
+        { "input": "3 2", "output": "66.667%" },
+        { "input": "4 4", "output": "100.000%" }
+      ],
+      "hints": [
+        "提示 1：一定要写 `100.0 * b / a`，不能写 `b / a * 100`！",
+        "提示 2：printf 格式串写成 `\"%.3lf%%\\n\"`。"
+      ],
+      "selfCheckChecklist": [
+        "输入 3 2 输出 66.667%，末尾带有 %",
+        "输入 4 4 输出 100.000%"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B2012 甲流疫情死亡率（%.3lf%% 经典）",
+        "url": "https://www.luogu.com.cn/problem/B2012"
+      },
+      "referenceCode": "#include <cstdio>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    scanf(\"%d %d\", &a, &b);\n    double rate = 100.0 * b / a;\n    printf(\"%.3lf%%\\n\", rate);\n    return 0;\n}"
+    }
+  ]
+}

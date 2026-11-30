@@ -1,0 +1,73 @@
+{
+  "lessonId": "l4-13-complexity-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l4-13-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "下面这段代码的时间复杂度（用大 O 记号表示）是？\n```cpp\nfor (int i = 0; i < n; i++) cout << i;\nfor (int j = 0; j < n; j++) cout << j;\n```",
+      "options": ["A. O(1)", "B. O(n)", "C. O(n^2)", "D. O(2^n)"],
+      "answer": "B",
+      "explanation": "两段循环是并列先后执行而不是嵌套，总执行次数 2n，去掉常数系数 2 后时间复杂度为 O(n)。"
+    },
+    {
+      "id": "l4-13-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "下面这段双层循环的时间复杂度是？\n```cpp\nfor (int i = 1; i <= n; i++) {\n    for (int j = i; j <= n; j++) {\n        ans++;\n    }\n}\n```",
+      "options": ["A. O(n)", "B. O(n^2)", "C. O(n^3)", "D. O(1)"],
+      "answer": "B",
+      "explanation": "总执行次数为 n + (n-1) + ... + 1 = n(n+1)/2 = 0.5n^2 + 0.5n，去掉系数与低次项后为 O(n^2)。"
+    },
+    {
+      "id": "l4-13-q3",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "如果算法只使用了 3 个普通整型变量，没有额外开辟与 `n` 相关的数组，它的**空间复杂度**是？",
+      "options": ["A. O(1)", "B. O(3)", "C. O(n)", "D. O(n^2)"],
+      "answer": "A",
+      "explanation": "固定常数个变量所占额外空间不随 n 增长，空间复杂度记作 O(1)（不写 O(3)）。"
+    },
+    {
+      "id": "l4-13-q4",
+      "type": "trueFalse",
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "一个时间复杂度为 $O(n^2)$ 的算法属于**多项式时间复杂度**，而 $O(2^n)$ 属于**指数时间复杂度**。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-13-code-1",
+      "tier": "required",
+      "title": "复杂度实战：O(n) 前缀和快速区间查询",
+      "kpIds": ["L4-K06-COMPLEXITY", "L4-K05-RECURRENCE"],
+      "description": "输入长度 $n$（$1 \\le n \\le 10^5$）的整数数组 $a_1, \\dots, a_n$，接下来有 $q$ 次询问（$1 \\le q \\le 10^5$），每次询问给定区间 $[L, R]$，要求输出 $a_L + a_{L+1} + \\dots + a_R$。\n如果每次询问都从 $L$ 循环加到 $R$，总时间是 $O(n \\times q) = 10^{10}$ 会严重超时！\n请你用 **一维递推前缀和数组 `pre[i] = pre[i - 1] + a[i]`**，在 $O(1)$ 时间内算出每次询问的答案 **`pre[R] - pre[L - 1]`**，总时间只需 $O(n + q)$！",
+      "constraintsHint": "开全局 long long pre[100005]（下标从 1 开始，pre[0] = 0），每次查询直接输出 pre[R] - pre[L - 1]！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long pre[MAXN];\n\nint main() {\n    int n = 0, q = 0;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) {\n        long long x = 0;\n        cin >> x;\n        pre[i] = pre[i - 1] + x;\n    }\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n <= 10^5 个数，q <= 10^5 次区间求和询问",
+        "T": "每次询问在 O(1) 时间内输出区间 [L, R] 之和",
+        "A": "递推构造前缀和 pre[i] = pre[i-1] + a[i]；查询输出 pre[R] - pre[L-1]",
+        "R": "测 5 2 / 1 2 3 4 5 / 查询 [2,4] → 9、[1,5] → 15"
+      },
+      "samples": [
+        { "input": "5 2\n1 2 3 4 5\n2 4\n1 5", "output": "9\n15" }
+      ],
+      "hints": [
+        "提示 1：因为下标从 1 开始且 `pre[0] = 0`，即使查询 `L = 1`，`pre[R] - pre[0]` 依然完全正确且绝不越界！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 2 4 → 9 和 1 5 → 15",
+        "确认使用 long long 防止 10^5 个大数累加溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4006 [GESP202406 四级] 宝箱",
+        "url": "https://www.luogu.com.cn/problem/B4006"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long pre[MAXN];\n\nint main() {\n    int n = 0, q = 0;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) {\n        long long x = 0;\n        cin >> x;\n        pre[i] = pre[i - 1] + x;\n    }\n    while (q--) {\n        int L = 0, R = 0;\n        cin >> L >> R;\n        cout << pre[R] - pre[L - 1] << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

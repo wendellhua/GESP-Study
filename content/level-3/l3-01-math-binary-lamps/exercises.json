@@ -1,0 +1,78 @@
+{
+  "lessonId": "l3-01-math-binary-lamps",
+  "objectiveQuestions": [
+    {
+      "id": "l3-01-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "8 盏二进制灯泡的状态为 `00101010`（从左到右位权为 128, 64, 32, 16, 8, 4, 2, 1），它对应的十进制数是？",
+      "options": ["A. 40", "B. 42", "C. 44", "D. 52"],
+      "answer": "B",
+      "explanation": "亮灯的位权分别是 32、8 和 2，相加 32 + 8 + 2 = 42。"
+    },
+    {
+      "id": "l3-01-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "在十六进制中，字母 `'C'` 和 `'F'` 分别代表的十进制数值是？",
+      "options": ["A. 11 和 14", "B. 12 和 15", "C. 13 和 16", "D. 12 和 16"],
+      "answer": "B",
+      "explanation": "十六进制字母依次对应：A=10, B=11, C=12, D=13, E=14, F=15。"
+    },
+    {
+      "id": "l3-01-q3",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "在 C++ 代码中写 `int a = 010; cout << a;`，屏幕会输出十进制数字几？",
+      "options": ["A. 2", "B. 8", "C. 10", "D. 16"],
+      "answer": "B",
+      "explanation": "C++ 中以数字 0 开头的整数常量（如 010）代表八进制数，八进制 10 等于 1×8 + 0 = 8！"
+    },
+    {
+      "id": "l3-01-q4",
+      "type": "trueFalse",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "字符串 `387` 可以作为一个合法的八进制整数。",
+      "answer": false,
+      "explanation": "错误！八进制逢 8 进 1，只能出现数字 0~7，绝对不能出现数字 8 或 9。"
+    },
+    {
+      "id": "l3-01-q5",
+      "type": "fillBlank",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "十进制数字 `1024` 恰好等于 $2$ 的 `____` 次方（填写整数）",
+      "answer": "10",
+      "explanation": "2^10 = 1024，这是计算机科学中最经典的幂次数字。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-01-code-1",
+      "tier": "required",
+      "title": "二进制灯泡亮灯计数器",
+      "kpIds": ["L3-K02-BASE"],
+      "description": "输入一个非负整数 $n$（$0 \\le n \\le 10^9$），如果用二进制灯泡表示 $n$，请你算一算一共有**多少盏灯泡是亮着的**（即 $n$ 的二进制写法里有多少个 `1`）？",
+      "constraintsHint": "还记得拆十进制数位用 %10 和 /=10 吗？拆二进制数位一模一样——用 `n % 2` 和 `n /= 2`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int ones = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "非负整数 n（0 <= n <= 10^9）",
+        "T": "输出 n 的二进制表示中 1 的个数",
+        "A": "while (n > 0) { if (n % 2 == 1) ones++; n /= 2; }",
+        "R": "测 42（101010 → 3 个 1）、255（11111111 → 8 个 1）和 0（0 个 1）"
+      },
+      "samples": [
+        { "input": "42", "output": "3" },
+        { "input": "255", "output": "8" }
+      ],
+      "hints": [
+        "提示 1：把拆十进制的 `10` 全部换成 `2`：`while (n > 0) { ones += n % 2; n /= 2; }`！",
+        "提示 2：当 n = 0 时不进入 while，自动输出 0，完美处理边界！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 42 → 3、255 → 8 和 0 → 0",
+        "用上面的 BinaryBitViz 灯泡实验室亲手核对过 42 和 255 的亮灯数"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int ones = 0;\n    while (n > 0) {\n        ones += n % 2;\n        n /= 2;\n    }\n    cout << ones << endl;\n    return 0;\n}"
+    }
+  ]
+}

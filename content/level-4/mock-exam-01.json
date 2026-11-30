@@ -1,0 +1,333 @@
+{
+  "examId": "l4-mock-01",
+  "level": 4,
+  "title": "GESP C++ 四级全真模拟卷（第一套 · 摸底诊断卷）",
+  "subtitle": "100% 对标 CCF GESP 四级官方标准（C++11，无 VLA/无 Lambda，全量覆盖 8 大知识块）",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l4-m1-sc01",
+        "score": 2,
+        "kpIds": ["L4-K01-PTR"],
+        "stem": "执行以下代码后，`a` 和 `b` 输出的值分别是？\n```cpp\nint a = 5, b = 10;\nint *p = &a;\n*p += 3;\np = &b;\n*p *= 2;\ncout << a << \" \" << b;\n```",
+        "options": ["A. 8 20", "B. 5 20", "C. 16 10", "D. 8 10"],
+        "answer": "A",
+        "explanation": "起初 p 指着 a，*p += 3 让 a 变成 8；接着 p 改指 b，*p *= 2 让 b 变成 20，故输出 8 20。"
+      },
+      {
+        "id": "l4-m1-sc02",
+        "score": 2,
+        "kpIds": ["L4-K01-PTR"],
+        "stem": "以下关于 C++ 指针变量的说法，**错误**的是？",
+        "options": [
+          "A. 指针变量用来存放另一个变量的内存地址",
+          "B. 暂时不指向有效对象时，建议将指针初始化为 nullptr",
+          "C. 语句 int *p, q; 同时定义了两个 int* 指针",
+          "D. 对已指向有效变量的指针 p 执行 *p 称为解引用"
+        ],
+        "answer": "C",
+        "explanation": "int *p, q; 里 p 是指针，q 只是普通 int 变量；定义两个指针要写成 int *p, *q;。"
+      },
+      {
+        "id": "l4-m1-sc03",
+        "score": 2,
+        "kpIds": ["L4-K02-ARR2D"],
+        "stem": "下列定长二维数组的初始化语句中，**语法合法**的是？",
+        "options": [
+          "A. int a[2][] = {1, 2, 3, 4};",
+          "B. int a[][] = {1, 2, 3, 4};",
+          "C. int a[][2] = {1, 2, 3, 4};",
+          "D. int n = 3; int a[n][n];"
+        ],
+        "answer": "C",
+        "explanation": "二维数组初始化允许省略第一维行数，但绝不能省略第二维列数；D 为非标准 VLA。"
+      },
+      {
+        "id": "l4-m1-sc04",
+        "score": 2,
+        "kpIds": ["L4-K02-ARR2D"],
+        "stem": "已知二维数组 `int m[3][4] = {{1,2,3,4},{5,6,7,8},{9,10,11,12}};`，则 `m[2][1] + m[0][3]` 等于？",
+        "options": ["A. 11", "B. 14", "C. 15", "D. 10"],
+        "answer": "B",
+        "explanation": "m[2][1] 是第 3 行第 2 列 = 10；m[0][3] 是第 1 行第 4 列 = 4；10 + 4 = 14。"
+      },
+      {
+        "id": "l4-m1-sc05",
+        "score": 2,
+        "kpIds": ["L4-K03-STRUCT"],
+        "stem": "已知 `struct Box { int w; int h; }; Box b = {3, 4}; Box *p = &b;`，下面哪条语句可以正确算出面积 `12`？",
+        "options": ["A. p.w * p.h", "B. p->w * p->h", "C. *p.w * *p.h", "D. Box->w * Box->h"],
+        "answer": "B",
+        "explanation": "结构体指针访问成员必须用箭头运算符 -> 或带括号的 (*p).w。"
+      },
+      {
+        "id": "l4-m1-sc06",
+        "score": 2,
+        "kpIds": ["L4-K03-STRUCT", "L4-K04-FUNC-PASS"],
+        "stem": "如果函数只需读取一个很大的结构体 `BigData` 而绝对不会修改它，下面哪一种参数声明**兼顾最高效率与安全性**？",
+        "options": [
+          "A. void show(BigData d)",
+          "B. void show(BigData &d)",
+          "C. void show(const BigData &d)",
+          "D. void show(int d)"
+        ],
+        "answer": "C",
+        "explanation": "const BigData &d 既免去了复制大结构体的开销，又用 const 防止函数内部误修改原数据。"
+      },
+      {
+        "id": "l4-m1-sc07",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-BASIC", "L4-K04-FUNC-PASS"],
+        "stem": "运行下面代码后，`main()` 输出的 `x` 和 `y` 分别是？\n```cpp\nvoid calc(int a, int &b, int *c) {\n    a += 1; b += 2; *c += 3;\n}\nint main() {\n    int x = 10, y = 10, z = 10;\n    calc(x, y, &z);\n    cout << x << \" \" << y << \" \" << z;\n}\n```",
+        "options": ["A. 11 12 13", "B. 10 12 13", "C. 10 10 13", "D. 10 12 10"],
+        "answer": "B",
+        "explanation": "a 是值传递（x 不变仍为 10），b 是引用传递（y 变 12），c 是指针传递（z 变 13）。"
+      },
+      {
+        "id": "l4-m1-sc08",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-BASIC"],
+        "stem": "全局变量 `int k = 5;` 定义在文件顶部，函数 `void f()` 内又定义了 `int k = 20; k += 1;`。调用完 `f()` 后，在 `main()` 中输出 `k` 的值是？",
+        "options": ["A. 5", "B. 6", "C. 20", "D. 21"],
+        "answer": "A",
+        "explanation": "f() 里修改的是自己的局部变量 k，完全不影响全局变量 k，回到 main() 全局 k 依然是 5。"
+      },
+      {
+        "id": "l4-m1-sc09",
+        "score": 2,
+        "kpIds": ["L4-K05-RECURRENCE"],
+        "stem": "已知数列满足 `f[1] = 1, f[2] = 3`，递推式为 `f[i] = 2 * f[i - 1] - f[i - 2]`，则 `f[5]` 等于？",
+        "options": ["A. 7", "B. 9", "C. 11", "D. 15"],
+        "answer": "B",
+        "explanation": "f[3] = 2*3 - 1 = 5；f[4] = 2*5 - 3 = 7；f[5] = 2*7 - 5 = 9（其实就是奇数数列 1, 3, 5, 7, 9）。"
+      },
+      {
+        "id": "l4-m1-sc10",
+        "score": 2,
+        "kpIds": ["L4-K06-SORT-ALGO"],
+        "stem": "在冒泡排序、选择排序和插入排序三种基础排序中，哪一种算法在**升序排列时最容易打乱相等元素的原始相对顺序（不稳定）**？",
+        "options": ["A. 冒泡排序", "B. 插入排序", "C. 选择排序", "D. 三者都是稳定排序"],
+        "answer": "C",
+        "explanation": "选择排序存在跨距交换，是不稳定排序；冒泡与插入均为稳定排序。"
+      },
+      {
+        "id": "l4-m1-sc11",
+        "score": 2,
+        "kpIds": ["L4-K06-SORT-ALGO"],
+        "stem": "对数组 `{8, 3, 5, 2}` 执行升序**插入排序**，处理完第 3 个元素（下标 2 的 `5`）后，数组前 3 个元素变成？",
+        "options": ["A. 3 5 8", "B. 2 3 5", "C. 3 8 5", "D. 5 3 8"],
+        "answer": "A",
+        "explanation": "插入排序保证处理完下标 i 后，前 i+1 个元素一定已排好序：{8, 3, 5} 排成 {3, 5, 8}，此时还没碰到 2！"
+      },
+      {
+        "id": "l4-m1-sc12",
+        "score": 2,
+        "kpIds": ["L4-K06-COMPLEXITY"],
+        "stem": "一段包含三层嵌套循环（每层均运行 $n$ 次）的算法，其时间复杂度记作？",
+        "options": ["A. O(3n)", "B. O(n^2)", "C. O(n^3)", "D. O(3^n)"],
+        "answer": "C",
+        "explanation": "三层各跑 n 次的嵌套循环总执行次数为 n × n × n = n^3，即多项式时间复杂度 O(n^3)。"
+      },
+      {
+        "id": "l4-m1-sc13",
+        "score": 2,
+        "kpIds": ["L4-K06-COMPLEXITY"],
+        "stem": "下面哪个时间复杂度属于**指数级复杂度**？",
+        "options": ["A. O(n)", "B. O(n^2)", "C. O(n^5)", "D. O(2^n)"],
+        "answer": "D",
+        "explanation": "变量 n 出现在指数位置上的 O(2^n) 是指数复杂度；n^2、n^5 都属于多项式复杂度。"
+      },
+      {
+        "id": "l4-m1-sc14",
+        "score": 2,
+        "kpIds": ["L4-K07-FILE"],
+        "stem": "在 C++ 中使用文件重定向把输出写入 `ans.out`（覆盖原文件），正确的写法是？",
+        "options": [
+          "A. freopen(\"ans.out\", \"r\", stdout);",
+          "B. freopen(\"ans.out\", \"w\", stdout);",
+          "C. freopen(\"ans.out\", \"w\", stdin);",
+          "D. fopen(\"ans.out\", \"cout\");"
+        ],
+        "answer": "B",
+        "explanation": "输出覆盖写使用模式 \"w\" 绑定标准输出流 stdout。"
+      },
+      {
+        "id": "l4-m1-sc15",
+        "score": 2,
+        "kpIds": ["L4-K08-EXCEPT"],
+        "stem": "执行以下代码后，屏幕输出的内容是？\n```cpp\ntry {\n    int x = -1;\n    if (x < 0) throw 10;\n    cout << \"OK\";\n} catch (int e) {\n    cout << \"ERR\" << e;\n}\n```",
+        "options": ["A. OK", "B. OKERR10", "C. ERR10", "D. 编译报错"],
+        "answer": "C",
+        "explanation": "x < 0 触发 throw 10，立刻跳过 cout << \"OK\" 并进入 catch(int e) 输出 ERR10。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l4-m1-tf01",
+        "score": 2,
+        "kpIds": ["L4-K01-PTR"],
+        "stem": "在 C++ 中，对一个值为 `nullptr` 的空指针直接执行解引用读取 `*p` 是安全的，会自动返回 `0`。",
+        "answer": false,
+        "explanation": "错误！解引用空指针是未定义行为，通常会立刻导致程序崩溃（段错误 / RE）。"
+      },
+      {
+        "id": "l4-m1-tf02",
+        "score": 2,
+        "kpIds": ["L4-K02-ARR2D"],
+        "stem": "CCF GESP C++11 四级标准中的二维及多维数组不包括变长数组（VLA），推荐使用编译期常量声明大小。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m1-tf03",
+        "score": 2,
+        "kpIds": ["L4-K03-STRUCT"],
+        "stem": "在 C++ 中，一个结构体定义结束后的右花括号 `}` 后面必须写上英文分号 `;`。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m1-tf04",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-BASIC"],
+        "stem": "如果在 `main()` 函数后面定义了自定义函数 `int add(int a, int b)`，但忘记在 `main()` 之前写函数声明，直接调用 `add(1, 2)` 会导致编译报错。",
+        "answer": true,
+        "explanation": "正确！C++ 编译从上往下扫描，先调用后定义必须提前给出函数原型声明。"
+      },
+      {
+        "id": "l4-m1-tf05",
+        "score": 2,
+        "kpIds": ["L4-K04-FUNC-PASS"],
+        "stem": "值传递会在调用函数时拷贝实参的值给形参，因此在函数内修改形参不会影响外部实参。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m1-tf06",
+        "score": 2,
+        "kpIds": ["L4-K05-RECURRENCE"],
+        "stem": "在无障碍网格中只能向右或向下走，走到 `(i, j)` 的方案数递推式为 `f[i][j] = f[i - 1][j] + f[i][j - 1]`。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l4-m1-tf07",
+        "score": 2,
+        "kpIds": ["L4-K06-SORT-ALGO"],
+        "stem": "带“一趟零交换提前退出”优化的冒泡排序，对已经完全排好序的数组只需 $O(n)$ 时间就能完成。",
+        "answer": true,
+        "explanation": "正确！只扫第一趟比较 n - 1 次发现 0 交换即结束。"
+      },
+      {
+        "id": "l4-m1-tf08",
+        "score": 2,
+        "kpIds": ["L4-K06-COMPLEXITY"],
+        "stem": "大 O 记号估算时间复杂度时，$5n^2 + 1000n + 9999$ 应该化简记为 $O(n^2)$。",
+        "answer": true,
+        "explanation": "正确！去常数系数、保留最高次项。"
+      },
+      {
+        "id": "l4-m1-tf09",
+        "score": 2,
+        "kpIds": ["L4-K07-FILE"],
+        "stem": "使用 `<fstream>` 的 `ifstream` 打开文本文件主要用于向文件写入新内容，不能用于读取。",
+        "answer": false,
+        "explanation": "错误！ifstream 用于读文件，ofstream 才用于写文件。"
+      },
+      {
+        "id": "l4-m1-tf10",
+        "score": 2,
+        "kpIds": ["L4-K08-EXCEPT"],
+        "stem": "C++ 异常处理中，万能捕获分支 `catch (...)` 应当写在具体类型 `catch` 分支的后面，避免抢先拦截具体异常。",
+        "answer": true,
+        "explanation": "正确！"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l4-m1-code01",
+        "score": 25,
+        "kpIds": ["L4-K03-STRUCT", "L4-K06-SORT-ALGO", "L4-K04-FUNC-BASIC"],
+        "title": "T1：函数工坊镇工匠技能积分榜",
+        "description": "函数工坊镇举办年度编程工匠大赛，共有 $n$ 名选手（$1 \\le n \\le 1000$）。每位选手有 4 项信息：学号 `id`（整数）、姓名 `name`（无空格字符串）、笔试分 `exam`（0~50）、编程分 `code`（0~50）。\n请定义 `struct Crafter`，按以下规则对全部选手排序并输出**前 $k$ 名**（$1 \\le k \\le n$）的学号、姓名与总分（`exam + code`）：\n1. 按**总分降序**排；\n2. 总分相同时，按**编程分 `code` 降序**排；\n3. 总分与编程分都相同时，按**学号 `id` 升序**排！\n\n**输入格式**：第一行两个正整数 $n, k$；接下来 $n$ 行每行输入 `id name exam code`。\n**输出格式**：输出 $k$ 行，每行输出 `id name total`。",
+        "constraintsHint": "标准结构体 + const 引用普通比较函数 cmp + std::sort（严守四级无 Lambda 规范！）",
+        "templateCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nstruct Crafter {\n    int id;\n    string name;\n    int exam, code, total;\n};\n\nconst int MAXN = 1005;\nCrafter arr[MAXN];\n\nbool cmp(const Crafter &a, const Crafter &b) {\n    // 补全三级比较规则\n}\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "n 名选手的 id, name, exam, code，以及要输出的前 k 名",
+          "T": "按总分↓、编程分↓、学号↑排序并输出前 k 行的 id name total",
+          "A": "结构体存储并算 total；写 cmp(const Crafter &a, const Crafter &b)；sort(arr, arr + n, cmp)；输出前 k 个",
+          "R": "测同总分比编程分、再比学号的样例"
+        },
+        "samples": [
+          {
+            "input": "3 2\n102 Bob 40 45\n101 Alice 35 50\n103 Cindy 45 45",
+            "output": "103 Cindy 90\n101 Alice 85"
+          }
+        ],
+        "hints": [
+          "提示 1：在 `cmp` 中：`if (a.total != b.total) return a.total > b.total; if (a.code != b.code) return a.code > b.code; return a.id < b.id;`。"
+        ],
+        "selfCheckChecklist": [
+          "已通过样例（Cindy 90 排第 1，同 85 分里编程分更高的 Alice 排第 2）",
+          "确认输出的是前 k 行而不是全部 n 行"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：只按总分排序，漏写了编程分和学号次级规则" },
+          { "points": 20, "label": "20 分：排序完全正确但输出了全部 n 行而非前 k 行" },
+          { "points": 25, "label": "25 分：所有多关键字规则与边界均满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3851 [GESP202306 四级] 图像压缩",
+          "url": "https://www.luogu.com.cn/problem/B3851"
+        },
+        "referenceCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nstruct Crafter {\n    int id;\n    string name;\n    int exam, code, total;\n};\n\nconst int MAXN = 1005;\nCrafter arr[MAXN];\n\nbool cmp(const Crafter &a, const Crafter &b) {\n    if (a.total != b.total) return a.total > b.total;\n    if (a.code != b.code) return a.code > b.code;\n    return a.id < b.id;\n}\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i].id >> arr[i].name >> arr[i].exam >> arr[i].code;\n        arr[i].total = arr[i].exam + arr[i].code;\n    }\n    sort(arr, arr + n, cmp);\n    for (int i = 0; i < k; i++) {\n        cout << arr[i].id << \" \" << arr[i].name << \" \" << arr[i].total << endl;\n    }\n    return 0;\n}"
+      },
+      {
+        "id": "l4-m1-code02",
+        "score": 25,
+        "kpIds": ["L4-K02-ARR2D", "L4-K05-RECURRENCE", "L4-K06-COMPLEXITY"],
+        "title": "T2：星际矩阵最大 3×3 能量子阵",
+        "description": "输入一个 $n$ 行 $m$ 列的整数能量网格（$3 \\le n, m \\le 100$，每格能量值在 $-1000 \\sim 1000$ 之间）。\n请你编写函数 `int subSum3x3(int r, int c)`，计算以 `(r, c)` 为左上角的 **3 × 3 子正方形**内 9 个格子的能量总和，然后枚举全部合法左上角，输出**最大的 3 × 3 子正方形能量和**！",
+        "constraintsHint": "网格能量可能是负数！千万别把 maxSum 初始化成 0，要初始化成第一个子阵 subSum3x3(0, 0)！",
+        "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nint g[MAXN][MAXN];\n\nint subSum3x3(int r, int c) {\n    // 补全 3x3 求和\n}\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "n × m 含负数的整数矩阵（3 <= n, m <= 100）",
+          "T": "输出全部 3×3 子正方形中元素和的最大值",
+          "A": "封装 subSum3x3(r, c)；best 初始化为 subSum3x3(0, 0)；枚举 r=0..n-3, c=0..m-3 取 max",
+          "R": "测全负矩阵 3×3（每格 -1 → 答案应为 -9 而不是 0！）与 4×4 混合矩阵"
+        },
+        "samples": [
+          {
+            "input": "4 4\n1 2 3 4\n5 6 7 8\n9 1 2 3\n4 5 6 7",
+            "output": "45"
+          }
+        ],
+        "hints": [
+          "提示 1：因为网格元素可以是负数，把 `best` 初始化为 `subSum3x3(0, 0)` 最安全！",
+          "提示 2：时间复杂度仅 $O(9nm)$，对于 $n, m \\le 100$ 只需不到 9 万次运算，极速满分！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 4×4 样例 → 45（右下角 3×3：6+7+8+1+2+3+5+6+7 = 45）",
+          "已测试全负 3×3 矩阵确认正确输出负数而非 0"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：循环边界越界（写成了 r < n 而不是 r <= n - 3）" },
+          { "points": 20, "label": "20 分：正数样例全过，但 best 误初始化为 0 导致全负矩阵出错" },
+          { "points": 25, "label": "25 分：所有样例、边界与全负矩阵均满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B4040 [GESP202409 四级] 黑白方块",
+          "url": "https://www.luogu.com.cn/problem/B4040"
+        },
+        "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nint g[MAXN][MAXN];\n\nint subSum3x3(int r, int c) {\n    int s = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) s += g[r + i][c + j];\n    }\n    return s;\n}\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) cin >> g[i][j];\n    }\n    int best = subSum3x3(0, 0);\n    for (int r = 0; r <= n - 3; r++) {\n        for (int c = 0; c <= m - 3; c++) {\n            best = max(best, subSum3x3(r, c));\n        }\n    }\n    cout << best << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

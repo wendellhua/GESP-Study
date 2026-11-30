@@ -1,0 +1,60 @@
+{
+  "lessonId": "l5-12-recursion-and-memo",
+  "objectiveQuestions": [
+    {
+      "id": "l5-12-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K06-RECURSION", "L5-K02-COMPLEXITY"],
+      "stem": "不加任何记忆化优化的朴素递归函数 `long long fib(int n) { if (n <= 2) return 1; return fib(n - 1) + fib(n - 2); }` 的时间复杂度约为？",
+      "options": ["A. O(n)", "B. O(n log n)", "C. O(n^2)", "D. 指数级 O(2^n)"],
+      "answer": "D",
+      "explanation": "每次调用分裂成两个子调用且存在海量重复计算，时间复杂度是指数级（精确约 O(1.618^n)，考纲统一归入指数级 O(2^n)）。"
+    },
+    {
+      "id": "l5-12-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K06-RECURSION"],
+      "stem": "将 4 个大小不同的圆盘按汉诺塔规则从 A 柱全部移到 C 柱，最少需要移动多少步？",
+      "options": ["A. 7 步", "B. 15 步", "C. 16 步", "D. 31 步"],
+      "answer": "B",
+      "explanation": "汉诺塔最少步数公式为 2^n - 1，n = 4 时 2^4 - 1 = 15 步。"
+    },
+    {
+      "id": "l5-12-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K06-RECURSION"],
+      "stem": "递归函数求阶乘 `fact(n)` 需要逐层压入函数调用栈，因此它的时间复杂度是 $O(n)$，空间复杂度也是 $O(n)$。",
+      "answer": true,
+      "explanation": "正确！递归深度为 n 层，每层占用 O(1) 栈帧，故空间复杂度为 O(n)。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-12-code-1",
+      "tier": "required",
+      "title": "记忆化递归实战：带冷却的超级上台阶",
+      "kpIds": ["L5-K06-RECURSION"],
+      "description": "输入正整数 $n$（$1 \\le n \\le 60$），请使用**记忆化递归**（必须写出递归函数 + `memo[]` 备忘录数组！）计算：每次可以跨 `1` 级、`2` 级或 `3` 级台阶，登上第 $n$ 级台阶总共有多少种走法？（如果用朴素递归，算 $n = 40$ 就会严重超时，加 `memo[]` 后 $n = 60$ 瞬间秒杀！）",
+      "constraintsHint": "开全局 long long memo[65]; 边界 n==1 返回 1，n==2 返回 2，n==3 返回 4；先查 memo[n] != 0 直接返回！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nlong long memo[65];\n\nlong long ways(int n) {\n    // 补全记忆化递归\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    cout << ways(n) << endl;\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "台阶数 n (1 <= n <= 60)，每次 1/2/3 步",
+        "T": "用记忆化递归输出总方案数（long long）",
+        "A": "边界 1→1, 2→2, 3→4；若 memo[n]!=0 返回 memo[n]；否则存并返 ways(n-1)+ways(n-2)+ways(n-3)",
+        "R": "测 5 → 13；测 40 → 0.001 秒瞬间出答案不卡顿！"
+      },
+      "samples": [
+        { "input": "5", "output": "13" },
+        { "input": "10", "output": "274" }
+      ],
+      "hints": [
+        "提示 1：因为方案数全是正数，全局 `memo[]` 默认值 `0` 天然可以表示“未计算”！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 → 13 与 10 → 274",
+        "输入 50 瞬间出答案且未爆 int（使用 long long）"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nlong long memo[65];\n\nlong long ways(int n) {\n    if (n == 1) return 1;\n    if (n == 2) return 2;\n    if (n == 3) return 4;\n    if (memo[n] != 0) return memo[n];\n    return memo[n] = ways(n - 1) + ways(n - 2) + ways(n - 3);\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    cout << ways(n) << endl;\n    return 0;\n}"
+    }
+  ]
+}

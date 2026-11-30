@@ -1,0 +1,395 @@
+{
+  "level": 4,
+  "title": "GESP C++ 四级静态扩展题库",
+  "description": "配合 L4 两套固定全真模拟卷聚合为 48 单选 · 32 判断 · 7 编程的大题池，支持一键生成全真均衡随机卷与薄弱点突击卷。",
+  "singleChoice": [
+    {
+      "id": "l4-bk-sc01",
+      "score": 2,
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "已知 `int a = 8; int *p = &a; int **pp = &p;`（了解取址与解引用），请问 `*p` 的类型和值分别是？",
+      "options": ["A. int 类型，8", "B. int* 类型，8", "C. 地址值", "D. 0"],
+      "answer": "A",
+      "explanation": "对 int* 类型的指针 p 执行一次解引用 *p 得到它指向的 int 变量 a，值为 8。"
+    },
+    {
+      "id": "l4-bk-sc02",
+      "score": 2,
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "关于指针与数组名的关系，若定义 `int a[5] = {10, 20, 30, 40, 50}; int *p = a;`，则 `*(p + 2)` 的值是？",
+      "options": ["A. 10", "B. 20", "C. 30", "D. 12"],
+      "answer": "C",
+      "explanation": "指针 p 指向首元素 a[0]，p + 2 向后偏移 2 个 int 指向 a[2]，解引用 *(p + 2) == a[2] == 30。"
+    },
+    {
+      "id": "l4-bk-sc03",
+      "score": 2,
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "一个 `4` 行 `5` 列的二维数组 `int a[4][5]`，合法的最大行下标和最大列下标分别是？",
+      "options": ["A. 4 和 5", "B. 3 和 4", "C. 4 和 4", "D. 3 和 5"],
+      "answer": "B",
+      "explanation": "行下标 0~3，列下标 0~4。"
+    },
+    {
+      "id": "l4-bk-sc04",
+      "score": 2,
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "在 `5 × 5` 幻方中，1 到 25 全部填完后，每一行（以及每一列、每条对角线）的 5 个数字之和一定等于？",
+      "options": ["A. 55", "B. 65", "C. 75", "D. 125"],
+      "answer": "B",
+      "explanation": "1~25 总和为 25×26/2 = 325，平均分给 5 行，每行之和必为 325 / 5 = 65。"
+    },
+    {
+      "id": "l4-bk-sc05",
+      "score": 2,
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "定义结构体数组 `struct Hero { int hp; }; Hero h[3] = {{10}, {20}, {30}};`，则 `h[0].hp + h[2].hp` 等于？",
+      "options": ["A. 30", "B. 40", "C. 50", "D. 60"],
+      "answer": "B",
+      "explanation": "h[0].hp = 10，h[2].hp = 30，10 + 30 = 40。"
+    },
+    {
+      "id": "l4-bk-sc06",
+      "score": 2,
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "在结构体指针 `p` 访问成员 `score` 时，表达式 `p->score` 完全等价于？",
+      "options": ["A. *p.score", "B. (*p).score", "C. &p.score", "D. p.*score"],
+      "answer": "B",
+      "explanation": "点号优先级高于星号，必须加括号写成 (*p).score，与 p->score 完全等价。"
+    },
+    {
+      "id": "l4-bk-sc07",
+      "score": 2,
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "在函数体内部定义的普通局部变量，当函数执行完毕返回后，它的生命周期会？",
+      "options": ["A. 永久保留在硬盘里", "B. 自动销毁释放", "C. 变成全局变量", "D. 自动清零后保留"],
+      "answer": "B",
+      "explanation": "普通局部变量存储在栈帧上，走出所在作用域或函数返回时自动销毁。"
+    },
+    {
+      "id": "l4-bk-sc08",
+      "score": 2,
+      "kpIds": ["L4-K04-FUNC-PASS"],
+      "stem": "执行以下代码后，`main()` 输出的是？\n```cpp\nvoid work(int &x) { x = x * 2 + 1; }\nint main() {\n    int a = 4;\n    work(a);\n    work(a);\n    cout << a;\n}\n```",
+      "options": ["A. 4", "B. 9", "C. 19", "D. 18"],
+      "answer": "C",
+      "explanation": "第一次引用传递后 a = 4*2+1 = 9；第二次后 a = 9*2+1 = 19。"
+    },
+    {
+      "id": "l4-bk-sc09",
+      "score": 2,
+      "kpIds": ["L4-K05-RECURRENCE"],
+      "stem": "斐波那契数列 `f[1]=1, f[2]=1, f[i]=f[i-1]+f[i-2]`，第 8 项 `f[8]` 等于？",
+      "options": ["A. 13", "B. 21", "C. 34", "D. 55"],
+      "answer": "B",
+      "explanation": "1, 1, 2, 3, 5, 8, 13, 21，第 8 项是 21。"
+    },
+    {
+      "id": "l4-bk-sc10",
+      "score": 2,
+      "kpIds": ["L4-K05-RECURRENCE"],
+      "stem": "在杨辉三角中，第 6 行（下标从 1 开始：第 1 行是 `1`，第 2 行是 `1 1`）共有 6 个数字，它们从左到右分别是？",
+      "options": [
+        "A. 1 4 6 4 1",
+        "B. 1 5 10 10 5 1",
+        "C. 1 6 15 20 15 6 1",
+        "D. 1 5 8 8 5 1"
+      ],
+      "answer": "B",
+      "explanation": "由第 5 行 1 4 6 4 1 两两相加递推出第 6 行：1, 5, 10, 10, 5, 1。"
+    },
+    {
+      "id": "l4-bk-sc11",
+      "score": 2,
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "如果一个几乎已经排好序的数组（只有 2 个元素稍微错位）需要排序，在冒泡、选择、插入三种基础排序中，哪一种通常移动和比较次数都很少、表现最出色？",
+      "options": ["A. 插入排序", "B. 选择排序", "C. 三种一样慢", "D. 都不行"],
+      "answer": "A",
+      "explanation": "插入排序对近乎有序的数组接近 O(n) 线性速度，表现极佳！"
+    },
+    {
+      "id": "l4-bk-sc12",
+      "score": 2,
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "对数组 `{9, 5, 2, 7}` 执行升序**冒泡排序**，第 1 趟冒泡（从左到右两两比较）结束后，数组变为？",
+      "options": ["A. 5 2 7 9", "B. 2 5 7 9", "C. 2 9 5 7", "D. 5 9 2 7"],
+      "answer": "A",
+      "explanation": "9 与 5 换 → {5,9,2,7}；9 与 2 换 → {5,2,9,7}；9 与 7 换 → {5,2,7,9}。"
+    },
+    {
+      "id": "l4-bk-sc13",
+      "score": 2,
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "一段算法的运行步骤数表达式为 $T(n) = 2n^3 + 50n^2 + 1000n$，它的时间复杂度记作？",
+      "options": ["A. O(n)", "B. O(n^2)", "C. O(n^3)", "D. O(2^n)"],
+      "answer": "C",
+      "explanation": "去掉系数与低次项，保留最高次项 O(n^3)。"
+    },
+    {
+      "id": "l4-bk-sc14",
+      "score": 2,
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "若 `n = 20`，以下四个数量级中，数值**最大**的是？",
+      "options": ["A. 100 * n", "B. n^2", "C. n^3", "D. 2^n"],
+      "answer": "D",
+      "explanation": "A=2000, B=400, C=8000, D=2^20=1048576，指数级遥遥领先。"
+    },
+    {
+      "id": "l4-bk-sc15",
+      "score": 2,
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "以下哪种文件类型属于能够直接用 Windows 记事本打开阅读字符内容的**文本文件**？",
+      "options": ["A. main.cpp", "B. game.exe", "C. photo.png", "D. music.mp3"],
+      "answer": "A",
+      "explanation": "源代码 .cpp、.txt、.in、.out 都是纯字符编码的文本文件；.exe/.png/.mp3 是二进制文件。"
+    },
+    {
+      "id": "l4-bk-sc16",
+      "score": 2,
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "使用 `freopen` 重定向标准输入输出需要引入以下哪个 C++ 标准头文件？",
+      "options": ["A. <cmath>", "B. <cstdio>", "C. <algorithm>", "D. <string>"],
+      "answer": "B",
+      "explanation": "freopen 和 fclose 定义在 <cstdio> 中。"
+    },
+    {
+      "id": "l4-bk-sc17",
+      "score": 2,
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "在 C++ 异常处理结构中，三个核心关键字的正确拼写组合是？",
+      "options": [
+        "A. try / catch / throw",
+        "B. try / except / raise",
+        "C. test / error / stop",
+        "D. check / rescue / push"
+      ],
+      "answer": "A",
+      "explanation": "C++ 使用 try / catch / throw（注意 try/except/raise 是 Python 语法！）。"
+    },
+    {
+      "id": "l4-bk-sc18",
+      "score": 2,
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "关于 `try-catch` 语句，下列描述**错误**的是？",
+      "options": [
+        "A. 一个 try 块可以跟多个不同类型的 catch 块",
+        "B. throw 可以在被 try 块调用的子函数内部抛出，并由外层 try 对应的 catch 接住",
+        "C. catch (...) 可以捕获任意类型的异常",
+        "D. 即使没有写 try 块，也可以单独写一个孤零零的 catch 块"
+      ],
+      "answer": "D",
+      "explanation": "catch 必须紧跟在 try 代码块后面配对出现，不能脱离 try 单独存在。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l4-bk-tf01",
+      "score": 2,
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "同一个 `int*` 指针变量在程序运行期间，可以先指向变量 `a`，之后再重新赋值指向变量 `b`。",
+      "answer": true,
+      "explanation": "正确！指针本身是变量，可以随时改指其他同类型变量的地址。"
+    },
+    {
+      "id": "l4-bk-tf02",
+      "score": 2,
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "把二维数组 `int a[10][20]` 传给函数时，形参必须明确指定列数 `20`（如 `int a[][20]`）。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-bk-tf03",
+      "score": 2,
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "结构体可以作为自定义函数的返回值类型，一次返回包含多个字段的复合结果。",
+      "answer": true,
+      "explanation": "正确！例如 Point getMid(Point a, Point b) 可以直接返回一个 Point 结构体。"
+    },
+    {
+      "id": "l4-bk-tf04",
+      "score": 2,
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "在自定义函数内定义的普通局部变量与全局变量同名时，函数体内会优先访问该局部变量。",
+      "answer": true,
+      "explanation": "正确！这就是局部遮蔽全局原则。"
+    },
+    {
+      "id": "l4-bk-tf05",
+      "score": 2,
+      "kpIds": ["L4-K04-FUNC-PASS"],
+      "stem": "函数参数采用引用传递 `void f(int &a)` 时，每次调用都会把实参的值重新复制一份新副本。",
+      "answer": false,
+      "explanation": "错误！引用传递不复制副本，形参直接绑定到实参原对象上。"
+    },
+    {
+      "id": "l4-bk-tf06",
+      "score": 2,
+      "kpIds": ["L4-K05-RECURRENCE"],
+      "stem": "一维前缀和递推 `pre[i] = pre[i - 1] + a[i]` 可以让我们在 $O(1)$ 时间内算出任意连续区间的元素之和。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-bk-tf07",
+      "score": 2,
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "选择排序无论输入数据原本是否有序，其时间复杂度始终是 $O(n^2)$。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-bk-tf08",
+      "score": 2,
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "在升序冒泡排序中，如果把相邻比较条件 `if (a[j] > a[j + 1])` 改写成 `if (a[j] >= a[j + 1])`，冒泡排序依然保持稳定。",
+      "answer": false,
+      "explanation": "错误！改成 >= 后相等元素也会被交换，直接破坏了排序稳定性！"
+    },
+    {
+      "id": "l4-bk-tf09",
+      "score": 2,
+      "kpIds": ["L4-K06-COMPLEXITY"],
+      "stem": "多项式时间复杂度（如 $O(n^2)$）在 $n$ 很大时的增长速度远慢于指数时间复杂度（如 $O(2^n)$）。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-bk-tf10",
+      "score": 2,
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "在 `fstream` 中，使用 `fstream` 类并配合 `ios::in | ios::out` 模式可以同时对同一个文件执行读和写操作。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-bk-tf11",
+      "score": 2,
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "异常处理机制的主要作用是让程序遇到运行时意外错误时，能够被合理捕获和处理，避免直接非正常崩溃。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-bk-tf12",
+      "score": 2,
+      "kpIds": ["L4-K02-ARR2D"],
+      "stem": "定义 `int g[100][100];` 放在 `main()` 外面的全局区时，所有 10000 个元素的默认初始值都是 `0`。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l4-bk-code01",
+      "score": 25,
+      "kpIds": ["L4-K02-ARR2D", "L4-K04-FUNC-BASIC"],
+      "title": "矩阵鞍点侦察兵",
+      "description": "输入一个 $n$ 行 $m$ 列的整数矩阵（$1 \\le n, m \\le 50$，矩阵内数字互不相同）。\n如果某个位置 `(i, j)` 上的元素同时满足：\n1. 它是**所在第 `i` 行的最大值**；\n2. 它是**所在第 `j` 列的最小值**；\n我们就称它为矩阵的**鞍点**！\n请你寻找并输出鞍点的行号、列号（均从 1 开始）及数值（空格隔开）；如果矩阵不存在鞍点，输出 `Not Found`。",
+      "constraintsHint": "封装两个清晰的小函数：findRowMaxCol(r) 找第 r 行最大值所在列，再检查该元素是不是那一列的最小值！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 55;\nint g[MAXN][MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n × m 互不相同的整数矩阵（1..n, 1..m）",
+        "T": "找到行最大且列最小的鞍点输出 r c val，否则输出 Not Found",
+        "A": "对每一行 r 找出该行最大值的列号 bestC；再遍历该列所有行检查 g[r][bestC] 是否最小",
+        "R": "测 3 3 / 1 7 3 / 2 5 4 / 9 8 6（第2行最大是5在(2,2)，第2列7,5,8最小也是5 → 输出 2 2 5！）"
+      },
+      "samples": [
+        { "input": "3 3\n1 7 3\n2 5 4\n9 8 6", "output": "2 2 5" }
+      ],
+      "hints": [
+        "提示 1：每一行最多只有 1 个最大值（题目保证互不相同），所以只需对每行找完最大列 `bestC` 后，竖着扫一遍第 `bestC` 列验证即可！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3×3 样例 → 2 2 5",
+        "已测无鞍点矩阵正确输出 Not Found"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：只找到了行最大值，未验证是否为列最小值" },
+        { "points": 20, "label": "20 分：找到鞍点但行号列号误按 0 开始输出，或无解忘输出 Not Found" },
+        { "points": 25, "label": "25 分：有解与无解边界均精准满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3940 [GESP样题 四级] 填幻方",
+        "url": "https://www.luogu.com.cn/problem/B3940"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 55;\nint g[MAXN][MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= m; j++) cin >> g[i][j];\n    }\n    bool found = false;\n    for (int i = 1; i <= n; i++) {\n        int bestC = 1;\n        for (int j = 2; j <= m; j++) {\n            if (g[i][j] > g[i][bestC]) bestC = j;\n        }\n        bool isColMin = true;\n        for (int r = 1; r <= n; r++) {\n            if (g[r][bestC] < g[i][bestC]) { isColMin = false; break; }\n        }\n        if (isColMin) {\n            cout << i << \" \" << bestC << \" \" << g[i][bestC] << endl;\n            found = true;\n            break;\n        }\n    }\n    if (!found) cout << \"Not Found\" << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l4-bk-code02",
+      "score": 25,
+      "kpIds": ["L4-K06-SORT-ALGO", "L4-K04-FUNC-BASIC"],
+      "title": "冒泡排序最少相邻交换次数（逆序对统计）",
+      "description": "输入长度 $n$（$1 \\le n \\le 1000$）的整数数组，请你亲手模拟**升序冒泡排序**，统计把数组排成从小到大顺序一共发生了多少次相邻交换，并在第 1 行输出交换总次数，第 2 行输出排好序的数组！",
+      "constraintsHint": "标准冒泡排序每次 swap(a[j], a[j+1]) 时让 swaps++！注意最坏逆序（n=1000）最多约 50 万次交换，int 足够，long long 更保险！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个整数（1 <= n <= 1000）",
+        "T": "第 1 行冒泡相邻交换次数，第 2 行升序结果",
+        "A": "手写冒泡排序，仅在 a[j] > a[j+1]（严格大于！）时 swap 并 swaps++",
+        "R": "测 4 / 4 1 3 2 → 4 次，输出 1 2 3 4；测含相等元素 3 / 2 2 1 → 2 次（不交换相等元素！）"
+      },
+      "samples": [
+        { "input": "4\n4 1 3 2", "output": "4\n1 2 3 4" }
+      ],
+      "hints": [
+        "提示 1：千万记得用严格大于 `a[j] > a[j + 1]`，这样遇到相等元素不会白白多交换一次！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 / 4 1 3 2 → 4 和 1 2 3 4",
+        "已测试有序序列 3 / 1 2 3 → 0 次交换"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：排出了顺序但没统计冒泡交换次数" },
+        { "points": 20, "label": "20 分：误用 >= 导致相等元素多计了交换次数" },
+        { "points": 25, "label": "25 分：所有样例、有序及含重复元素均满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B4041 [GESP202409 四级] 区间排序",
+        "url": "https://www.luogu.com.cn/problem/B4041"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    long long swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        bool didSwap = false;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                swap(a[j], a[j + 1]);\n                swaps++;\n                didSwap = true;\n            }\n        }\n        if (!didSwap) break;\n    }\n    cout << swaps << endl;\n    for (int i = 0; i < n; i++) {\n        if (i > 0) cout << \" \";\n        cout << a[i];\n    }\n    cout << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l4-bk-code03",
+      "score": 25,
+      "kpIds": ["L4-K03-STRUCT", "L4-K06-SORT-ALGO", "L4-K04-FUNC-BASIC"],
+      "title": "星际货仓打包：最多能装几件宝物",
+      "description": "星舰货仓承重上限为 $W$（$1 \\le W \\le 10^9$），码头上有 $n$ 件宝物（$1 \\le n \\le 10^5$），每件宝物有名称与重量 `w_i`。\n为了尽可能多带走宝物件数，应该按**重量从小到大**优先装最轻的宝物！\n请你用结构体 + `std::sort` 排序后，算出最多能装进多少件宝物以及它们的总重量（空格隔开）。",
+      "constraintsHint": "按重量升序排好后依次累加，只要 `curW + item[i].w <= W` 就装进货仓！注意累加器用 long long！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long w[MAXN];\n\nint main() {\n    int n = 0;\n    long long W = 0;\n    cin >> n >> W;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 件宝物重量与货仓承重上限 W（W <= 10^9）",
+        "T": "输出最多装入件数与对应的实际总重量",
+        "A": "升序 sort；遍历每件，若 curW + w[i] <= W 则 cnt++ 且 curW += w[i]，否则立刻 break",
+        "R": "测 4 10 / 6 2 5 3 → 排序 2 3 5 6 → 装 2+3+5=10 → 输出 3 10"
+      },
+      "samples": [
+        { "input": "4 10\n6 2 5 3", "output": "3 10" }
+      ],
+      "hints": [
+        "提示 1：因为已经从小到大排好序了，一旦某一件装不下，后面更重的也一定装不下，可以直接 `break`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 10 / 6 2 5 3 → 3 10",
+        "使用了 long long 存放总重量防止溢出"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：忘记先升序排序就按输入顺序乱装" },
+        { "points": 20, "label": "20 分：小数据正确，但累加用了 int 溢出" },
+        { "points": 25, "label": "25 分：所有样例、0 件边界与大数据均满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3959 [GESP202403 四级] 做题",
+        "url": "https://www.luogu.com.cn/problem/B3959"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long w[MAXN];\n\nint main() {\n    int n = 0;\n    long long W = 0;\n    cin >> n >> W;\n    for (int i = 0; i < n; i++) cin >> w[i];\n    sort(w, w + n);\n    int cnt = 0;\n    long long curW = 0;\n    for (int i = 0; i < n; i++) {\n        if (curW + w[i] <= W) {\n            curW += w[i];\n            cnt++;\n        } else {\n            break;\n        }\n    }\n    cout << cnt << \" \" << curW << endl;\n    return 0;\n}"
+    }
+  ]
+}

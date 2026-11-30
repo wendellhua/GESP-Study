@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-02-math-graph-coordinate",
+  "objectiveQuestions": [
+    {
+      "id": "l7-02-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "无向图中一条连接 2 号和 5 号顶点的边，对度数的影响是？",
+      "options": [
+        "A. 只有 2 号加 1",
+        "B. 2 号和 5 号都加 1",
+        "C. 所有顶点加 1",
+        "D. 边数不变、度数不变"
+      ],
+      "answer": "B",
+      "explanation": "无向边同时属于两个端点。"
+    },
+    {
+      "id": "l7-02-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "4 个顶点、3 条边连成一条直线链，端点的度数是？",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 3"
+      ],
+      "answer": "B",
+      "explanation": "链的两端只连一条边。"
+    },
+    {
+      "id": "l7-02-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "有向边 u→v 与无向边 u—v 的存储方式完全相同。",
+      "answer": false,
+      "explanation": "有向边只记录一个方向，无向边通常存两条有向记录或给两端都加度。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4 3\\n1 2\\n2 3\\n3 4",
+          "output": "1 2 2 1"
+        }
+      ],
+      "hints": [
+        "提示：孤立点没有被读到，它的初始度数 0 正好正确。"
+      ],
+      "selfCheckChecklist": [
+        "已通过链状样例",
+        "无向边的两端都已计数"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-02-code-1",
+      "title": "地铁换乘站度数统计",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "description": "输入 n 和 m，以及 m 条 1 到 n 的无向边。输出 n 个顶点的度数，空格分隔。",
+      "constraintsHint": "每条边读入后执行 degree[u]++ 和 degree[v]++。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    int degree[105] = {};\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个站与 m 条双向轨道",
+        "T": "输出每个站的度数",
+        "A": "每条边给两个端点加度",
+        "R": "用 4 点 3 边的链核对 1 2 2 1"
+      },
+      "sample": {
+        "input": "4 3\\n1 2\\n2 3\\n3 4",
+        "output": "1 2 2 1"
+      },
+      "checks": [
+        "已通过链状样例",
+        "无向边的两端都已计数"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    int degree[105] = {};\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0;\n        cin >> u >> v;\n        degree[u]++;\n        degree[v]++;\n    }\n    for (int i = 1; i <= n; i++) cout << degree[i] << (i == n ? \"\\n\" : \" \");\n    return 0;\n}"
+    }
+  ]
+}

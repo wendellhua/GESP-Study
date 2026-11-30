@@ -1,0 +1,65 @@
+{
+  "lessonId": "l6-04-queue-and-circular",
+  "objectiveQuestions": [
+    {
+      "id": "l6-04-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "一个基于数组 `q[0..7]`（数组长度 `M = 8`）实现的循环队列，当前 `front = 6, rear = 3`，则队列中当前存放的元素个数是？",
+      "options": ["A. 3", "B. 4", "C. 5", "D. 6"],
+      "answer": "C",
+      "explanation": "套用万能公式 (rear - front + M) % M = (3 - 6 + 8) % 8 = 5 个（分别位于下标 6, 7, 0, 1, 2）。"
+    },
+    {
+      "id": "l6-04-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "数组长度为 `M` 的循环队列采用“牺牲 1 个存储单元”来区分队空和队满，判断队满的条件是？",
+      "options": [
+        "A. front == rear",
+        "B. (rear + 1) % M == front",
+        "C. (front + 1) % M == rear",
+        "D. rear == M - 1"
+      ],
+      "answer": "B",
+      "explanation": "当尾指针再前进一格（取模后）恰好追上头指针 front 时，说明循环队列已满。"
+    },
+    {
+      "id": "l6-04-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "循环队列通过取模运算让队尾指针到达数组末端时重新绕回数组开头，从而有效解决了普通顺序队列的“假溢出”问题。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-04-code-1",
+      "tier": "required",
+      "title": "用队列模拟：神奇卡片发牌游戏",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "description": "桌上有一叠编号为 `1, 2, ..., n`（$1 \\le n \\le 10^5$）的卡片（1 号在最顶上，n 号在最底下）。\n只要卡片数不少于 2 张，就反复执行下面两步操作：\n1. 把最顶上的卡片扔掉并记录它的编号；\n2. 把新的最顶上那张卡片抽出来放到牌堆**最底下**！\n请你使用 `std::queue<int>` 模拟这个过程，输出**最后剩下的那张卡片编号**！",
+      "constraintsHint": "把 1..n 依次入队；while (q.size() > 1) { q.pop(); int x = q.front(); q.pop(); q.push(x); }，最后输出 q.front()！",
+      "templateCode": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "编号 1..n 的初始牌堆（n <= 10^5）",
+        "T": "输出反复“扔顶 + 移顶到底”后最后留下的卡片编号",
+        "A": "1..n 依次入 queue；只要 size > 1，pop 1 张，再取新队头 pop 后 push 回队尾",
+        "R": "测 n = 7（扔 1,3,5,7,4,2 → 剩 6！）；测 n = 1 → 1"
+      },
+      "samples": [
+        { "input": "7", "output": "6" },
+        { "input": "1", "output": "1" }
+      ],
+      "hints": [
+        "提示 1：每一轮都会严格减少 1 张卡片，总共只跑 n - 1 轮，时间复杂度 O(n)！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 7 → 6 和边界 1 → 1",
+        "使用了 std::queue 的 front/pop/push 干净实现"
+      ],
+      "referenceCode": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    queue<int> q;\n    for (int i = 1; i <= n; i++) q.push(i);\n    while (q.size() > 1) {\n        q.pop();\n        int x = q.front();\n        q.pop();\n        q.push(x);\n    }\n    cout << q.front() << endl;\n    return 0;\n}"
+    }
+  ]
+}

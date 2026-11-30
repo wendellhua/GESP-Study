@@ -1,0 +1,88 @@
+{
+  "lessonId": "l3-08-string-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l3-08-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "运行代码 `string s; cin >> s; cout << s;` 并输入一行 `Hello GESP 2026`，屏幕上会输出？",
+      "options": ["A. Hello GESP 2026", "B. Hello", "C. H", "D. 2026"],
+      "answer": "B",
+      "explanation": "cin >> s 遇到空格就会停止读入，因此只读入了第一个单词 Hello。要读整行需使用 getline(cin, s)。"
+    },
+    {
+      "id": "l3-08-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "已知 `string a = \"12\", b = \"34\";`，执行 `cout << a + b;` 输出的结果是？",
+      "options": ["A. 46", "B. 1234", "C. 12 34", "D. 编译报错"],
+      "answer": "B",
+      "explanation": "string 对象的 + 运算是字符串首尾拼接，\"12\" + \"34\" 拼成 \"1234\"，而不是算术加法！"
+    },
+    {
+      "id": "l3-08-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "对于 `string s = \"GESP\";`，合法的字符访问下标范围是 `0` 到 `3`，且 `s.size()` 返回 `4`。",
+      "answer": true,
+      "explanation": "正确！s[0]='G', s[1]='E', s[2]='S', s[3]='P'，长度 s.size() 为 4。"
+    },
+    {
+      "id": "l3-08-q4",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "下列哪条语句可以把 `string s` 中的所有小写字母原地转换成大写字母？",
+      "options": [
+        "A. if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 'a' + 'A';",
+        "B. if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] + 32;",
+        "C. s = s - 32;",
+        "D. if (s[i] >= 'A' && s[i] <= 'Z') s[i] -= 32;"
+      ],
+      "answer": "A",
+      "explanation": "小写转大写 ASCII 码要减 32（即 - 'a' + 'A'），B 加 32 反了，C 不能对整个 string 减整数。"
+    },
+    {
+      "id": "l3-08-q5",
+      "type": "fillBlank",
+      "kpIds": ["L3-K06-STR-BASIC"],
+      "stem": "为了完整读入包含空格的一整行文字到 `string line` 中，应调用 `____(cin, line);`（填写 7 个小写字母）",
+      "answer": "getline",
+      "explanation": "getline(cin, line) 从输入流读取整行字符直到遇到换行符为止。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-08-code-1",
+      "tier": "required",
+      "title": "真题演练：字母表整体移位加密",
+      "kpIds": ["L3-K06-STR-BASIC", "L2-K04-ASCII"],
+      "description": "挑战 2024 年 6 月 GESP 三级官方真题《移位》(B4003)！\n26 个大写字母按 `ABCDEFGHIJKLMNOPQRSTUVWXYZ` 排成一圈。输入一个偏移量 $n$（$1 \\le n \\le 10^9$），请将这 26 个字母整体**向左循环移动 $n$ 位**（即原本第 0 位 `'A'` 移到最后，第 1 位 `'B'` 移到最前，重复 $n$ 次），输出最终长度为 26 的大写字母串！",
+      "constraintsHint": "千万别真的模拟循环移动 10^9 次！26 个字母转 26 圈就回原样啦，先对 26 取余 `int shift = n % 26;`，结果第 i 位恰好就是 `(char)('A' + (i + shift) % 26)`！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "极大偏移次数 n（最高 10^9）",
+        "T": "输出左移 n 位后的 26 位大写字母串",
+        "A": "shift = n % 26；for (int i = 0; i < 26; i++) cout << (char)('A' + (i + shift) % 26);",
+        "R": "测 n=1（BCDEFGHIJKLMNOPQRSTUVWXYZA）；测 n=26（原样 A~Z）"
+      },
+      "samples": [
+        { "input": "1", "output": "BCDEFGHIJKLMNOPQRSTUVWXYZA" },
+        { "input": "26", "output": "ABCDEFGHIJKLMNOPQRSTUVWXYZ" }
+      ],
+      "hints": [
+        "提示 1：往左移 1 位，原本下标 0 的位置变成原本下标 1 的 `'B'`；往左移 `shift` 位，位置 `i` 变成 `(i + shift) % 26`！",
+        "提示 2：先 `int shift = (int)(n % 26);`，再 26 次循环瞬间搞定！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 n = 1 和 n = 26 样例",
+        "已测试 n = 1000000000 瞬间出结果不超时"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4003 移位 & B3956 字母求和",
+        "url": "https://www.luogu.com.cn/problem/B4003"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    int shift = (int)(n % 26);\n    for (int i = 0; i < 26; i++) {\n        cout << (char)('A' + (i + shift) % 26);\n    }\n    cout << endl;\n    return 0;\n}"
+    }
+  ]
+}

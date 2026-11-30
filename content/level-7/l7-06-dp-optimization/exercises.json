@@ -1,0 +1,122 @@
+{
+  "lessonId": "l7-06-dp-optimization",
+  "objectiveQuestions": [
+    {
+      "id": "l7-06-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "ABC 与 AC 的 LCS 长度是？",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 0"
+      ],
+      "answer": "B",
+      "explanation": "A、C 按原顺序保留。"
+    },
+    {
+      "id": "l7-06-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "两个末尾字符不相等时，dp[i][j] 应取？",
+      "options": [
+        "A. 左上角加 1",
+        "B. 上方和左方的较大值",
+        "C. 上方加左方",
+        "D. 0"
+      ],
+      "answer": "B",
+      "explanation": "不能把不同字符算作匹配。"
+    },
+    {
+      "id": "l7-06-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "LCS 允许改变其中一串字符的先后顺序。",
+      "answer": false,
+      "explanation": "子序列必须保持各自原有顺序。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "ABCBDAB BDCABA",
+          "output": "4"
+        },
+        {
+          "input": "A B",
+          "output": "0"
+        }
+      ],
+      "hints": [
+        "提示：BCBA 是一条长度为 4 的公共子序列。",
+        "提示：两个串没有相同字母时，长度是 0。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 4",
+        "A 与 B 输出 0"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-06-code-1",
+      "title": "两份日志的最长公共子序列",
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "description": "输入两串仅含大写字母的字符串，输出 LCS 长度。",
+      "constraintsHint": "相等使用左上角加一，不等取上、左最大值。",
+      "templateCode": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两串日志",
+        "T": "LCS 长度",
+        "A": "二维转移",
+        "R": "样例输出 4"
+      },
+      "sample": {
+        "input": "ABCBDAB BDCABA",
+        "output": "4"
+      },
+      "extraSamples": [
+        {
+          "input": "A B",
+          "output": "0"
+        }
+      ],
+      "checks": [
+        "样例输出 4",
+        "A 与 B 输出 0"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    int dp[505][505] = {};\n    for (int i = 1; i <= (int)a.size(); i++) {\n        for (int j = 1; j <= (int)b.size(); j++) {\n            if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;\n            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);\n        }\n    }\n    cout << dp[a.size()][b.size()] << endl;\n    return 0;\n}",
+      "externalOj": {
+        "platform": "OI Wiki",
+        "label": "对照二维 LCS；P1439 是排列转化，不要直接提交",
+        "url": "https://oi-wiki.org/dp/basic/#lcs"
+      }
+    }
+  ]
+}

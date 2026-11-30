@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    background-color: #f6f9f7;
+    color: #1e293b;
+  }
+
+  code,
+  pre {
+    font-family: "JetBrains Mono", "Cascadia Code", "Consolas", "Courier New", monospace;
+  }
+}
+
+.inline-code {
+  background-color: #e6f4f1;
+  color: #0f5132;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.375rem;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* Soft dark code syntax colors for Prism C++ */
+.code-surface .token.comment,
+.code-surface .token.prolog {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.code-surface .token.keyword,
+.code-surface .token.macro {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.code-surface .token.string,
+.code-surface .token.char {
+  color: #86efac;
+}
+
+.code-surface .token.number,
+.code-surface .token.boolean {
+  color: #fcd34d;
+}
+
+.code-surface .token.function {
+  color: #c4b5fd;
+}
+
+.code-surface .token.operator,
+.code-surface .token.punctuation {
+  color: #cbd5e1;
+}
+
+.tts-active-block {
+  background-color: rgba(204, 251, 241, 0.55);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+  border-radius: 0.75rem;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}

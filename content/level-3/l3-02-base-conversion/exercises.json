@@ -1,0 +1,82 @@
+{
+  "lessonId": "l3-02-base-conversion",
+  "objectiveQuestions": [
+    {
+      "id": "l3-02-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "将十进制整数 `25` 转换为二进制，结果是？",
+      "options": ["A. 11001", "B. 10011", "C. 11010", "D. 10101"],
+      "answer": "A",
+      "explanation": "25 = 16 + 8 + 1 = 1×2^4 + 1×2^3 + 0×2^2 + 0×2^1 + 1×2^0 = (11001)_2。"
+    },
+    {
+      "id": "l3-02-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "将二进制数 `(101110)_2` 直接转为**八进制**，结果是？",
+      "options": ["A. 46", "B. 56", "C. 65", "D. 2E"],
+      "answer": "B",
+      "explanation": "从右往左每 3 位分组：101 | 110，分别对应 4+1=5 和 4+2=6，因此八进制为 56。"
+    },
+    {
+      "id": "l3-02-q3",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "十六进制数 `(1F)_{16}` 对应的十进制整数是？",
+      "options": ["A. 25", "B. 30", "C. 31", "D. 32"],
+      "answer": "C",
+      "explanation": "1 × 16 + 15 = 31。"
+    },
+    {
+      "id": "l3-02-q4",
+      "type": "trueFalse",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "把十进制正整数用“除 2 取余法”转为二进制时，应当将先算出的余数放在最左边（最高位），后算出的余数放在最右边（最低位）。",
+      "answer": false,
+      "explanation": "错误！最先算出的余数是二进制的最低位（最右边），必须“倒序排列”（从下往上抄）。"
+    },
+    {
+      "id": "l3-02-q5",
+      "type": "fillBlank",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "八进制数 `(71)_8` 转换为十进制的结果是 `____`（填写十进制整数）",
+      "answer": "57",
+      "explanation": "7 × 8 + 1 = 57。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-02-code-1",
+      "tier": "required",
+      "title": "真题演练：四进制合法性安检官",
+      "kpIds": ["L3-K02-BASE", "L3-K06-STR-BASIC"],
+      "description": "挑战 2023 年 9 月 CCF GESP 三级官方真题《进制判断》！\n输入正整数 $N$（$1 \\le N \\le 1000$），接下来 $N$ 行每行输入一个仅含数字 `'0'~'9'` 和大写字母 `'A'~'Z'` 的字符串。\n对每个字符串输出一行 4 个数（空格隔开，1 表示可能，0 表示不可能），依次判断它是否可能是：**二进制、八进制、十进制、十六进制**！",
+      "constraintsHint": "只需遍历字符串找出里面出现过的“最大数码值 maxVal”（'0'~'9' 为 0~9，'A'~'Z' 为 10~35）：能当 R 进制数的充要条件就是 maxVal < R！（如 maxVal < 2 则可能是二进制！）",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int N = 0;\n    cin >> N;\n    for (int i = 0; i < N; i++) {\n        string s;\n        cin >> s;\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "N 个由数字和大写字母组成的字符串",
+        "T": "每行输出 4 个 0/1，对应 2、8、10、16 进制是否合法",
+        "A": "求字符串里每个字符代表的数码最大值 maxVal；分别输出 (maxVal < 2), (maxVal < 8), (maxVal < 10), (maxVal < 16)",
+        "R": "测 15A6F（maxVal=15 → 0 0 0 1）和 1011（maxVal=1 → 1 1 1 1）与 12G（maxVal=16 → 0 0 0 0！）"
+      },
+      "samples": [
+        { "input": "2\n15A6F\n1011", "output": "0 0 0 1\n1 1 1 1" }
+      ],
+      "hints": [
+        "提示 1：千万警惕像 `'G'` 或 `'Z'` 这样大于 `'F'` 的大写字母，它们连十六进制都不合法（对应 0 0 0 0）！",
+        "提示 2：把每个字符转成数码值：`int v = (c >= '0' && c <= '9') ? (c - '0') : (c - 'A' + 10);`，取所有位里的最大值 `maxVal` 即可一举判断四种进制！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 15A6F → 0 0 0 1 和 1011 → 1 1 1 1",
+        "已测试含字母 G 的非法串 12G → 0 0 0 0"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3868 [GESP202309 三级] 进制判断",
+        "url": "https://www.luogu.com.cn/problem/B3868"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int N = 0;\n    cin >> N;\n    for (int i = 0; i < N; i++) {\n        string s;\n        cin >> s;\n        int maxVal = 0;\n        for (int j = 0; j < (int)s.size(); j++) {\n            int v = (s[j] >= '0' && s[j] <= '9') ? (s[j] - '0') : (s[j] - 'A' + 10);\n            maxVal = max(maxVal, v);\n        }\n        cout << (maxVal < 2) << \" \" << (maxVal < 8) << \" \"\n             << (maxVal < 10) << \" \" << (maxVal < 16) << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "lessonId": "l5-06-sieve-eratosthenes",
+  "objectiveQuestions": [
+    {
+      "id": "l5-06-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-SIEVE", "L5-K02-COMPLEXITY"],
+      "stem": "标准埃拉托斯特尼筛法（埃氏筛）筛出 `1 ~ n` 内全部素数的时间复杂度是？",
+      "options": ["A. O(n)", "B. O(n log log n)", "C. O(n sqrt(n))", "D. O(n^2)"],
+      "answer": "B",
+      "explanation": "埃氏筛每个合数可能被它的多个质因数重复标记（如 12 被 2 和 3 各标一次），总时间复杂度为 O(n log log n)。"
+    },
+    {
+      "id": "l5-06-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-SIEVE"],
+      "stem": "在埃氏筛中，内层循环从 `j = i * i` 起步标记合数。当筛 `1 ~ 20` 内的素数时，合数 `12`（$= 2^2 \\times 3$）会被标记几次？合数 `10`（$= 2 \\times 5$）会被标记几次？",
+      "options": ["A. 2 次和 1 次", "B. 1 次和 1 次", "C. 2 次和 2 次", "D. 3 次和 2 次"],
+      "answer": "A",
+      "explanation": "对 12：i=2 时从 4 起划掉 12，i=3 时从 9 起又划掉 12，共 2 次；对 10：i=2 时划掉 10，而 i=5 时 5*5=25 > 20 不会跑，故只划 1 次！"
+    },
+    {
+      "id": "l5-06-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K01-SIEVE"],
+      "stem": "在埃氏筛法中，如果内层循环 `for (int j = i * i; j <= n; j += i)` 使用 32 位 `int`，当外层 `i` 超过 `46340` 时，`i * i` 会发生整数溢出，因此外层只需跑到 `i <= n / i`。",
+      "answer": true,
+      "explanation": "正确！46341^2 > 2.14×10^9 会爆 int，外层限制 i <= n / i 既避免重复筛选又彻底杜绝溢出。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-06-code-1",
+      "tier": "required",
+      "title": "埃氏筛 + 前缀和：十万次区间素数秒查",
+      "kpIds": ["L5-K01-SIEVE", "L5-K02-COMPLEXITY"],
+      "description": "给定数据上限 $N$（$N \\le 10^6$）和 $Q$ 次查询（$1 \\le Q \\le 10^5$）。每次查询给出区间 $[L, R]$（$1 \\le L \\le R \\le N$），请你在极短时间内回答区间 $[L, R]$ 中一共有多少个素数！",
+      "constraintsHint": "先用埃氏筛预处理出 1..N 的素数表，再用 L4 学过的前缀和 `pre[i] = pre[i - 1] + (!isComp[i])` 预处理，每次询问直接 O(1) 输出 `pre[R] - pre[L - 1]`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1000005;\nbool isComp[MAXN];\nint pre[MAXN];\n\nint main() {\n    int N = 0, Q = 0;\n    cin >> N >> Q;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "上限 N (<= 10^6) 和 Q (<= 10^5) 次区间 [L, R] 素数计数查询",
+        "T": "每次查询 O(1) 输出 [L, R] 内素数个数",
+        "A": "埃氏筛标出 isComp；构造前缀和 pre[i] = pre[i-1] + (!isComp[i])；查询输出 pre[R] - pre[L-1]",
+        "R": "测 N=20, Q=2 / [1, 10] → 4 (2,3,5,7) / [10, 20] → 4 (11,13,17,19)"
+      },
+      "samples": [
+        { "input": "20 2\n1 10\n10 20", "output": "4\n4" }
+      ],
+      "hints": [
+        "提示 1：别忘了 `isComp[0] = isComp[1] = true;`，保证 `1` 不被算成素数！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1..10 → 4 和 10..20 → 4",
+        "确认总时间为 O(N log log N + Q)，十万次查询秒出结果"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3929 [GESP202312 五级] 小杨的幸运数",
+        "url": "https://www.luogu.com.cn/problem/B3929"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1000005;\nbool isComp[MAXN];\nint pre[MAXN];\n\nint main() {\n    int N = 0, Q = 0;\n    cin >> N >> Q;\n    isComp[0] = isComp[1] = true;\n    for (int i = 2; i <= N / i; i++) {\n        if (!isComp[i]) {\n            for (int j = i * i; j <= N; j += i) isComp[j] = true;\n        }\n    }\n    for (int i = 1; i <= N; i++) {\n        pre[i] = pre[i - 1] + (!isComp[i] ? 1 : 0);\n    }\n    while (Q--) {\n        int L = 0, R = 0;\n        cin >> L >> R;\n        cout << pre[R] - pre[L - 1] << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

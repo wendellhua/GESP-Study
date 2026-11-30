@@ -1,0 +1,69 @@
+{
+  "lessonId": "l5-14-divide-quick-sort",
+  "objectiveQuestions": [
+    {
+      "id": "l5-14-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K07-DIVIDE", "L5-K02-COMPLEXITY"],
+      "stem": "关于标准**快速排序**的性能特征，下列说法**正确**的是？",
+      "options": [
+        "A. 平均时间 O(n log n)，最坏退化为 O(n^2)，属于不稳定排序",
+        "B. 无论什么数据，最坏时间永远严格为 O(n log n)",
+        "C. 快速排序属于稳定排序算法",
+        "D. 快速排序每次必须额外开一个长度 n 的辅助数组 tmp[]"
+      ],
+      "answer": "A",
+      "explanation": "快排平均 O(n log n)，当每次基准都选到最大/最小值时退化为 O(n^2)，原地划分但不稳定。"
+    },
+    {
+      "id": "l5-14-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "如果快速排序固定选取最左端元素 `a[l]` 作为基准值 `pivot`，以下哪一种输入数据最容易导致快排退化到最坏时间复杂度 $O(n^2)$？",
+      "options": [
+        "A. 杂乱无章的随机数组",
+        "B. 已经完全从小到大排好序的有序数组",
+        "C. 只有 2 个元素的数组",
+        "D. 元素交替大小分布的数组"
+      ],
+      "answer": "B",
+      "explanation": "对已完全有序的数组固定选最左元素，每次划分都极度不平衡（左边 0 个、右边 n-1 个），递归深度变为 n 层退化至 O(n^2)！"
+    },
+    {
+      "id": "l5-14-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "在五级已学的 5 种排序算法（冒泡、选择、插入、归并、快排）中，**稳定排序**共有 3 种：冒泡排序、插入排序和归并排序。",
+      "answer": true,
+      "explanation": "正确！记住稳定三剑客：冒泡、插入、归并；不稳定两将：选择、快速！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-14-code-1",
+      "tier": "required",
+      "title": "手写快排实战：找出数组中第 K 小的数",
+      "kpIds": ["L5-K07-DIVIDE"],
+      "description": "输入正整数 $n, k$（$1 \\le k \\le n \\le 10^5$）及 $n$ 个整数，请你**不调用 `std::sort`**，亲手编写中值基准快速排序（或快速选择）找出并输出排好升序后的第 $k$ 小的数（从 1 开始计，例如第 1 小就是最小值）！",
+      "constraintsHint": "用本课的 quickSort(0, n - 1) 排好后输出 a[k - 1]！进阶挑战：在 quickSort 里只递归包含 k - 1 的那一侧，实现 O(n) 快速选择！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nvoid quickSort(int l, int r) {\n    // 补全快速排序\n}\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个整数与目标排名 k（1 <= k <= n <= 10^5）",
+        "T": "输出升序排序后第 k 小的元素 a[k - 1]",
+        "A": "中值基准快排 quickSort(0, n - 1)，输出 a[k - 1]",
+        "R": "测 5 3 / 9 2 7 2 5 → 升序 2 2 5 7 9 → 第 3 小为 5"
+      },
+      "samples": [
+        { "input": "5 3\n9 2 7 2 5", "output": "5" }
+      ],
+      "hints": [
+        "提示 1：因为数组下标从 `0` 开始，所以第 `k` 小的元素在 `a[k - 1]`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 3 / 9 2 7 2 5 → 5（含重复元素！）",
+        "选用中点 pivot = a[l + (r - l) / 2]，测试完全有序输入不退化"
+      ],
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nvoid quickSort(int l, int r) {\n    if (l >= r) return;\n    int pivot = a[l + (r - l) / 2];\n    int i = l, j = r;\n    while (i <= j) {\n        while (a[i] < pivot) i++;\n        while (a[j] > pivot) j--;\n        if (i <= j) { swap(a[i], a[j]); i++; j--; }\n    }\n    if (l < j) quickSort(l, j);\n    if (i < r) quickSort(i, r);\n}\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    quickSort(0, n - 1);\n    cout << a[k - 1] << endl;\n    return 0;\n}"
+    }
+  ]
+}

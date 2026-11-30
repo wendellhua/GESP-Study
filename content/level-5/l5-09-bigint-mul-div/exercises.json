@@ -1,0 +1,60 @@
+{
+  "lessonId": "l5-09-bigint-mul-div",
+  "objectiveQuestions": [
+    {
+      "id": "l5-09-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K03-BIGINT-MD"],
+      "stem": "一个 `100` 位正整数与一个 `50` 位正整数相乘，得到的精确乘积**最多**有多少位？",
+      "options": ["A. 100 位", "B. 149 位", "C. 150 位", "D. 5000 位"],
+      "answer": "C",
+      "explanation": "m 位数乘以 n 位数的乘积长度一定是 m + n - 1 位或 m + n 位，因此最多 100 + 50 = 150 位！"
+    },
+    {
+      "id": "l5-09-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K03-BIGINT-MD"],
+      "stem": "在高精度除以低精度整数 `b`（$b \\le 10^9$）的模拟中，当前余数 `rem` 每次更新为 `rem = rem * 10 + digit`，为了防止 `rem * 10` 溢出，`rem` 应当定义为？",
+      "options": ["A. char", "B. int", "C. long long", "D. bool"],
+      "answer": "C",
+      "explanation": "rem 最大可达 b - 1 ≈ 10^9，乘以 10 后可达 10^10 超出 int 上限，必须开 long long！"
+    },
+    {
+      "id": "l5-09-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K03-BIGINT-MD"],
+      "stem": "数组模拟高精度乘法时，如果先将所有 `C[i + j] += A[i] * B[j]` 全部算完后再统一做一遍进位处理，结果依然完全正确且代码更简洁。",
+      "answer": true,
+      "explanation": "正确！（只要数组元素 int 不溢出：每位乘积最大 81，乘 500 位最多 40500，远小于 int 上限 2×10^9。）"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-09-code-1",
+      "tier": "required",
+      "title": "高精度除以低精度：星际宝藏平分器",
+      "kpIds": ["L5-K03-BIGINT-MD"],
+      "description": "输入一个最长 500 位的非负大整数 $A$（表示星币总数）和一个正整数 $b$（$1 \\le b \\le 10^9$，表示飞船数量）。\n请你用高精度除以低精度算法，第一行输出每艘飞船分得的**整数商**（不含多余前导零），第二行输出分完后剩下的**余数**！",
+      "constraintsHint": "顺着从下标 0 到 A.size()-1 扫描，用 long long rem 维护余数，商拼接进字符串后再去掉前导零（至少保留 1 位）！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string A;\n    long long b = 0;\n    cin >> A >> b;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "最长 500 位大数字符串 A 与正整数 b (<= 10^9)",
+        "T": "第一行输出商（无多余前导零），第二行输出余数",
+        "A": "顺扫每位：rem = rem * 10 + (A[i] - '0'); q += char('0' + rem / b); rem %= b; 商去前导零输出",
+        "R": "测 100000000000000000000 / 7 → 14285714285714285714 余 2；测 5 / 10 → 0 余 5"
+      },
+      "samples": [
+        { "input": "100\n7", "output": "14\n2" },
+        { "input": "5\n10", "output": "0\n5" }
+      ],
+      "hints": [
+        "提示 1：去掉商字符串前导零：`int pos = 0; while (pos + 1 < (int)q.size() && q[pos] == '0') pos++; cout << q.substr(pos);`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 100 / 7 → 14 余 2 和被除数小于除数 5 / 10 → 0 余 5",
+        "rem 使用了 long long"
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string A;\n    long long b = 0;\n    cin >> A >> b;\n    long long rem = 0;\n    string q = \"\";\n    for (int i = 0; i < (int)A.size(); i++) {\n        rem = rem * 10 + (A[i] - '0');\n        q += (char)('0' + rem / b);\n        rem %= b;\n    }\n    int pos = 0;\n    while (pos + 1 < (int)q.size() && q[pos] == '0') pos++;\n    cout << q.substr(pos) << endl << rem << endl;\n    return 0;\n}"
+    }
+  ]
+}

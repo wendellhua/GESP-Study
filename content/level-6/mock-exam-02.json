@@ -1,0 +1,332 @@
+{
+  "examId": "l6-mock-02",
+  "level": 6,
+  "title": "GESP C++ 六级全真模拟卷（第二套 · 180 分钟考前冲刺卷）",
+  "subtitle": "零重复全新高质量命题，直击六级 80+ 跳级线与 CSP-J 复赛压轴思维",
+  "durationMinutes": 180,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l6-m2-sc01",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-BASIC"],
+        "stem": "一棵深度为 5（规定根节点位于第 1 层）的**满二叉树**，最多可以包含多少个节点？",
+        "options": ["A. 15", "B. 16", "C. 31", "D. 32"],
+        "answer": "C",
+        "explanation": "高度为 h 的满二叉树总节点数为 2^h - 1 = 2^5 - 1 = 31！"
+      },
+      {
+        "id": "l6-m2-sc02",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-BASIC"],
+        "stem": "已知某二叉树的中序遍历为 `CBDAEF`，后序遍历为 `CDBFEA`，则这棵二叉树的**前序遍历**是？",
+        "options": ["A. ABCDEF", "B. ABCEFD", "C. ABDCFE", "D. ABDCEF"],
+        "answer": "A",
+        "explanation": "后序最后是根 A；中序分左 CBD（后序 CDB → 根 B，左 C 右 D，前序 BCD）和右 EF（后序 FE → 根 E，右 F，前序 EF），拼成前序 ABCDEF！"
+      },
+      {
+        "id": "l6-m2-sc03",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-TYPES"],
+        "stem": "如果将数组 `[10, 5, 15, 2, 7, 12]` 依次插入一棵初始为空的二叉排序树（BST），那么节点 `7` 在这棵树中的位置是？",
+        "options": [
+          "A. 5 的左孩子",
+          "B. 5 的右孩子",
+          "C. 10 的右孩子",
+          "D. 15 的左孩子"
+        ],
+        "answer": "B",
+        "explanation": "根 10 → 5 挂 10 左 → 15 挂 10 右 → 2 挂 5 左 → 7 < 10 且 7 > 5 挂 5 的右孩子！"
+      },
+      {
+        "id": "l6-m2-sc04",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-TYPES"],
+        "stem": "对于任意一棵非空二叉树，若度为 0 的叶子节点有 $n_0$ 个，度为 2 的节点有 $n_2$ 个，则两者必然满足什么恒等关系？",
+        "options": [
+          "A. $n_0 = n_2$",
+          "B. $n_0 = n_2 + 1$",
+          "C. $n_0 = 2n_2$",
+          "D. $n_0 = n_2 - 1$"
+        ],
+        "answer": "B",
+        "explanation": "经典二叉树公式：总节点数 n0+n1+n2 = 总边数+1 = (n1+2n2)+1，化简立得 n0 = n2 + 1！"
+      },
+      {
+        "id": "l6-m2-sc05",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "五个字符出现的频率分别为 `1, 2, 3, 5, 8`，用它们构造最优哈夫曼树，总带权路径长度 WPL 为？",
+        "options": ["A. 36", "B. 39", "C. 42", "D. 45"],
+        "answer": "B",
+        "explanation": "每次合并当前最小两权值：1+2=3(累计3) → 3+3=6(累计9) → 5+6=11(累计20) → 8+11=19(累计39)，因此 WPL = 39！"
+      },
+      {
+        "id": "l6-m2-sc06",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "已知某 4 位标准格雷码（Gray Code）为 `1100`，它对应的原 4 位二进制数转换成十进制是多少？",
+        "options": ["A. 8", "B. 9", "C. 10", "D. 12"],
+        "answer": "A",
+        "explanation": "逐位逆还原或代入验证：g(8) = (1000)_2 ^ (0100)_2 = (1100)_2！因此原二进制为 1000，十进制为 8！"
+      },
+      {
+        "id": "l6-m2-sc07",
+        "score": 2,
+        "kpIds": ["L6-K03-DFS"],
+        "stem": "使用 DFS 求解八皇后问题（在 $8 \\times 8$ 棋盘放 8 个互不攻击的皇后）时，如果在第 3 行发现某列与上面已放皇后冲突就直接跳过不再往下递归，这种优化策略称为？",
+        "options": ["A. 滚动数组优化", "B. 可行性剪枝", "C. 哈夫曼合并", "D. 广度分层"],
+        "answer": "B",
+        "explanation": "提前识别出不可能通向合法解的分支并立即砍掉整棵子树，正是搜索算法最经典的“可行性剪枝”！"
+      },
+      {
+        "id": "l6-m2-sc08",
+        "score": 2,
+        "kpIds": ["L6-K03-BFS"],
+        "stem": "按层序遍历（BFS）一棵以 `1` 为根的完全二叉树（共 7 个节点，编号 `1..7`），节点从队列中弹出的先后顺序是？",
+        "options": [
+          "A. 1, 2, 4, 5, 3, 6, 7",
+          "B. 4, 2, 5, 1, 6, 3, 7",
+          "C. 1, 2, 3, 4, 5, 6, 7",
+          "D. 4, 5, 2, 6, 7, 3, 1"
+        ],
+        "answer": "C",
+        "explanation": "完全二叉树正是按从上到下、从左到右逐层编号的，所以层序遍历恰好是 1, 2, 3, 4, 5, 6, 7！"
+      },
+      {
+        "id": "l6-m2-sc09",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-LINEAR"],
+        "stem": "走廊上有 5 个宝箱，价值依次为 `3, 8, 2, 9, 4`。规则规定**不能打开相邻的两个宝箱**，用一维 DP 计算能拿走的最大总星币是？",
+        "options": ["A. 13", "B. 15", "C. 17", "D. 18"],
+        "answer": "C",
+        "explanation": "dp[1]=3, dp[2]=8, dp[3]=max(8, 3+2)=8, dp[4]=max(8, 8+9)=17, dp[5]=max(17, 8+4)=17（选第 2 个 8 和第 4 个 9）！"
+      },
+      {
+        "id": "l6-m2-sc10",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "stem": "将正整数 `18` 拆分为若干个完全平方数（`1, 4, 9, 16, ...`）之和，最少需要几个完全平方数？",
+        "options": ["A. 1 个", "B. 2 个", "C. 3 个", "D. 4 个"],
+        "answer": "B",
+        "explanation": "18 = 9 + 9，仅需 2 个！（若贪心先选 16 则拆成 16+1+1 要 3 个，再次证明必须用完全背包 DP！）"
+      },
+      {
+        "id": "l6-m2-sc11",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "stem": "用完全背包求解“总金额为 `M`、给定若干面值无限枚硬币时，凑出 `M` 的**方案总数**”，若规定不同硬币组合不计顺序（如 `1+2` 与 `2+1` 算同一种方案），则两层循环的正确顺序是？",
+        "options": [
+          "A. 外层枚举硬币种类，内层正序枚举金额 `j = coin .. M`",
+          "B. 外层枚举金额 `j = 1 .. M`，内层枚举硬币种类",
+          "C. 外层枚举硬币种类，内层倒序枚举金额 `j = M .. coin`",
+          "D. 两种顺序算出的结果完全相同"
+        ],
+        "answer": "A",
+        "explanation": "外层物品、内层正序金额求出的是无序组合数（1+2 与 2+1 只算 1 次）；外层金额内层物品算的是有序排列数！"
+      },
+      {
+        "id": "l6-m2-sc12",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "在 C++ 公有继承 `class Child : public Parent` 中，派生类 `Child` 的成员函数**无法直接访问**基类 `Parent` 中的哪一类成员？",
+        "options": ["A. public 成员", "B. protected 成员", "C. private 成员", "D. 以上都能直接访问"],
+        "answer": "C",
+        "explanation": "基类的 private 成员只对基类自身（及友元）可见，哪怕是公有派生类也不能直接访问，只能通过基类提供的 public/protected 接口间接操作。"
+      },
+      {
+        "id": "l6-m2-sc13",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "当一个包含虚函数的基类指针指向一个 `new` 出来的派生类对象并用 `delete ptr;` 释放内存时，为了确保派生类的析构函数也被正确调用而不发生资源泄漏，基类析构函数应当声明为？",
+        "options": ["A. static 析构函数", "B. private 析构函数", "C. virtual 虚析构函数", "D. 带 int 参数的析构函数"],
+        "answer": "C",
+        "explanation": "将基类析构函数声明为 virtual（虚析构函数），delete 基类指针时才能触发多态先调用派生类析构再调用基类析构！"
+      },
+      {
+        "id": "l6-m2-sc14",
+        "score": 2,
+        "kpIds": ["L6-K06-STACK-QUEUE"],
+        "stem": "中缀表达式 `A + B * (C - D)` 转换成的标准**后缀表达式（逆波兰式）**是？",
+        "options": [
+          "A. A B + C D - *",
+          "B. A B C D - * +",
+          "C. + A * B - C D",
+          "D. A B * C D - +"
+        ],
+        "answer": "B",
+        "explanation": "先算括号内 C D -，再乘 B 得 B C D - *，最后加 A 得 A B C D - * +！"
+      },
+      {
+        "id": "l6-m2-sc15",
+        "score": 2,
+        "kpIds": ["L6-K06-STACK-QUEUE"],
+        "stem": "在一个容量 `M = 6` 的循环队列中，当前 `front = 4, rear = 1`，则队列中当前存储的有效元素个数是？",
+        "options": ["A. 2", "B. 3", "C. 4", "D. 5"],
+        "answer": "B",
+        "explanation": "循环队列元素个数通用公式：(rear - front + M) % M = (1 - 4 + 6) % 6 = 3 个（分别存在下标 4, 5, 0）！"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l6-m2-tf01",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-BASIC"],
+        "stem": "对于任意一棵有根树，任意两个不同节点之间都存在且仅存在一条简单路径。",
+        "answer": true,
+        "explanation": "正确！树连通且无环，两点间简单路径唯一。"
+      },
+      {
+        "id": "l6-m2-tf02",
+        "score": 2,
+        "kpIds": ["L6-K01-TREE-TYPES"],
+        "stem": "如果按升序 `1, 2, 3, ..., n` 依次向普通二叉排序树（BST）插入节点，查找最大元素 `n` 的时间复杂度依然可以保持在 $O(\\log n)$。",
+        "answer": false,
+        "explanation": "错误！顺序插入会导致普通 BST 严重失衡退化成一条长为 n 的单链，查找时间退化为 O(n)。"
+      },
+      {
+        "id": "l6-m2-tf03",
+        "score": 2,
+        "kpIds": ["L6-K02-CODING"],
+        "stem": "权值越大的字符在最优哈夫曼树中离根节点通常越近，从而被分配到越短的二进制编码。",
+        "answer": true,
+        "explanation": "正确！高频字符用短码、低频字符用长码，正是哈夫曼无损压缩省空间的精髓。"
+      },
+      {
+        "id": "l6-m2-tf04",
+        "score": 2,
+        "kpIds": ["L6-K03-DFS"],
+        "stem": "在深度优先搜索（DFS）中，如果递归深度达到数百万层，可能会触发栈溢出（Stack Overflow）导致运行时错误（RE）。",
+        "answer": true,
+        "explanation": "正确！系统递归调用栈空间有限，深度极大时应改写为迭代或显式 std::stack。"
+      },
+      {
+        "id": "l6-m2-tf05",
+        "score": 2,
+        "kpIds": ["L6-K03-BFS"],
+        "stem": "在一棵无权树中，使用 BFS 从根节点出发按层搜索，可以一次求出树中所有节点到根节点的深度（层数）。",
+        "answer": true,
+        "explanation": "正确！每向外扩展一层，子节点的深度恰好等于父节点深度加 1。"
+      },
+      {
+        "id": "l6-m2-tf06",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-LINEAR"],
+        "stem": "记忆化搜索（递归 + 备忘录数组缓存结果）与自底向上递推填表（DP），在消除重叠子问题重复计算方面的核心思想是一致的。",
+        "answer": true,
+        "explanation": "正确！两者都是把每个子问题只算 1 次并存下来复用。"
+      },
+      {
+        "id": "l6-m2-tf07",
+        "score": 2,
+        "kpIds": ["L6-K04-DP-KNAPSACK"],
+        "stem": "在 0-1 背包中，只要每次贪心优先挑选“单位重量价值最高（`v[i] / w[i]` 最大）”的物品装入背包，就一定能得到全局最优解。",
+        "answer": false,
+        "explanation": "错误！0-1 背包物品不可切割，按性价比贪心可能留下无法利用的空隙（例如容量 4，物品 (3,4) 和两个 (2,3)），必须使用动态规划！"
+      },
+      {
+        "id": "l6-m2-tf08",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "在 C++ 中，如果没有为类显式编写任何构造函数，编译器会自动生成一个无参的默认构造函数。",
+        "answer": true,
+        "explanation": "正确！但一旦程序员自己定义了带参构造函数，编译器就不再自动生成默认无参构造函数。"
+      },
+      {
+        "id": "l6-m2-tf09",
+        "score": 2,
+        "kpIds": ["L6-K05-OOP"],
+        "stem": "封装、继承和多态并称为面向对象程序设计（OOP）的三大基本特征。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l6-m2-tf10",
+        "score": 2,
+        "kpIds": ["L6-K06-STACK-QUEUE"],
+        "stem": "利用栈来判断一段包含 `()`, `[]`, `{}` 三种括号的字符串是否合法时，如果扫描全部结束且中途没有错配，还需要额外检查**栈是否为空**。",
+        "answer": true,
+        "explanation": "正确！如果不检查 `st.empty()`，像 `\"((()\"` 这样多出左括号的非法串就会被漏判！"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l6-m2-code01",
+        "score": 25,
+        "kpIds": ["L6-K01-TREE-TYPES", "L6-K06-STACK-QUEUE"],
+        "title": "T1：无限完全二叉树上的星际漫步（对标 P11375 树上游走）",
+        "description": "有一棵无限大的完全二叉树（根节点编号为 `1`，任意节点 `x` 的左孩子为 `2x`，右孩子为 `2x+1`，父节点为 `x/2`）。\n星仔初始位于编号为 $s$（$1 \\le s \\le 10^{12}$）的节点，接下来收到一串长度为 $n$（$1 \\le n \\le 10^5$）的移动指令字符串（仅含 `U`, `L`, `R`）：\n- `U`：向上走到父节点（若当前已在根 `1`，则停在 `1` 不动！）；\n- `L`：向左走到左孩子；\n- `R`：向右走到右孩子。\n**保证最终停下来的目标节点编号不超过 $10^{12}$**（注意：中途如果先狂按一万次 `L` 再狂按一万次 `U`，直接乘 `2` 会爆 `long long`！请用 **栈** 把 `L/R` 和紧随其后的 `U` 互相抵消掉！）。输出最终所在节点编号。",
+        "constraintsHint": "对标 2024 年 12 月六级真题《树上游走》(P11375)！\n建一个 `vector<char> st` 当栈：遇到 `L` 或 `R` 直接压栈；遇到 `U` 时，若栈不空且栈顶是 `L` 或 `R`，说明刚才下去又立刻上来，直接 `st.pop_back()` 抵消！否则说明真的要往更上层走，直接让起点 `if (s > 1) s /= 2;`！最后把栈里剩下的 `L/R` 依次对 `s` 执行 `s = s * 2` 或 `s = s * 2 + 1`，全程绝对不溢出！",
+        "templateCode": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    long long s = 0;\n    string ops;\n    cin >> n >> s >> ops;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "起点编号 s (<=1e12) 与长度 <=1e5 的 U/L/R 指令串，终点保证 <=1e12",
+          "T": "输出执行完全部指令后的最终节点编号（防中途 2^100000 溢出！）",
+          "A": "用栈维护净向下的 L/R；遇 U 时若栈非空则弹栈抵消，否则直接 s = max(1LL, s/2)；末尾按栈内剩余指令更新 s",
+          "R": "测 5 2 / LLUUR → LL 与 UU 抵消回到 2，再 R → 2*2+1 = 5！"
+        },
+        "samples": [
+          { "input": "5 2\nLLUUR", "output": "5" },
+          { "input": "4 3\nUULR", "output": "5" }
+        ],
+        "hints": [
+          "提示 1：核验样例 2：3 → U → 1 → U → 1（已在根不动！）→ L → 2 → R → 5！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 5 2 / LLUUR → 5 与 4 3 / UULR → 5",
+          "使用栈抵消中途先下后上操作，完美防爆 long long"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 12, "label": "12 分：直接暴力乘 2/除 2，未处理先大量 L/R 再大量 U 导致的 long long 溢出" },
+          { "points": 20, "label": "20 分：写了栈抵消，但漏判根节点 1 再按 U 保持为 1 的边界" },
+          { "points": 25, "label": "25 分：栈抵消 + 完全二叉树下标性质 O(n) 满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "真题原型：洛谷 P11375 [GESP202412 六级] 树上游走",
+          "url": "https://www.luogu.com.cn/problem/P11375"
+        },
+        "referenceCode": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    long long s = 0;\n    string ops;\n    cin >> n >> s >> ops;\n    vector<char> st;\n    for (char c : ops) {\n        if (c == 'U') {\n            if (!st.empty()) st.pop_back();\n            else if (s > 1) s /= 2;\n        } else {\n            st.push_back(c);\n        }\n    }\n    for (char c : st) {\n        if (c == 'L') s = s * 2;\n        else s = s * 2 + 1;\n    }\n    cout << s << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l6-m2-code02",
+        "score": 25,
+        "kpIds": ["L6-K04-DP-KNAPSACK", "L6-K04-DP-LINEAR"],
+        "title": "T2：能量魔方最少平方数拆分方案与极限计数（完全背包）",
+        "description": "输入一个正整数 $n$（$1 \\le n \\le 50000$），请你用 **完全背包动态规划** 一次性回答两个问题：\n1. 把 $n$ 拆成若干个正完全平方数（$1, 4, 9, 16, \\dots$）之和，**最少**需要几个完全平方数？\n2. 给定一组 $k$（$1 \\le k \\le 10$）种面值互异的星币 `c[1..k]`（每种无限枚），凑出恰好 $n$ 星币一共有多少种**无序组合方案**？（由于方案数可能很大，结果对 `1000000007` 取模！）\n输入第一行：`n k`；第二行：`k` 个正整数 `c[1..k]`。输出两行，分别对应问题 1 和问题 2 的答案。",
+        "constraintsHint": "第一问：完全背包求 min（`dp1[0] = 0, dp1[1..n] = INF`，外层 `i*i <= n`，内层 `j = sq .. n`）！\n第二问：完全背包求无序组合方案数（`dp2[0] = 1, dp2[1..n] = 0`，外层每种硬币 `c`，内层正序 `j = c .. n`: `dp2[j] = (dp2[j] + dp2[j - c]) % MOD`）！",
+        "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 50005;\nconst int INF = 1000000000;\nconst int MOD = 1000000007;\nint dp1[MAXN];\nint dp2[MAXN];\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "目标整数 n (<=50000) 与 k 种无限面值硬币 c[1..k]",
+          "T": "第 1 行输出最少完全平方数拆分个数，第 2 行输出无序凑硬币方案数 mod 1e9+7",
+          "A": "两轮独立的一维正序完全背包：dp1 取 min 计数，dp2 取加法累计并随时取模",
+          "R": "测 n=12, k=3 / 1 2 5 → 第一行 3（4+4+4），第二行 13 种组合！"
+        },
+        "samples": [
+          { "input": "12 3\n1 2 5", "output": "3\n13" }
+        ],
+        "hints": [
+          "提示 1：核验 12 用 {1, 2, 5} 凑法：含 0 个 5 有 7 种（0~6个2），含 1 个 5（剩7）有 4 种（0~3个2），含 2 个 5（剩2）有 2 种（0~1个2），总共 7 + 4 + 2 = 13 种！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 12 3 / 1 2 5 → 3 和 13",
+          "第二问保证外层枚举硬币、内层正序枚举金额，并每次加法取模"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 12, "label": "12 分：仅答对两问中的一问" },
+          { "points": 20, "label": "20 分：两问思路正确，但第二问写反循环算成排列数或忘记取模" },
+          { "points": 25, "label": "25 分：双重完全背包（最值 + 计数）完美融合，时间 O(n sqrt(n)) 满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "真题原型：洛谷 P11246 [GESP202409 六级] 小杨和整数拆分",
+          "url": "https://www.luogu.com.cn/problem/P11246"
+        },
+        "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 50005;\nconst int INF = 1000000000;\nconst int MOD = 1000000007;\nint dp1[MAXN];\nint dp2[MAXN];\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    dp1[0] = 0;\n    for (int j = 1; j <= n; j++) dp1[j] = INF;\n    for (int i = 1; i * i <= n; i++) {\n        int sq = i * i;\n        for (int j = sq; j <= n; j++) {\n            dp1[j] = min(dp1[j], dp1[j - sq] + 1);\n        }\n    }\n    dp2[0] = 1;\n    for (int i = 0; i < k; i++) {\n        int c = 0;\n        cin >> c;\n        for (int j = c; j <= n; j++) {\n            dp2[j] += dp2[j - c];\n            if (dp2[j] >= MOD) dp2[j] -= MOD;\n        }\n    }\n    cout << dp1[n] << endl;\n    cout << dp2[n] << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

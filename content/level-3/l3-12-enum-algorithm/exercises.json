@@ -1,0 +1,77 @@
+{
+  "lessonId": "l3-12-enum-algorithm",
+  "objectiveQuestions": [
+    {
+      "id": "l3-12-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K04-ENUM"],
+      "stem": "一个长度为 `10` 的数组，采用 `for (int i = 0; i < 10; i++) for (int j = i + 1; j < 10; j++)` 枚举所有不同下标对 `(i, j)`，最内层循环体一共会执行多少次？",
+      "options": ["A. 45", "B. 50", "C. 90", "D. 100"],
+      "answer": "A",
+      "explanation": "无序下标对总数 = 10 × 9 / 2 = 45 次（9 + 8 + ... + 1 = 45）。"
+    },
+    {
+      "id": "l3-12-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K04-ENUM"],
+      "stem": "关于枚举算法的特点，下列说法**最准确**的是？",
+      "options": [
+        "A. 枚举算法在任何数据规模下（即使 10^18 种可能）都能在 1 秒内跑完",
+        "B. 枚举算法思路直接、易于编写，但需要合理控制枚举范围并尽可能剪枝优化",
+        "C. 枚举算法不能和数组一起使用",
+        "D. 枚举算法一定会漏掉边界答案"
+      ],
+      "answer": "B",
+      "explanation": "枚举算法直观可靠，但当可能状态数太大时会超时，因此必须关注数据范围并利用规律缩小枚举空间。"
+    },
+    {
+      "id": "l3-12-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K04-ENUM"],
+      "stem": "在 `a[0..n-1]` 中统计满足 $i < j$ 的数对个数时，把内层循环写成 `for (int j = i + 1; j < n; j++)` 可以自动避免 `i == j` 和重复统计 `(j, i)`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-12-q4",
+      "type": "fillBlank",
+      "kpIds": ["L3-K04-ENUM"],
+      "stem": "如果 $n = 6$，从 6 个数中任选 2 个不同位置的数，共有 `____` 种无序选法（填写整数）",
+      "answer": "15",
+      "explanation": "6 × 5 / 2 = 15。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-12-code-1",
+      "tier": "required",
+      "title": "星际能量和恰好等于目标值",
+      "kpIds": ["L3-K04-ENUM", "L3-K05-ARR-APP"],
+      "description": "输入整数 $n$（$2 \\le n \\le 1000$）与目标能量 $K$（$1 \\le K \\le 10^6$），接着输入 $n$ 个正整数存入数组。\n请你用枚举算法统计：一共有多少对不同的下标 $(i, j)$（$i < j$）满足 **`a[i] + a[j] == K`**？",
+      "constraintsHint": "双层 MECE 枚举：i 从 0 到 n-1，j 从 i+1 到 n-1，检查 a[i] + a[j] == K 即可！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nint main() {\n    int n = 0, K = 0;\n    cin >> n >> K;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个正整数与目标和 K（n <= 1000）",
+        "T": "输出满足 i < j 且 a[i] + a[j] == K 的下标对总数",
+        "A": "for i=0..n-1, for j=i+1..n-1, 若 a[i] + a[j] == K 则 cnt++",
+        "R": "测 5 10 / 2 5 8 5 3（(2,8) 与 (5,5) → 共 2 对！）"
+      },
+      "samples": [
+        { "input": "5 10\n2 5 8 5 3", "output": "2" }
+      ],
+      "hints": [
+        "提示 1：因为 `j = i + 1` 起步，两个数值都是 5 但下标不同的元素（a[1] 和 a[3]）会被准确配成 1 对，而不会自己配自己！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 10 / 2 5 8 5 3 → 2",
+        "已测全 5 样例 3 10 / 5 5 5 → 3（(0,1),(0,2),(1,2) 共 3 对）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3957 [GESP202403 三级] 完全平方数",
+        "url": "https://www.luogu.com.cn/problem/B3957"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nint main() {\n    int n = 0, K = 0;\n    cin >> n >> K;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int cnt = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (a[i] + a[j] == K) cnt++;\n        }\n    }\n    cout << cnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

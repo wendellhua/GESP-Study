@@ -1,0 +1,123 @@
+{
+  "lessonId": "l1-04-float-char-bool",
+  "objectiveQuestions": [
+    {
+      "id": "l1-04-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K07-FLOAT", "L1-K06-ARITH"],
+      "stem": "已知 `int a = 5, b = 2;`，下面哪一条语句能让 `double ans` 准确得到 `2.5`？",
+      "options": [
+        "A. double ans = a / b;",
+        "B. double ans = a / b * 1.0;",
+        "C. double ans = 1.0 * a / b;",
+        "D. double ans = a % b;"
+      ],
+      "answer": "C",
+      "explanation": "A 和 B 都是先算了整数除法 5 / 2 = 2（B 后乘 1.0 仍为 2.0）；只有 C 先乘 1.0 变为 5.0 再除以 2，准确得到 2.5。"
+    },
+    {
+      "id": "l1-04-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K07-CHAR"],
+      "stem": "下列关于字符型变量 `char` 的定义中，**语法正确**的是？",
+      "options": [
+        "A. char c = \"A\";",
+        "B. char c = 'AB';",
+        "C. char c = '7';",
+        "D. char c = A;"
+      ],
+      "answer": "C",
+      "explanation": "char 只能存放单个字符且必须用英文单引号包裹。A 用了双引号，B 有两个字符，D 缺少单引号会被当成变量名 A。"
+    },
+    {
+      "id": "l1-04-q3",
+      "type": "singleChoice",
+      "kpIds": ["L1-K07-BOOL"],
+      "stem": "运行以下代码后，屏幕上的输出结果是？\n```cpp\nbool a = 0;\nbool b = -10;\ncout << a << \" \" << b;\n```",
+      "options": ["A. 0 -10", "B. 0 1", "C. false true", "D. 1 0"],
+      "answer": "B",
+      "explanation": "bool 类型遵循“0 为假，非 0 皆为真”，-10 会转为 true，cout 默认将 false 和 true 分别输出为 0 和 1。"
+    },
+    {
+      "id": "l1-04-q4",
+      "type": "trueFalse",
+      "kpIds": ["L1-K07-FLOAT"],
+      "stem": "相比 `float`，`double`（双精度浮点数）能保存更多位有效小数，因此在 GESP 考级中保存小数时通常优先选择 `double`。",
+      "answer": true,
+      "explanation": "正确！double 有效位数约 15~16 位，比 float（6~7 位）精度高得多，不容易出现精度误差。"
+    },
+    {
+      "id": "l1-04-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K07-BOOL"],
+      "stem": "在 C++ 中，表示布尔类型“逻辑真”的关键字是？（请填写 4 个小写英文字母）",
+      "answer": "true",
+      "explanation": "bool 类型的两个布尔常量关键字为 true（真）和 false（假）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-04-code-1",
+      "tier": "required",
+      "title": "星际小队平均身高",
+      "kpIds": ["L1-K07-FLOAT", "L1-K07-CHAR"],
+      "description": "输入 1 个字符 `c` 表示小队代号（如 `A`），再输入 3 个实数 $h_1, h_2, h_3$ 表示 3 名小队员的身高（单位：米）。\n第一行输出小队代号 `c`，第二行输出 3 人的平均身高（直接用 `cout` 输出即可）。",
+      "constraintsHint": "使用 char 存小队代号，使用 double 存 3 位队员的身高与平均身高。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char c = 'A';\n    double h1 = 0, h2 = 0, h3 = 0;\n    cin >> c >> h1 >> h2 >> h3;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "1 个字符 c 和 3 个小数 h1, h2, h3",
+        "T": "第一行输出 c，第二行输出 (h1 + h2 + h3) / 3",
+        "A": "用 double 存身高后求和除以 3.0",
+        "R": "输入 A 1.4 1.5 1.6，核验两行输出是否为 A 和 1.5"
+      },
+      "samples": [
+        { "input": "A 1.4 1.5 1.6", "output": "A\n1.5" }
+      ],
+      "hints": [
+        "提示 1：cin >> c 会自动跳过前面的空格，精准读入一个可见字符。",
+        "提示 2：平均值 `double avg = (h1 + h2 + h3) / 3.0;`，然后分两行用 cout 输出。"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 A 1.4 1.5 1.6 → A / 1.5",
+        "确认没有误把身高定义成 int 类型"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B2005 字符三角形（char 经典实战）",
+        "url": "https://www.luogu.com.cn/problem/B2005"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char c = 'A';\n    double h1 = 0, h2 = 0, h3 = 0;\n    cin >> c >> h1 >> h2 >> h3;\n    double avg = (h1 + h2 + h3) / 3.0;\n    cout << c << endl;\n    cout << avg << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-04-code-2",
+      "tier": "challenge",
+      "title": "真题加练：学习后的休息时刻",
+      "kpIds": ["L1-K06-ARITH", "L1-K07-INT"],
+      "description": "挑战 2024 年 6 月 GESP 一级官方真题思路！输入开始学习的时刻（时 $h$、分 $m$、秒 $s$）以及学习总秒数 $k$（$1 \\le k \\le 3600$），输出学习结束时的“时 分 秒”（空格隔开，保证不跨天）。",
+      "constraintsHint": "小技巧：把 h, m, s 全部先统一换算成“当天总秒数”，加上 k 秒后，再用 L1-03 的拆包公式拆回时、分、秒！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int h = 0, m = 0, s = 0, k = 0;\n    cin >> h >> m >> s >> k;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "4 个整数 h, m, s, k（不跨天）",
+        "T": "一行输出结束时刻的 时 分 秒",
+        "A": "total = h * 3600 + m * 60 + s + k，再依次拆出小时、分钟、秒",
+        "R": "输入 12 59 59 10，核验输出是否为 13 0 9"
+      },
+      "samples": [
+        { "input": "12 59 59 10", "output": "13 0 9" }
+      ],
+      "hints": [
+        "提示 1：千万不要单独给秒加 k 然后层层进位写一堆判断，先全变成总秒数 `total` 最不容易出错！",
+        "提示 2：`nh = total / 3600; nm = total % 3600 / 60; ns = total % 60;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 12 59 59 10 → 13 0 9 跨小时进位样例"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B4000 [GESP202406 一级] 休息时间",
+        "url": "https://www.luogu.com.cn/problem/B4000"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int h = 0, m = 0, s = 0, k = 0;\n    cin >> h >> m >> s >> k;\n    int total = h * 3600 + m * 60 + s + k;\n    int nh = total / 3600;\n    int nm = total % 3600 / 60;\n    int ns = total % 60;\n    cout << nh << \" \" << nm << \" \" << ns << endl;\n    return 0;\n}"
+    }
+  ]
+}

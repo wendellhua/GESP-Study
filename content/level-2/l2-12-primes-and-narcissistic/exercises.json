@@ -1,0 +1,79 @@
+{
+  "lessonId": "l2-12-primes-and-narcissistic",
+  "objectiveQuestions": [
+    {
+      "id": "l2-12-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-ENUM", "L2-K08-ABS-SQRT"],
+      "stem": "判断正整数 `x` 是否为素数时，如果粗心把内层循环条件 `d * d <= x` 漏写等号改成了 `d * d < x`，下面哪个数会被**误判成素数**？",
+      "options": ["A. 6", "B. 7", "C. 9", "D. 10"],
+      "answer": "C",
+      "explanation": "9 = 3 × 3 是完全平方数！当条件为 d * d < 9 时，d 只试了 2（2*2=4 < 9），跳过 3（3*3=9 不小于 9），导致 9 被误判成素数！"
+    },
+    {
+      "id": "l2-12-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-ENUM"],
+      "stem": "下列关于素数（质数）的说法中，**完全正确**的是？",
+      "options": [
+        "A. 1 是最小的素数",
+        "B. 所有素数都是奇数",
+        "C. 2 是最小的素数，也是唯一的偶素数",
+        "D. 15 是素数"
+      ],
+      "answer": "C",
+      "explanation": "1 既不是素数也不是合数；2 是最小的素数且是唯一的偶素数；15 = 3 × 5 是合数。"
+    },
+    {
+      "id": "l2-12-q3",
+      "type": "trueFalse",
+      "kpIds": ["L2-K07-ENUM"],
+      "stem": "三位数 `153` 满足 $1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153$，因此它是一个 3 位自幂数（水仙花数）。",
+      "answer": true,
+      "explanation": "正确！3 位自幂数共有 153、370、371、407 四个。"
+    },
+    {
+      "id": "l2-12-q4",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP"],
+      "stem": "区间 `[1, 10]` 内一共有多少个素数？",
+      "options": ["A. 3 个", "B. 4 个", "C. 5 个", "D. 6 个"],
+      "answer": "B",
+      "explanation": "1~10 中的素数是 2, 3, 5, 7，一共 4 个（注意 1 不是素数，9=3×3 不是素数）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-12-code-1",
+      "tier": "required",
+      "title": "真题演练：自幂数（水仙花家族）判定器",
+      "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP"],
+      "description": "挑战 2023 年 6 月 GESP 二级官方真题《自幂数判断》！\n输入正整数 $M$（$1 \\le M \\le 100$），接下来 $M$ 行每行输入一个正整数 $x$（$1 \\le x \\le 10^8$）。\n如果 $x$ 是自幂数（设 $x$ 是 $k$ 位数，其各位数字的 $k$ 次方之和恰好等于 $x$），输出 `T`，否则输出 `F`。",
+      "constraintsHint": "先用替身 t = x 数出位数 k，再用替身 t = x 拆出每位 d，用小循环把 d 连乘 k 次（绝不用浮点 pow！）累加求和，最后和原数 x 比较！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int M = 0;\n    cin >> M;\n    for (int i = 1; i <= M; i++) {\n        long long x = 0;\n        cin >> x;\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "M 个不超过 10^8 的正整数",
+        "T": "逐行输出 T（是自幂数）或 F（不是）",
+        "A": "1) while 数位数 k；2) while 拆各位 d，内层 for 连乘 k 次累加到 sum；3) 比较 sum == x",
+        "R": "测 153 → T、9（1位数 9^1=9 → T！）、12 → F"
+      },
+      "samples": [
+        { "input": "3\n153\n9\n12", "output": "T\nT\nF" }
+      ],
+      "hints": [
+        "提示 1：一位数（1~9）的 1 次方都等于自己，所以全都是自幂数（输出 T）！",
+        "提示 2：手算 d 的 k 次方：`long long p = 1; for (int j = 0; j < k; j++) p *= d; sum += p;`，零浮点误差！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 153 → T、9 → T、12 → F",
+        "使用整数循环计算 k 次方，未依赖浮点 pow()"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B3841 自幂数判断 & B3840 找素数",
+        "url": "https://www.luogu.com.cn/problem/B3841"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int M = 0;\n    cin >> M;\n    for (int i = 1; i <= M; i++) {\n        long long x = 0;\n        cin >> x;\n        long long t = x;\n        int k = 0;\n        while (t > 0) { k++; t /= 10; }\n        t = x;\n        long long sum = 0;\n        while (t > 0) {\n            int d = (int)(t % 10);\n            long long p = 1;\n            for (int j = 0; j < k; j++) p *= d;\n            sum += p;\n            t /= 10;\n        }\n        cout << (sum == x ? 'T' : 'F') << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

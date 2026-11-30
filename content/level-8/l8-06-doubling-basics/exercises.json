@@ -1,0 +1,111 @@
+{
+  "lessonId": "l8-06-doubling-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l8-06-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "2^10 对 1000 取模等于？",
+      "options": [
+        "A. 24",
+        "B. 1024",
+        "C. 2",
+        "D. 0"
+      ],
+      "answer": "A",
+      "explanation": "1024 的末三位是 024。"
+    },
+    {
+      "id": "l8-06-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "快速幂每次循环对指数做什么？",
+      "options": [
+        "A. 加一",
+        "B. 整除 2",
+        "C. 乘 n",
+        "D. 清零"
+      ],
+      "answer": "B",
+      "explanation": "同时底数平方。"
+    },
+    {
+      "id": "l8-06-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "快速幂的时间复杂度是 O(log 指数)。",
+      "answer": true,
+      "explanation": "指数每次至少减半。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "2 10 1000",
+          "output": "24"
+        }
+      ],
+      "hints": [
+        "提示：先让底数对 p 取模。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 24",
+        "指数为 0 时输出 1"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-06-code-1",
+      "title": "星门能量快速幂",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "description": "输入 a、b、p，输出 a^b mod p。",
+      "constraintsHint": "使用二进制快速幂和 long long。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "底数指数模数",
+        "T": "幂取模",
+        "A": "倍增平方",
+        "R": "输出 24"
+      },
+      "sample": {
+        "input": "2 10 1000",
+        "output": "24"
+      },
+      "checks": [
+        "样例输出 24",
+        "指数为 0 时输出 1"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long base = 0, exp = 0, mod = 0;\n    cin >> base >> exp >> mod;\n    long long result = 1 % mod;\n    base %= mod;\n    while (exp > 0) {\n        if (exp & 1) result = result * base % mod;\n        base = base * base % mod;\n        exp >>= 1;\n    }\n    cout << result << endl;\n    return 0;\n}",
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "快速幂：P1226",
+        "url": "https://www.luogu.com.cn/problem/P1226"
+      }
+    }
+  ]
+}

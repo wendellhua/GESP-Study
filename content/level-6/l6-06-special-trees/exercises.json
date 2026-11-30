@@ -1,0 +1,65 @@
+{
+  "lessonId": "l6-06-special-trees",
+  "objectiveQuestions": [
+    {
+      "id": "l6-06-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "给定 4 个叶子权值 `{2, 3, 5, 7}` 构造一棵哈夫曼树，它的最小带权路径长度（WPL）是？",
+      "options": ["A. 28", "B. 30", "C. 32", "D. 35"],
+      "answer": "C",
+      "explanation": "依次合并：2+3=5，5+5=10，7+10=17；总 WPL = 5 + 10 + 17 = 32！"
+    },
+    {
+      "id": "l6-06-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "对任意一棵合法的二叉排序树（BST）执行以下哪种遍历，输出结果一定是按键值从小到大排好序的？",
+      "options": ["A. 前序遍历", "B. 中序遍历", "C. 后序遍历", "D. 层序遍历"],
+      "answer": "B",
+      "explanation": "BST 满足左子树 < 根 < 右子树，因此中序遍历（左-根-右）必为升序序列。"
+    },
+    {
+      "id": "l6-06-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "用 `n` 个带权叶子节点构造出来的哈夫曼树中，度为 `1` 的节点数为 `0`，整棵树的总结点数恰好为 `2n - 1`。",
+      "answer": true,
+      "explanation": "正确！n 个叶子经历 n - 1 次两两合并产生 n - 1 个度为 2 的内部节点，总计 2n - 1 个节点。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-06-code-1",
+      "tier": "required",
+      "title": "真题演练：完全二叉树上的指令游走（P11375 简化版）",
+      "kpIds": ["L6-K01-TREE-TYPES", "L6-K06-STACK-QUEUE"],
+      "description": "在一棵无限大的完全二叉树（根为 `1`，`u` 的左儿子 `2u`、右儿子 `2u + 1`、父节点 `u / 2`）中，小杨最初站在节点 $S$（$1 \\le S \\le 10^9$）。\n接下来输入一个包含 `U`（去父节点，若已在根 `1` 则不动）、`L`（去左儿子）、`R`（去右儿子）的长度不超过 50 的指令串，保证最终编号不超过 $10^{18}$。\n请你模拟游走并输出最终所在的节点编号！（进阶思考：如果指令高达 $10^5$ 步且中途可能走得非常深再靠 `U` 爬回来，如何用**栈**抵消 `L/R` 和 `U` 防止溢出 `long long`？）",
+      "constraintsHint": "先用 `long long cur = S` 模拟 U/L/R；再用栈思维进阶思考：把还没抵消的 L/R 压入栈，遇到 U 时若栈非空直接弹栈抵消（根本不乘 2 永不溢出！），若栈空才把 S /= 2！",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long S = 0;\n    string ops;\n    cin >> S >> ops;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "起点编号 S 与由 U/L/R 构成的移动指令串",
+        "T": "输出执行完全部指令后的最终节点编号",
+        "A": "用栈暂存向下的 L/R；遇 U 且栈非空直接 pop 抵消，栈空则 S = max(1LL, S / 2)；最后把栈里剩余的 L/R 依次作用于 S！",
+        "R": "测 S=2, ops=\"ULR\" → U回1→L到2→R到5；测 S=1, ops=\"UUL\" → 根上U不动→L到2"
+      },
+      "samples": [
+        { "input": "2\nULR", "output": "5" },
+        { "input": "1\nUUL", "output": "2" }
+      ],
+      "hints": [
+        "提示 1：这正是 2024 年 12 月六级压轴真题《树上游走》(P11375) 的满分核心思想——用栈消掉多余的“先下后上”！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 2 / ULR → 5 与 1 / UUL → 2",
+        "已使用栈抵消 L/R 与 U，中途深走 1000 步再爬回也不会溢出 long long！"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 P11375 [GESP202412 六级] 树上游走",
+        "url": "https://www.luogu.com.cn/problem/P11375"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long S = 0;\n    string ops;\n    cin >> S >> ops;\n    vector<char> st;\n    for (int i = 0; i < (int)ops.size(); i++) {\n        char c = ops[i];\n        if (c == 'U') {\n            if (!st.empty()) st.pop_back();\n            else if (S > 1) S /= 2;\n        } else {\n            st.push_back(c);\n        }\n    }\n    for (int i = 0; i < (int)st.size(); i++) {\n        if (st[i] == 'L') S = S * 2;\n        else S = S * 2 + 1;\n    }\n    cout << S << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "lessonId": "l3-09-string-functions",
+  "objectiveQuestions": [
+    {
+      "id": "l3-09-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "已知 `string s = \"ABCDEFG\";`，执行 `cout << s.substr(2, 3);` 后，屏幕上输出的是？",
+      "options": ["A. BC", "B. BCD", "C. CDE", "D. CD"],
+      "answer": "C",
+      "explanation": "下标从 0 开始，下标 2 是字符 'C'，第二个参数 3 表示连续截取 3 个字符，即 \"CDE\"。"
+    },
+    {
+      "id": "l3-09-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "已知 `string s = \"banana\";`，执行 `s.find(\"na\")` 的返回值是？",
+      "options": ["A. 2", "B. 4", "C. 3", "D. string::npos"],
+      "answer": "A",
+      "explanation": "find() 返回子串第一次出现的起始下标：b(0) a(1) n(2) a(3) n(4) a(5)，首次出现 \"na\" 在下标 2。"
+    },
+    {
+      "id": "l3-09-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "在 `string` 中调用 `s.find(\"xyz\")`，如果 `s` 里面根本不包含 `\"xyz\"`，返回值等于 `string::npos`。",
+      "answer": true,
+      "explanation": "正确！判断是否包含某子串的标准写法是 `s.find(sub) != string::npos`。"
+    },
+    {
+      "id": "l3-09-q4",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "执行以下代码后，`s` 的值变成？\n```cpp\nstring s = \"2025GESP\";\ns.replace(0, 4, \"2026\");\n```",
+      "options": ["A. 2026GESP", "B. 20262025GESP", "C. 20252026", "D. 2026ESP"],
+      "answer": "A",
+      "explanation": "replace(0, 4, \"2026\") 从下标 0 开始把长度为 4 的 \"2025\" 替换成了 \"2026\"，得到 \"2026GESP\"。"
+    },
+    {
+      "id": "l3-09-q5",
+      "type": "fillBlank",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "从 `string s` 中截取指定起点和长度的子串所使用的成员函数名是 `s.____(pos, len)`（填写 6 个小写字母）",
+      "answer": "substr",
+      "explanation": "substr 是 substring 的缩写，用于按起始下标和长度提取子串。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-09-code-1",
+      "tier": "required",
+      "title": "真题演练：小杨的单位转换助手",
+      "kpIds": ["L3-K06-STR-FUNC", "L3-K06-STR-BASIC"],
+      "description": "挑战 2023 年 12 月 CCF GESP 三级真题《单位转换》(B3926)！\n输入题目数量 $N$（$1 \\le N \\le 100$），接下来 $N$ 行每行是一道形如 `x u1 = ? u2` 的大单位转小单位题目（例如 `1 km = ? mm` 或 `3 kg = ? g`），保证单位只涉及 `km/m/mm` 或 `kg/g/mg`（进率均为 1000）。\n请你对每行直接输出完整等式答案（如 `1 km = 1000000 mm`）！",
+      "constraintsHint": "巧妙读入！直接 `long long x; string u1, eq, qm, u2; cin >> x >> u1 >> eq >> qm >> u2;` 就能把 5 段干净分开！再比较 u1 和 u2 决定乘 1000 还是乘 1000000！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int N = 0;\n    cin >> N;\n    for (int i = 0; i < N; i++) {\n        long long x = 0;\n        string u1, eq, qm, u2;\n        cin >> x >> u1 >> eq >> qm >> u2;\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "N 行固定 5 词格式的单位转换算式（x u1 = ? u2）",
+        "T": "把问号替换成正确换算数值并输出完整等式",
+        "A": "若 (u1==\"km\" && u2==\"mm\") 或 (u1==\"kg\" && u2==\"mg\") 乘 1000000，否则乘 1000",
+        "R": "测 1 km = ? mm → 1 km = 1000000 mm；测 5 m = ? mm → 5 m = 5000 mm（用 long long 防溢出！）"
+      },
+      "samples": [
+        { "input": "2\n1 km = ? mm\n5 kg = ? g", "output": "1 km = 1000000 mm\n5 kg = 5000 g" }
+      ],
+      "hints": [
+        "提示 1：string 支持直接用 `==` 判等（如 `u1 == \"km\"`）！",
+        "提示 2：大跨度转换只有 `km -> mm` 和 `kg -> mg` 乘 `1000000LL`，其余相邻大转小都乘 `1000LL`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 km = ? mm 和 5 kg = ? g",
+        "使用了 long long 防止大数值乘 1000000 溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3926 [GESP202312 三级] 单位转换",
+        "url": "https://www.luogu.com.cn/problem/B3926"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int N = 0;\n    cin >> N;\n    for (int i = 0; i < N; i++) {\n        long long x = 0;\n        string u1, eq, qm, u2;\n        cin >> x >> u1 >> eq >> qm >> u2;\n        long long factor = 1000;\n        if ((u1 == \"km\" && u2 == \"mm\") || (u1 == \"kg\" && u2 == \"mg\")) {\n            factor = 1000000;\n        }\n        cout << x << \" \" << u1 << \" = \" << x * factor << \" \" << u2 << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

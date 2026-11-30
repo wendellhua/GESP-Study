@@ -1,0 +1,77 @@
+{
+  "lessonId": "l4-07-struct-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l4-07-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "关于 C++ 结构体 `struct` 的定义，下列说法**错误**的是？",
+      "options": [
+        "A. 结构体内部可以同时包含 int、double、string 等不同类型的成员变量",
+        "B. 结构体定义结尾的右花括号 `}` 后面必须写英文分号 `;`",
+        "C. 两个相同类型的结构体变量 `s1` 和 `s2` 可以直接执行赋值 `s1 = s2;`",
+        "D. 结构体的所有成员变量必须全部是同一种数据类型"
+      ],
+      "answer": "D",
+      "explanation": "数组要求元素同类型，而结构体最大的优势就是可以把多种不同类型的属性打包在一起！"
+    },
+    {
+      "id": "l4-07-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "已知 `struct Point { int x; int y; }; Point pts[10];`，访问第 3 个点（下标 2）的纵坐标 `y`，正确写法是？",
+      "options": ["A. pts.y[2]", "B. pts[2].y", "C. Point[2].y", "D. pts(2).y"],
+      "answer": "B",
+      "explanation": "先用下标取数组里的第 3 个结构体元素 pts[2]，再用点号取成员 .y。"
+    },
+    {
+      "id": "l4-07-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "使用结构体数组存学生信息时，调用 `swap(stu[i], stu[j]);` 可以把两个学生的全部成员变量作为一个整体一次性交换。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-07-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "在 C++ 中定义自定义结构体所使用的关键字是 `____`（填写 6 个小写字母）",
+      "answer": "struct",
+      "explanation": "struct 是 structure（结构体）的缩写。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-07-code-1",
+      "tier": "required",
+      "title": "星舰学院总分冠军评选",
+      "kpIds": ["L4-K03-STRUCT"],
+      "description": "输入班级人数 $n$（$1 \\le n \\le 100$），接下来 $n$ 行每行输入一名学生的「姓名（无空格）、语文、数学、编程」三科整数成绩。\n请你定义 `struct Student` 存下全班信息，找出**总分最高**的冠军同学（若总分并列，优先选**输入排在最前面**的同学！），输出冠军的姓名与总分（空格隔开）。",
+      "constraintsHint": "定义 struct Student { string name; int c, m, p, total; }; 扫一遍打擂台，用严格大于 `stu[i].total > stu[best].total` 保证并列取最前！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int c, m, p, total;\n};\n\nconst int MAXN = 105;\nStudent stu[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 名学生的姓名与三科成绩",
+        "T": "输出总分最高同学的姓名与总分（并列取最先出现的）",
+        "A": "读入结构体数组并计算 total；从 i=1..n-1 若 stu[i].total > stu[best].total 则更新 best = i",
+        "R": "测 3 / Alice 90 95 100 / Bob 95 95 95 / Cindy 80 90 85（Alice 和 Bob 都是 285，选先出现的 Alice！）"
+      },
+      "samples": [
+        { "input": "3\nAlice 90 95 100\nBob 95 95 95\nCindy 80 90 85", "output": "Alice 285" }
+      ],
+      "hints": [
+        "提示 1：初始 `int best = 0;`，循环从 `i = 1` 到 `n - 1`，用严格大于 `>` 就能自然保留先出现的并列冠军！"
+      ],
+      "selfCheckChecklist": [
+        "已通过并列样例 → Alice 285",
+        "确认结构体定义末尾加了分号 ;"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3927 [GESP202312 四级] 小杨的字典",
+        "url": "https://www.luogu.com.cn/problem/B3927"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int c, m, p, total;\n};\n\nconst int MAXN = 105;\nStudent stu[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        cin >> stu[i].name >> stu[i].c >> stu[i].m >> stu[i].p;\n        stu[i].total = stu[i].c + stu[i].m + stu[i].p;\n    }\n    int best = 0;\n    for (int i = 1; i < n; i++) {\n        if (stu[i].total > stu[best].total) best = i;\n    }\n    cout << stu[best].name << \" \" << stu[best].total << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-17-l7-mock-prep",
+  "objectiveQuestions": [
+    {
+      "id": "l7-17-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "建议的 180 分钟三段时间是？",
+      "options": [
+        "A. 50、110、20",
+        "B. 10、10、160",
+        "C. 180、0、0",
+        "D. 0、180、0"
+      ],
+      "answer": "A",
+      "explanation": "客观、编程、检查三段。"
+    },
+    {
+      "id": "l7-17-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "30 加 25 加 25 的总分是？",
+      "options": [
+        "A. 60",
+        "B. 75",
+        "C. 80",
+        "D. 100"
+      ],
+      "answer": "C",
+      "explanation": "正好达到 80 分目标。"
+    },
+    {
+      "id": "l7-17-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "编程题即使暂时不是最优复杂度，也可以先保证样例和部分数据正确。",
+      "answer": true,
+      "explanation": "分层得分比空着不交更稳。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "30 25 25",
+          "output": "YES"
+        }
+      ],
+      "hints": [
+        "提示：30 25 20 应输出 NO。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 YES",
+        "边界 30 25 25 与 30 25 24 都已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-17-code-1",
+      "title": "七级目标分检查",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "description": "输入客观题和两道编程题得分，总分达到 80 输出 YES，否则输出 NO。",
+      "constraintsHint": "三数相加后与 80 比较。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "三项得分",
+        "T": "判断是否达到 80",
+        "A": "求和比较",
+        "R": "样例输出 YES"
+      },
+      "sample": {
+        "input": "30 25 25",
+        "output": "YES"
+      },
+      "checks": [
+        "样例输出 YES",
+        "边界 30 25 25 与 30 25 24 都已测试"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    cout << (a + b + c >= 80 ? \"YES\" : \"NO\") << endl;\n    return 0;\n}"
+    }
+  ]
+}

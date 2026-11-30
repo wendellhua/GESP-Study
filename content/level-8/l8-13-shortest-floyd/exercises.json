@@ -1,0 +1,117 @@
+{
+  "lessonId": "l8-13-shortest-floyd",
+  "objectiveQuestions": [
+    {
+      "id": "l8-13-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "Floyd 最外层循环变量 k 表示？",
+      "options": [
+        "A. 中转点",
+        "B. 队列元素",
+        "C. 边权符号",
+        "D. 随机顺序"
+      ],
+      "answer": "A",
+      "explanation": "k 控制允许的中转集合。"
+    },
+    {
+      "id": "l8-13-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "样例经过中转后，1 到 3 的距离变成？",
+      "options": [
+        "A. 10",
+        "B. 3",
+        "C. 2",
+        "D. 12"
+      ],
+      "answer": "B",
+      "explanation": "1→2→3 的长度是 3。"
+    },
+    {
+      "id": "l8-13-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "Floyd 的正确循环顺序是 k、i、j。",
+      "answer": true,
+      "explanation": "先确定中转点，再更新点对。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+          "output": "3"
+        },
+        {
+          "input": "2 0",
+          "output": "-1"
+        }
+      ],
+      "hints": [
+        "提示：不要调用优先队列。",
+        "提示：没有边时输出 -1。"
+      ],
+      "selfCheckChecklist": [
+        "连通样例输出 3",
+        "2 个点 0 条边输出 -1"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-13-code-1",
+      "title": "所有中转站都可用时的最短路",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "description": "用 Floyd 输出 1 到 n 的最短路。1<=n<=100，边权非负，走不到输出 -1。",
+      "constraintsHint": "循环顺序固定为 k、i、j。无穷不能相加，走不到输出 -1。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "小规模带权图",
+        "T": "1 到 n",
+        "A": "Floyd",
+        "R": "输出 3"
+      },
+      "sample": {
+        "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+        "output": "3"
+      },
+      "extraSamples": [
+        {
+          "input": "2 0",
+          "output": "-1"
+        }
+      ],
+      "checks": [
+        "连通样例输出 3",
+        "2 个点 0 条边输出 -1"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    const long long INF = 1000000000000000000LL;\n    long long dist[105][105];\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) dist[i][j] = (i == j ? 0 : INF);\n    }\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0, w = 0;\n        cin >> u >> v >> w;\n        if ((long long)w < dist[u][v]) {\n            dist[u][v] = w;\n            dist[v][u] = w;\n        }\n    }\n    for (int k = 1; k <= n; k++) {\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= n; j++) {\n                if (dist[i][k] < INF && dist[k][j] < INF && dist[i][j] > dist[i][k] + dist[k][j]) {\n                    dist[i][j] = dist[i][k] + dist[k][j];\n                }\n            }\n        }\n    }\n    if (dist[1][n] >= INF) cout << -1 << endl;\n    else cout << dist[1][n] << endl;\n    return 0;\n}"
+    }
+  ]
+}

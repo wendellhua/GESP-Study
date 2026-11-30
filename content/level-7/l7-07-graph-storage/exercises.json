@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-07-graph-storage",
+  "objectiveQuestions": [
+    {
+      "id": "l7-07-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "100000 个点、200000 条边的无向图，更合适的存储是？",
+      "options": [
+        "A. 邻接矩阵",
+        "B. 邻接表",
+        "C. 三维数组",
+        "D. 哈希冲突链表"
+      ],
+      "answer": "B",
+      "explanation": "稀疏图用邻接表，矩阵会过大。"
+    },
+    {
+      "id": "l7-07-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "无向边 2—4 存入邻接表后，正确做法是？",
+      "options": [
+        "A. 只在 2 的表中加入 4",
+        "B. 两个方向都加入",
+        "C. 存到矩阵对角线",
+        "D. 不需要存储"
+      ],
+      "answer": "B",
+      "explanation": "双向通行必须两个端点都能找到对方。"
+    },
+    {
+      "id": "l7-07-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "邻接矩阵判断两个点是否直接相连的时间是 O(1)。",
+      "answer": true,
+      "explanation": "直接查看 matrix[u][v] 即可。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4 3\\n1 2\\n1 3\\n3 4",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：1 号点连接 2 和 3。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 2",
+        "没有把无向边只存一个方向"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-07-code-1",
+      "title": "一号航站的直达邻居数",
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "description": "输入 n、m 和 m 条无向边，输出 1 号顶点的邻居数量。",
+      "constraintsHint": "使用 vector 邻接表，每条边存两个方向。",
+      "templateCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "无向航线图",
+        "T": "输出 1 号点度数",
+        "A": "邻接表双向插入",
+        "R": "样例输出 2"
+      },
+      "sample": {
+        "input": "4 3\\n1 2\\n1 3\\n3 4",
+        "output": "2"
+      },
+      "checks": [
+        "样例输出 2",
+        "没有把无向边只存一个方向"
+      ],
+      "referenceCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    vector<vector<int> > g(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    cout << g[1].size() << endl;\n    return 0;\n}"
+    }
+  ]
+}

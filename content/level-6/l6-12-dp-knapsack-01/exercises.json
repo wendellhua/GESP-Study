@@ -1,0 +1,69 @@
+{
+  "lessonId": "l6-12-dp-knapsack-01",
+  "objectiveQuestions": [
+    {
+      "id": "l6-12-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "将 0-1 背包问题优化为一维数组 `dp[j]` 时，内层枚举背包容量 `j` 的循环顺序必须是？",
+      "options": [
+        "A. 从 `w[i]` 到 `W` 从小到大正序枚举",
+        "B. 从 `W` 到 `w[i]` 从大到小倒序枚举",
+        "C. 随便什么顺序都完全等价",
+        "D. 必须先按物品重量排序才能倒序"
+      ],
+      "answer": "B",
+      "explanation": "倒序枚举保证了计算 dp[j] 时，dp[j - w[i]] 保存的仍是上一件物品处理完时的旧状态，防止同一件物品被放进背包多次！"
+    },
+    {
+      "id": "l6-12-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "背包总容量 `W = 5`，有 3 件物品（每件最多选 1 次）：`(重2, 值3)`、`(重3, 值4)`、`(重4, 值5)`。请问能装下的最大总价值是？",
+      "options": ["A. 5", "B. 6", "C. 7", "D. 8"],
+      "answer": "C",
+      "explanation": "选第 1 件 (重2, 值3) + 第 2 件 (重3, 值4)，总重 2+3=5 <= 5，总价值 3+4=7 最大！"
+    },
+    {
+      "id": "l6-12-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "stem": "有 $N$ 件物品、背包容量为 $W$ 的标准 0-1 背包动态规划算法，时间复杂度为 $O(N \\times W)$，优化为一维数组后的空间复杂度为 $O(W)$。",
+      "answer": true,
+      "explanation": "正确！外层 N 次、内层至多 W 次，时间 O(NW)，一维滚动数组只需 O(W) 空间。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-12-code-1",
+      "tier": "required",
+      "title": "0-1 背包变形：探险背包“恰好装满”判断 / 最小剩余空间（装箱问题）",
+      "kpIds": ["L6-K04-DP-KNAPSACK"],
+      "description": "有一个容积为 $V$（$1 \\le V \\le 20000$）的大箱子，以及 $n$（$1 \\le n \\le 30$）个不同体积的物品（每件物品最多放 1 个）。\n请你从这 $n$ 个物品中任选若干个放进箱子，使得**箱子里剩下的空闲空间尽可能小**！输出最小的剩余空间体积。",
+      "constraintsHint": "把每个物品的“体积”同时看成它的“重量”和“价值”（`w[i] = v[i] = vol`）！\n跑一遍标准一维倒序 0-1 背包求出最多能装下的总体积 `dp[V]`，最终最小剩余空间就是 **`V - dp[V]`**！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXV = 20005;\nint dp[MAXV];\n\nint main() {\n    int V = 0, n = 0;\n    cin >> V >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "箱子总容积 V (<=20000) 与 n (<=30) 件物品体积",
+        "T": "输出最小剩余空间 V - 最大可装体积",
+        "A": "每件物品 vol：for j=V downto vol: dp[j] = max(dp[j], dp[j-vol] + vol); 输出 V - dp[V]",
+        "R": "测 V=24, n=6 (8,3,12,7,9,7) → 装 8+9+7=24，剩余 0！"
+      },
+      "samples": [
+        { "input": "24\n6\n8 3 12 7 9 7", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：这是 NOIP 经典题《装箱问题》——重量等于价值的 0-1 背包，学会这一招就能一眼识破各种伪装背包题！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 24 / 6 / 8 3 12 7 9 7 → 0",
+        "内层循环严格使用 j-- 倒序"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题挑战：洛谷 B3873 [GESP202309 六级] 小杨买饮料",
+        "url": "https://www.luogu.com.cn/problem/B3873"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXV = 20005;\nint dp[MAXV];\n\nint main() {\n    int V = 0, n = 0;\n    cin >> V >> n;\n    for (int i = 0; i < n; i++) {\n        int vol = 0;\n        cin >> vol;\n        for (int j = V; j >= vol; j--) {\n            dp[j] = max(dp[j], dp[j - vol] + vol);\n        }\n    }\n    cout << V - dp[V] << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "lessonId": "l2-04-ascii-cipher",
+  "objectiveQuestions": [
+    {
+      "id": "l2-04-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "已知大写字母 `'A'` 的 ASCII 码为 `65`，那么大写字母 `'F'` 的 ASCII 码是多少？",
+      "options": ["A. 69", "B. 70", "C. 71", "D. 72"],
+      "answer": "B",
+      "explanation": "A(65), B(66), C(67), D(68), E(69), F(70)，也可以直接算 65 + 5 = 70。"
+    },
+    {
+      "id": "l2-04-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K04-ASCII", "L2-K05-IMPLICIT"],
+      "stem": "执行以下代码后，屏幕上输出的是？\n```cpp\nchar c = 'c';\nchar d = c - 32;\ncout << d;\n```",
+      "options": ["A. C", "B. c", "C. 67", "D. 99"],
+      "answer": "A",
+      "explanation": "小写字母比对应大写字母的 ASCII 码大 32，'c'(99) - 32 = 67，对应大写字母 'C'，存入 char 变量 d 后输出字符 C。"
+    },
+    {
+      "id": "l2-04-q3",
+      "type": "singleChoice",
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "下列字符按 ASCII 码值**从小到大**排列，完全正确的是？",
+      "options": [
+        "A. 'a' < 'A' < '0' < ' '",
+        "B. ' ' < '0' < 'A' < 'a'",
+        "C. '0' < ' ' < 'A' < 'a'",
+        "D. ' ' < 'A' < 'a' < '0'"
+      ],
+      "answer": "B",
+      "explanation": "四个核心锚点码值：空格(32) < '0'(48) < 'A'(65) < 'a'(97)。"
+    },
+    {
+      "id": "l2-04-q4",
+      "type": "trueFalse",
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "在 C++ 中，字符 `'0'` 的 ASCII 码值恰好等于整数 `0`。",
+      "answer": false,
+      "explanation": "错误！字符 '0' 的 ASCII 码值是 48，而不是 0（ASCII 码 0 是空字符 '\\0'）。"
+    },
+    {
+      "id": "l2-04-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K04-ASCII"],
+      "stem": "如果 `char ch = '8';`，想把字符 `'8'` 转换成真正的整数 `8`，最标准的表达式写法是 `ch - ____`（请填写带单引号的字符常量）",
+      "answer": "'0'",
+      "explanation": "'8' - '0' = 56 - 48 = 8，这是把数字字符转为整数最简洁安全的写法。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-04-code-1",
+      "tier": "required",
+      "title": "星际凯撒密电加密器",
+      "kpIds": ["L2-K04-ASCII", "L2-K05-IMPLICIT"],
+      "description": "输入 1 个大写英文字母 `c`（`'A' ~ 'Z'`）和 1 个加密偏移步数 $k$（$1 \\le k \\le 25$）。\n请将字母 `c` 在大写字母表 `'A' ~ 'Z'` 中向后循环移动 $k$ 位并输出加密后的大写字母（例如 `'Z'` 向后移动 1 位回到 `'A'`，`'Y'` 向后移动 3 位变成 `'B'`）。",
+      "constraintsHint": "循环移动超级公式：先把字母归零到 0~25（`c - 'A'`），加上 k 后对 26 取余，最后再加回 `'A'`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char c = 'A';\n    int k = 0;\n    cin >> c >> k;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "大写字母 c（'A'~'Z'）与步数 k（1~25）",
+        "T": "输出向后循环移动 k 位后的大写字母",
+        "A": "char ans = (char)('A' + (c - 'A' + k) % 26);",
+        "R": "测 A 3 → D；测 Z 1 → A；测 Y 3 → B"
+      },
+      "samples": [
+        { "input": "A 3", "output": "D" },
+        { "input": "Y 3", "output": "B" }
+      ],
+      "hints": [
+        "提示 1：如果直接写 `c + k`，当 c = 'Y', k = 3 时会越过 'Z' 变成奇怪符号！",
+        "提示 2：先算它在 26 个字母中的序号 `pos = c - 'A'`（0~25），新序号 `newPos = (pos + k) % 26`，新字母 `(char)('A' + newPos)`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过普通移动样例 A 3 → D",
+        "已通过跨 Z 回绕边界 Y 3 → B 和 Z 1 → A"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战：洛谷 B3837 [GESP202303 二级] 画三角形（字母 A-Z 循环）",
+        "url": "https://www.luogu.com.cn/problem/B3837"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char c = 'A';\n    int k = 0;\n    cin >> c >> k;\n    char ans = (char)('A' + (c - 'A' + k) % 26);\n    cout << ans << endl;\n    return 0;\n}"
+    }
+  ]
+}

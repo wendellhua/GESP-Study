@@ -1,0 +1,64 @@
+{
+  "lessonId": "l6-09-bfs-shortest-path",
+  "objectiveQuestions": [
+    {
+      "id": "l6-09-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K03-BFS", "L6-K06-STACK-QUEUE"],
+      "stem": "广度优先搜索（BFS）标准实现所使用的核心辅助数据结构是？",
+      "options": ["A. 栈（Stack）", "B. 队列（Queue）", "C. 二叉排序树", "D. 单链表反转"],
+      "answer": "B",
+      "explanation": "队列先进先出（FIFO）的特性天然保证先访问第 k 层节点，再依次扩展第 k+1 层节点。"
+    },
+    {
+      "id": "l6-09-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K03-BFS"],
+      "stem": "在网格迷宫 BFS 算法中，将新状态标记为“已访问”的最佳时机是？",
+      "options": [
+        "A. 在把它 push 进队列的那一瞬间立刻标记",
+        "B. 等它从队列中 pop 出来之后再标记",
+        "C. 整个迷宫走完以后再统一标记",
+        "D. BFS 不需要标记已访问状态"
+      ],
+      "answer": "A",
+      "explanation": "入队瞬间立刻标记可防止同一节点被同层多个邻居重复压入队列导致超时或爆内存。"
+    },
+    {
+      "id": "l6-09-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K03-BFS"],
+      "stem": "在每走一步代价都相同的迷宫（无权图）中，使用 BFS 搜索首次到达终点时，所得路径长度一定是全局最短步数。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-09-code-1",
+      "tier": "required",
+      "title": "BFS 状态搜索：星舰电梯最少按键次数",
+      "kpIds": ["L6-K03-BFS"],
+      "description": "星舰塔楼共有 $N$ 层（$1 \\le N \\le 200$），每层楼 `i` 的电梯按钮旁刻着一个固定数字 `k[i]`：在 `i` 层按「上」直接飞到 `i + k[i]` 层，按「下」直接降到 `i - k[i]` 层（不能飞出 `1 ~ N` 楼范围！）。\n现在星仔在第 `A` 层，想去第 `B` 层，请你用 **BFS 广度优先搜索** 求出最少需要按几次按钮？（如果永远到不了 `B` 层，输出 `-1`！）",
+      "constraintsHint": "把每一层楼号 `1..N` 看成 BFS 的状态节点！dist[1..N] 初始 -1，dist[A] = 0 入队；每次尝试两个方向 `cur + k[cur]` 和 `cur - k[cur]`，不越界且未访问就入队！",
+      "templateCode": "#include <iostream>\n#include <queue>\n#include <cstring>\nusing namespace std;\n\nint k[205], dist[205];\n\nint main() {\n    int N = 0, A = 0, B = 0;\n    cin >> N >> A >> B;\n    for (int i = 1; i <= N; i++) cin >> k[i];\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "N 层楼 (<=200)、起点 A、终点 B 以及每层固定跳跃值 k[i]",
+        "T": "输出 A 到 B 的最少按键次数（不可达输出 -1）",
+        "A": "memset(dist, -1); dist[A]=0; q.push(A); 每次拓展 u+k[u] 与 u-k[u] 在 [1, N] 且 dist==-1 时入队",
+        "R": "测 5 1 5 / 3 3 1 2 5 → 1→4→2→5 共 3 次！"
+      },
+      "samples": [
+        { "input": "5 1 5\n3 3 1 2 5", "output": "3" }
+      ],
+      "hints": [
+        "提示 1：这是把 BFS 从“二维网格”推广到“抽象状态空间”的第一步——只要每步代价都是 1，就能用 BFS 求最少步数！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 1 5 / 3 3 1 2 5 → 3",
+        "已测试 A == B 时直接输出 0，不可达时输出 -1"
+      ],
+      "referenceCode": "#include <iostream>\n#include <queue>\n#include <cstring>\nusing namespace std;\n\nint k[205], dist[205];\n\nint main() {\n    int N = 0, A = 0, B = 0;\n    cin >> N >> A >> B;\n    for (int i = 1; i <= N; i++) cin >> k[i];\n    memset(dist, -1, sizeof(dist));\n    queue<int> q;\n    dist[A] = 0;\n    q.push(A);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        if (u == B) break;\n        int nxt[2] = {u + k[u], u - k[u]};\n        for (int i = 0; i < 2; i++) {\n            int v = nxt[i];\n            if (v >= 1 && v <= N && dist[v] == -1) {\n                dist[v] = dist[u] + 1;\n                q.push(v);\n            }\n        }\n    }\n    cout << dist[B] << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lessonId": "l3-07-array-traversal-tricks",
+  "objectiveQuestions": [
+    {
+      "id": "l3-07-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "将长度为 `6` 的数组 `a[0..5]` 原地首尾反转时，下标为 `i` 的元素应当与哪一个下标交换，且循环只需执行到？",
+      "options": [
+        "A. 与 a[5 - i] 交换，i < 3",
+        "B. 与 a[6 - i] 交换，i < 3",
+        "C. 与 a[5 - i] 交换，i < 6",
+        "D. 与 a[i + 1] 交换，i < 5"
+      ],
+      "answer": "A",
+      "explanation": "长度为 n=6 时配对下标是 n - 1 - i = 5 - i（0配5、1配4、2配3），循环跑到 i < n / 2 即 i < 3 即可。"
+    },
+    {
+      "id": "l3-07-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "在《平衡序列》问题中，判断左半段和 `leftSum` 是否恰好等于右半段和 `total - leftSum`，下列写法**最安全（不会因 `total` 是奇数出错）**的是？",
+      "options": [
+        "A. leftSum == total / 2",
+        "B. leftSum * 2 == total",
+        "C. leftSum == total % 2",
+        "D. leftSum + total == 0"
+      ],
+      "answer": "B",
+      "explanation": "若 total = 5（奇数），整数除法 5 / 2 = 2 会造成误判；而 leftSum * 2 == 5 必为假，零误差！"
+    },
+    {
+      "id": "l3-07-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "一个只包含 `1` 个正整数的序列（如 `[10]`）不能被划分为左右两个**非空**且和相等的子序列。",
+      "answer": true,
+      "explanation": "正确！分成左右两段非空序列至少需要 2 个元素。"
+    },
+    {
+      "id": "l3-07-q4",
+      "type": "fillBlank",
+      "kpIds": ["L3-K05-ARR-APP"],
+      "stem": "在 `n` 个正整数中，若要判断是否存在某个数是**所有其他数的公倍数**，只需找出数组里的最____值 `mx`，再检查是否每个元素都能整除 `mx`！（填写 1 个汉字）",
+      "answer": "大",
+      "explanation": "这就是 2024 年 6 月三级真题《寻找倍数》(B4004) 的核心巧思：若存在某数是所有元素的倍数，那它一定是数组里的最大值 mx！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-07-code-1",
+      "tier": "required",
+      "title": "真题演练：寻找全员公倍数",
+      "kpIds": ["L3-K05-ARR-APP", "L3-K05-ARR-BASIC"],
+      "description": "挑战 2024 年 6 月 GESP 三级真题《寻找倍数》(B4004)！\n输入正整数 $n$（$1 \\le n \\le 10^5$）及 $n$ 个正整数 $a_1, a_2, \\dots, a_n$（$1 \\le a_i \\le 10^9$）。\n请你判断数组中是否存在一个元素，它恰好是数组中**所有元素**的倍数？如果存在输出 `Yes`，否则输出 `No`。",
+      "constraintsHint": "绝妙思考：如果某个数能被数组里所有正整数整除，那它必须大于等于所有数——所以它唯一可能就是数组的最大值 mx！只需先扫一遍找最大值 mx，再扫一遍检查是否每个 a[i] 都满足 mx % a[i] == 0！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个正整数（n <= 10^5）",
+        "T": "判断最大值 mx 是否能被全部元素整除（Yes / No）",
+        "A": "第 1 遍读入并求 mx；第 2 遍若发现 mx % a[i] != 0 则 ok = false; break;",
+        "R": "测 3 / 2 4 8（mx=8，都能整除 → Yes）；测 3 / 2 3 8（8%3!=0 → No）"
+      },
+      "samples": [
+        { "input": "3\n2 4 8", "output": "Yes" },
+        { "input": "3\n2 3 8", "output": "No" }
+      ],
+      "hints": [
+        "提示 1：为什么不能用双层循环逐对比较？因为 n 高达 10^5，双层循环 10^10 会超时！用最大值 mx 只需 2 遍单层扫描（2×10^5 次）瞬间搞定！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 2 4 8 → Yes 和 2 3 8 → No",
+        "开在 main() 外面的全局数组 MAXN = 100005，避免栈溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4004 寻找倍数 & B4038 平衡序列",
+        "url": "https://www.luogu.com.cn/problem/B4004"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int mx = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n        mx = max(mx, a[i]);\n    }\n    bool ok = true;\n    for (int i = 0; i < n; i++) {\n        if (mx % a[i] != 0) {\n            ok = false;\n            break;\n        }\n    }\n    cout << (ok ? \"Yes\" : \"No\") << endl;\n    return 0;\n}"
+    }
+  ]
+}

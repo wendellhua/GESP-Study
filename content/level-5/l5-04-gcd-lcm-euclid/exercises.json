@@ -1,0 +1,78 @@
+{
+  "lessonId": "l5-04-gcd-lcm-euclid",
+  "objectiveQuestions": [
+    {
+      "id": "l5-04-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-THEORY"],
+      "stem": "使用欧几里得辗转相除法计算 `gcd(84, 36)`，依次经历的递归参数对是？",
+      "options": [
+        "A. (84, 36) → (36, 12) → (12, 0)，结果为 12",
+        "B. (84, 36) → (36, 24) → (24, 12) → (12, 0)，结果为 12",
+        "C. (84, 36) → (36, 6) → (6, 0)，结果为 6",
+        "D. (84, 36) → (48, 36) → (12, 0)，结果为 12"
+      ],
+      "answer": "A",
+      "explanation": "84 % 36 = 12，36 % 12 = 0，因此只需两步即得出最大公约数 12。"
+    },
+    {
+      "id": "l5-04-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-THEORY", "L5-K02-COMPLEXITY"],
+      "stem": "欧几里得辗转相除法求解 `gcd(a, b)` 的最坏时间复杂度是？",
+      "options": ["A. O(1)", "B. O(log(min(a, b)))", "C. O(sqrt(a))", "D. O(a)"],
+      "answer": "B",
+      "explanation": "每两步取余至少把数字缩小一半以上，时间复杂度为对数级 O(log(min(a, b)))。"
+    },
+    {
+      "id": "l5-04-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K01-THEORY"],
+      "stem": "求最小公倍数时，`a / gcd(a, b) * b` 比 `a * b / gcd(a, b)` 更不容易在计算过程中发生整数溢出。",
+      "answer": true,
+      "explanation": "正确！先缩小再相乘有效避免了 a * b 中间结果超出类型上限。"
+    },
+    {
+      "id": "l5-04-q4",
+      "type": "fillBlank",
+      "kpIds": ["L5-K01-THEORY"],
+      "stem": "两个正整数 `a = 12, b = 18` 的最大公约数是 `6`，它们的最小公倍数是 `____`（填写整数）",
+      "answer": "36",
+      "explanation": "12 / 6 * 18 = 36。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-04-code-1",
+      "tier": "required",
+      "title": "真题演练：分数约分与相加（GCD/LCM 综合）",
+      "kpIds": ["L5-K01-THEORY"],
+      "description": "输入两个正分数 $\\frac{a}{b}$ 和 $\\frac{c}{d}$（输入 4 个正整数 $a, b, c, d \\le 10^6$），请你计算它们的和 $\\frac{a}{b} + \\frac{c}{d}$，并将结果**化简为最简分数**（分子与分母互质），输出 `分子/分母`（如果分母化简后恰好为 `1`，依然输出 `分子/1` 或按样例输出最简分子分母，本题统一输出 `p/q` 形式）。",
+      "constraintsHint": "先通分：分子 num = a * d + c * b，分母 den = b * d（全用 long long！）；再求 g = gcd(num, den)，输出 (num / g) << \"/\" << (den / g)！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nlong long myGcd(long long a, long long b) {\n    return b == 0 ? a : myGcd(b, a % b);\n}\n\nint main() {\n    long long a = 0, b = 0, c = 0, d = 0;\n    cin >> a >> b >> c >> d;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "4 个正整数 a, b, c, d (<= 10^6) 代表分数 a/b 和 c/d",
+        "T": "输出最简分数形式的和 p/q",
+        "A": "num = a*d + c*b; den = b*d; g = myGcd(num, den); 输出 (num/g) << '/' << (den/g)",
+        "R": "测 1 6 1 3（1/6 + 1/3 = 9/18 → 约分 1/2）；测 2 4 2 4 → 1/1"
+      },
+      "samples": [
+        { "input": "1 6 1 3", "output": "1/2" },
+        { "input": "2 4 2 4", "output": "1/1" }
+      ],
+      "hints": [
+        "提示 1：因为 `b, d <= 10^6`，`b * d` 最高 `10^12`，全部变量用 `long long` 绝对安全！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 6 1 3 → 1/2 和 2 4 2 4 → 1/1",
+        "已用欧几里得算法彻底约分至分子分母互质"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3941 [GESP样题 五级] 小杨的锻炼",
+        "url": "https://www.luogu.com.cn/problem/B3941"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nlong long myGcd(long long a, long long b) {\n    return b == 0 ? a : myGcd(b, a % b);\n}\n\nint main() {\n    long long a = 0, b = 0, c = 0, d = 0;\n    cin >> a >> b >> c >> d;\n    long long num = a * d + c * b;\n    long long den = b * d;\n    long long g = myGcd(num, den);\n    cout << (num / g) << \"/\" << (den / g) << endl;\n    return 0;\n}"
+    }
+  ]
+}

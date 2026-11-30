@@ -1,0 +1,122 @@
+{
+  "lessonId": "l1-10-break-continue-debug",
+  "objectiveQuestions": [
+    {
+      "id": "l1-10-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-CTRL"],
+      "stem": "执行下面这段代码后，屏幕上输出的 `ans` 是？\n```cpp\nint ans = 0;\nfor (int i = 1; i <= 6; i++) {\n    if (i == 4) break;\n    ans += i;\n}\ncout << ans;\n```",
+      "options": ["A. 6", "B. 10", "C. 17", "D. 21"],
+      "answer": "A",
+      "explanation": "i=1 加 1，i=2 加 2，i=3 加 3（得 6）；当 i=4 时触发 break 立刻结束整个循环，最终输出 6。"
+    },
+    {
+      "id": "l1-10-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-CTRL"],
+      "stem": "把上一题中的 `break;` 换成 `continue;`，屏幕上输出的 `ans` 会变成多少？\n```cpp\nint ans = 0;\nfor (int i = 1; i <= 6; i++) {\n    if (i == 4) continue;\n    ans += i;\n}\ncout << ans;\n```",
+      "options": ["A. 6", "B. 10", "C. 17", "D. 21"],
+      "answer": "C",
+      "explanation": "continue 只跳过 i=4 这一轮的累加，1+2+3+5+6 = 17。"
+    },
+    {
+      "id": "l1-10-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K04-CTRL"],
+      "stem": "在 `for` 循环体内执行 `continue;` 后，程序会直接跳出整个 `for` 循环不再继续。",
+      "answer": false,
+      "explanation": "错误！跳出整个循环的是 break；continue 只结束本轮循环体剩余代码，随后会执行步长更新并进入下一轮判断。"
+    },
+    {
+      "id": "l1-10-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-CTRL", "L1-K04-WHILE"],
+      "stem": "分析下面这段 `while` 代码，运行后会发生什么？\n```cpp\nint i = 1;\nwhile (i <= 5) {\n    if (i == 3) continue;\n    cout << i;\n    i++;\n}\n```",
+      "options": [
+        "A. 输出 1245",
+        "B. 输出 12",
+        "C. 输出 12 后陷入死循环卡住",
+        "D. 编译报错"
+      ],
+      "answer": "C",
+      "explanation": "输出 1 和 2 之后 i 变为 3，触发 continue 直接跳回 while (i <= 5)，跳过了后面的 i++，导致 i 永远是 3 陷入死循环！"
+    },
+    {
+      "id": "l1-10-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K04-CTRL"],
+      "stem": "想要在循环中找到第一个目标答案后**立刻终止整个循环**，应该使用关键字 `____;`（填写 5 个小写字母）",
+      "answer": "break",
+      "explanation": "break 用于立刻跳出当前所在的循环或 switch 语句。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-10-code-1",
+      "tier": "required",
+      "title": "寻找第一个幸运双倍密码",
+      "kpIds": ["L1-K04-CTRL", "L1-K04-FOR", "L1-K06-LOGIC"],
+      "description": "给定区间 $[L, R]$（$1 \\le L \\le R \\le 10^5$），请你从小到大寻找区间内**第一个**“既能被 3 整除、又能被 5 整除”的整数。\n如果找到了，立刻输出这个数字并用 `break` 停止搜索；如果整个区间里一个也没有，输出 `-1`。",
+      "constraintsHint": "用 `int ans = -1;` 当初始值，一旦在循环里找到第一个满足条件的数就赋值给 `ans` 并立刻 `break;`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int L = 0, R = 0;\n    cin >> L >> R;\n    int ans = -1;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "区间左右端点 L, R（1 <= L <= R <= 10^5）",
+        "T": "输出区间内最小的 3 和 5 的公倍数，找不到则输出 -1",
+        "A": "初始 ans = -1；for x 从 L 到 R，若 x % 3 == 0 && x % 5 == 0 则 ans = x; break;",
+        "R": "测 10 40（应输出 15 而不是 30！）和 1 10（应输出 -1）"
+      },
+      "samples": [
+        { "input": "10 40", "output": "15" },
+        { "input": "1 10", "output": "-1" }
+      ],
+      "hints": [
+        "提示 1：因为题目只要求输出“第一个（最小的）”，找到后如果不写 `break;`，`ans` 会被后面更大的 30 覆盖掉哦！",
+        "提示 2：初始设 `int ans = -1;`，循环结束后直接 `cout << ans << endl;`，找不到时恰好自动输出 `-1`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 10 40 → 15（确认没被 30 覆盖）",
+        "已通过无解样例 1 10 → -1",
+        "已通过端点本身满足的边界 15 15 → 15"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B3922 [GESP202312 一级] 小杨报数（continue 真题）",
+        "url": "https://www.luogu.com.cn/problem/B3922"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int L = 0, R = 0;\n    cin >> L >> R;\n    int ans = -1;\n    for (int x = L; x <= R; x++) {\n        if (x % 3 == 0 && x % 5 == 0) {\n            ans = x;\n            break;\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-10-code-2",
+      "tier": "challenge",
+      "title": "真题挑战：长方形面积的整数拆法",
+      "kpIds": ["L1-K04-FOR", "L1-K06-ARITH"],
+      "description": "挑战 2023 年 3 月 CCF GESP 一级官方真题！给定长方形的面积 $A$（$2 \\le A \\le 1000$），长和宽都是正整数且约定**长 $\\ge$ 宽**。请问一共有多少种不同的长方形满足面积恰好等于 $A$？",
+      "constraintsHint": "只要枚举宽 w 从 1 开始，保证 w * w <= A（这样就自然保证了 长 A/w >= 宽 w，不重复！），如果 A % w == 0 就让方案数 cnt++！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int A = 0;\n    cin >> A;\n    int cnt = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "面积整数 A（2 <= A <= 1000），长 >= 宽",
+        "T": "输出满足条件的不同长方形种数 cnt",
+        "A": "for (int w = 1; w * w <= A; w++) 若 A % w == 0 则 cnt++",
+        "R": "输入 4（1×4、2×2 → 2 种）；输入 6（1×6、2×3 → 2 种）"
+      },
+      "samples": [
+        { "input": "4", "output": "2" },
+        { "input": "6", "output": "2" }
+      ],
+      "hints": [
+        "提示 1：因为长 >= 宽，所以宽 w 最大不可能超过根号 A，即判断条件写成 `w * w <= A`（全整数，无精度误差！）。",
+        "提示 2：当 `A % w == 0` 时，宽是 w、长是 A / w，恰好凑出一组不重复的长方形！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 → 2 和 6 → 2",
+        "已验证条件写成 w * w <= A（含等号，避免漏掉 2×2 正方形！）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B3834 长方形面积 & B4001 立方数",
+        "url": "https://www.luogu.com.cn/problem/B3834"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int A = 0;\n    cin >> A;\n    int cnt = 0;\n    for (int w = 1; w * w <= A; w++) {\n        if (A % w == 0) {\n            cnt++;\n        }\n    }\n    cout << cnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

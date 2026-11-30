@@ -1,0 +1,93 @@
+{
+  "lessonId": "l1-01-computer-and-seq",
+  "objectiveQuestions": [
+    {
+      "id": "l1-01-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K01-HW"],
+      "stem": "下列设备中，全部属于计算机**输入设备**的一组是？",
+      "options": [
+        "A. 键盘、鼠标、扫描仪",
+        "B. 键盘、显示器、音箱",
+        "C. 鼠标、打印机、摄像头",
+        "D. 显示器、投影仪、耳机"
+      ],
+      "answer": "A",
+      "explanation": "键盘、鼠标、扫描仪都是把外部信息输入到计算机内的设备；显示器、音箱、打印机、投影仪和耳机都属于输出设备。"
+    },
+    {
+      "id": "l1-01-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K01-OS"],
+      "stem": "下列选项中，**不属于**操作系统的是？",
+      "options": ["A. Windows", "B. Linux", "C. macOS", "D. Dev-C++"],
+      "answer": "D",
+      "explanation": "Windows、Linux、macOS 都是操作系统；Dev-C++ 是编写和编译 C++ 程序的集成开发环境（应用软件）。"
+    },
+    {
+      "id": "l1-01-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K01-HW", "L1-K01-HIST"],
+      "stem": "电脑突然断电后，保存在内存（RAM）中的未存盘数据通常会丢失，而已经保存到硬盘的文件不会丢失。",
+      "answer": true,
+      "explanation": "正确！内存（RAM）是易失性存储器，断电数据会丢失；硬盘属于外存，断电后数据依然保留。"
+    },
+    {
+      "id": "l1-01-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "关于 C++ 编程语言的执行方式，下列说法正确的是？",
+      "options": [
+        "A. C++ 属于编译型语言，通常先由编译器生成可执行文件再运行",
+        "B. C++ 代码不需要翻译，硬件直接读中文就能运行",
+        "C. C++ 和 Python 一样属于纯解释型语言",
+        "D. 编译通过代表代码逻辑 100% 不会出错"
+      ],
+      "answer": "A",
+      "explanation": "C++ 是典型的编译型高级语言，由编译器（如 g++）整体编译为机器码可执行程序，运行效率非常高。"
+    },
+    {
+      "id": "l1-01-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K04-IO-CPP"],
+      "stem": "补全从键盘读入两个整数 `x` 和 `y` 的语句：`cin ____ x >> y;`（请填写 2 个字符的流提取运算符）",
+      "answer": ">>",
+      "explanation": "cin 使用右箭头 >> 表示数据从键盘流向变量。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-01-code-1",
+      "tier": "required",
+      "title": "星舰补给倒序回声机",
+      "kpIds": ["L1-K03-SEQ", "L1-K04-IO-CPP"],
+      "description": "星仔要清点 3 样补给品的数量：依次输入 3 个整数 $a, b, c$（用空格隔开，均在 $1 \\sim 1000$ 之间）。\n请你按**倒序**（即先输出 $c$，再输出 $b$，最后输出 $a$）在同一行输出它们，数字之间用 1 个英文空格隔开。",
+      "constraintsHint": "顺序结构经典热身题：输入 → 倒序输出，注意两个数字之间不要忘记输出空格 \" \"。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    // 按 c b a 的顺序输出，中间用空格隔开\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "一行输入 3 个整数 a, b, c",
+        "T": "一行倒序输出 c、b、a，中间用单个空格分隔",
+        "A": "使用一条 cout << c << \" \" << b << \" \" << a << endl; 顺序输出",
+        "R": "输入 10 20 30，检查黑框是否输出 30 20 10（数字之间没有黏在一起变成 302010）"
+      },
+      "samples": [
+        { "input": "10 20 30", "output": "30 20 10" },
+        { "input": "7 8 9", "output": "9 8 7" }
+      ],
+      "hints": [
+        "提示 1：如果直接写 `cout << c << b << a;`，数字会黏在一起变成 `302010` 哦！",
+        "提示 2：在变量之间插一个空格字符串 `\" \"`：`cout << c << \" \" << b << \" \" << a << endl;`。"
+      ],
+      "selfCheckChecklist": [
+        "按 F11 运行后，亲手在黑框输入 10 20 30 并按回车，确认输出 30 20 10",
+        "检查了输出的数字之间都有英文空格，没有黏连"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战：洛谷 B2003 输出第二个整数",
+        "url": "https://www.luogu.com.cn/problem/B2003"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    cout << c << \" \" << b << \" \" << a << endl;\n    return 0;\n}"
+    }
+  ]
+}

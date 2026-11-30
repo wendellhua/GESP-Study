@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-14-graph-hash-combo",
+  "objectiveQuestions": [
+    {
+      "id": "l7-14-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "1 连着 2 和 3，2 连着 1 和 3。1 与 2 的共同好友数是？",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 3"
+      ],
+      "answer": "B",
+      "explanation": "只有 3 同时出现在两边。"
+    },
+    {
+      "id": "l7-14-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "在好友集合中查找一个人，平均时间是？",
+      "options": [
+        "A. O(1)",
+        "B. O(n²)",
+        "C. O(2^n)",
+        "D. 必须排序"
+      ],
+      "answer": "A",
+      "explanation": "哈希集合平均常数时间查询。"
+    },
+    {
+      "id": "l7-14-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "无向好友关系只需要在其中一个端点的集合里插入。",
+      "answer": false,
+      "explanation": "两边都要能查到这条关系。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3 2\\n1 3\\n2 3\\n1 2",
+          "output": "1"
+        }
+      ],
+      "hints": [
+        "提示：3 是 1 和 2 的共同好友。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 1",
+        "没有把查询者本人算进去"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-14-code-1",
+      "title": "两位同学的共同好友",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "description": "输入 n、m、m 条无向好友边，以及查询 x y。输出共同好友人数。",
+      "constraintsHint": "每个顶点用 unordered_set 保存邻居。",
+      "templateCode": "#include <iostream>\n#include <unordered_set>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "好友图和两人",
+        "T": "共同邻居数",
+        "A": "集合查询",
+        "R": "样例输出 1"
+      },
+      "sample": {
+        "input": "3 2\\n1 3\\n2 3\\n1 2",
+        "output": "1"
+      },
+      "checks": [
+        "样例输出 1",
+        "没有把查询者本人算进去"
+      ],
+      "referenceCode": "#include <iostream>\n#include <unordered_set>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    vector<unordered_set<int> > g(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0;\n        cin >> u >> v;\n        g[u].insert(v);\n        g[v].insert(u);\n    }\n    int x = 0, y = 0;\n    cin >> x >> y;\n    int common = 0;\n    for (int person : g[x]) if (g[y].count(person)) common++;\n    cout << common << endl;\n    return 0;\n}"
+    }
+  ]
+}

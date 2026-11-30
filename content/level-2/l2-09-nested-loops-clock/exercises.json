@@ -1,0 +1,87 @@
+{
+  "lessonId": "l2-09-nested-loops-clock",
+  "objectiveQuestions": [
+    {
+      "id": "l2-09-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "执行下面这段双层循环后，`cnt` 的最终输出值是？\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 5; i++) {\n    for (int j = 1; j <= i; j++) {\n        cnt++;\n    }\n}\ncout << cnt;\n```",
+      "options": ["A. 10", "B. 15", "C. 20", "D. 25"],
+      "answer": "B",
+      "explanation": "i 依次为 1, 2, 3, 4, 5，内层分别执行 1, 2, 3, 4, 5 次，总计 1 + 2 + 3 + 4 + 5 = 15 次。"
+    },
+    {
+      "id": "l2-09-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "执行以下代码后，`cnt` 的输出值是？\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= 5; j++) {\n        if (j == 3) break;\n        cnt++;\n    }\n}\ncout << cnt;\n```",
+      "options": ["A. 2", "B. 8", "C. 12", "D. 20"],
+      "answer": "B",
+      "explanation": "内层的 break 只跳出内层循环！外层每轮 i 都会执行 j=1 和 j=2（共 2 次）后遇到 j==3 跳出内层，外层共 4 轮，4 × 2 = 8。"
+    },
+    {
+      "id": "l2-09-q3",
+      "type": "trueFalse",
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "在双层循环嵌套中，如果内层循环里执行了 `break;` 语句，外层循环也会被立刻强制终止。",
+      "answer": false,
+      "explanation": "错误！一条 break 语句只能跳出包含它的最内层循环（或 switch），外层循环仍会继续执行下一轮。"
+    },
+    {
+      "id": "l2-09-q4",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "下面代码输出图形的形状是？\n```cpp\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 4; j++) {\n        cout << \"*\";\n    }\n    cout << endl;\n}\n```",
+      "options": [
+        "A. 3 行，每行 4 个星号",
+        "B. 4 行，每行 3 个星号",
+        "C. 1 行，共 12 个星号",
+        "D. 12 行，每行 1 个星号"
+      ],
+      "answer": "A",
+      "explanation": "外层循环 3 次控制 3 行，内层每次打印 4 个星号，内层结束后换行，故为 3 行 4 列矩形。"
+    },
+    {
+      "id": "l2-09-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K07-NEST-LOOP"],
+      "stem": "想打印一个 $n$ 行倒直角三角形（第 1 行 $n$ 颗星，第 2 行 $n-1$ 颗星……第 $n$ 行 1 颗星），当外层为 `for (int i = 1; i <= n; i++)` 时，内层 `for (int j = 1; j <= ____; j++)` 的横线处应填？（不含空格，如 `n-i+1`）",
+      "answer": "n-i+1",
+      "explanation": "验证：i=1 时 n-1+1 = n 颗星；i=n 时 n-n+1 = 1 颗星，完全正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-09-code-1",
+      "tier": "required",
+      "title": "星舰字母阶梯正方形",
+      "kpIds": ["L2-K07-NEST-LOOP", "L2-K04-ASCII"],
+      "description": "输入一个正整数 $n$（$1 \\le n \\le 26$），请输出一个 $n$ 行 $n$ 列的字母正方形：第 1 行从 `'A'` 开始依次输出 $n$ 个字母，第 2 行从 `'B'` 开始依次输出 $n$ 个字母……如果超过了 `'Z'`，自动循环回到 `'A'` 继续！（完全对标 GESP 二级样题《画正方形》！）",
+      "constraintsHint": "观察第 i 行第 j 列（从 0 开始数更爽！0 <= i, j < n）：字符偏移量恰好是 `(i + j) % 26`，对应字符就是 `(char)('A' + (i + j) % 26)`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            \n        }\n        cout << endl;\n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数 n（1 <= n <= 26）",
+        "T": "输出 n 行 n 列循环字母正方形",
+        "A": "i, j 从 0 到 n-1，每个位置输出 (char)('A' + (i + j) % 26)",
+        "R": "测 n = 4（ABCD / BCDE / CDEF / DEFG）与 n = 26（确认第 2 行末位回绕到 A！）"
+      },
+      "samples": [
+        { "input": "4", "output": "ABCD\nBCDE\nCDEF\nDEFG" }
+      ],
+      "hints": [
+        "提示 1：i 和 j 从 0 开始编号时，第 0 行第 0 列是 0+0=0('A')，第 1 行第 0 列是 1+0=1('B')，第 1 行第 1 列是 1+1=2('C')！",
+        "提示 2：对 26 取余 `(i + j) % 26` 自动处理超过 `'Z'` 回绕到 `'A'`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 n = 4 样例",
+        "已测 n = 26 确认不会打印出 '[' 或乱码符号"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3844 [GESP样题 二级] 画正方形",
+        "url": "https://www.luogu.com.cn/problem/B3844"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            cout << (char)('A' + (i + j) % 26);\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

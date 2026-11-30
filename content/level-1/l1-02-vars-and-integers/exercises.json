@@ -1,0 +1,117 @@
+{
+  "lessonId": "l1-02-vars-and-integers",
+  "objectiveQuestions": [
+    {
+      "id": "l1-02-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K05-IDENT"],
+      "stem": "下列选项中，哪一个是 C++ 中**合法**的变量名（标识符）？",
+      "options": ["A. 2026_gesp", "B. my-score", "C. _star_01", "D. return"],
+      "answer": "C",
+      "explanation": "A 以数字开头非法；B 含有非法字符减号 '-'；D 是 C++ 关键字；C 由下划线、字母和数字组成且不以数字开头，完全合法。"
+    },
+    {
+      "id": "l1-02-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-ASSIGN", "L1-K05-VAR"],
+      "stem": "执行以下代码后，屏幕上输出的数值是？\n```cpp\nint a = 4, b = 7;\na = b;\nb = a;\ncout << a << \" \" << b;\n```",
+      "options": ["A. 7 4", "B. 4 7", "C. 7 7", "D. 4 4"],
+      "answer": "C",
+      "explanation": "执行 a = b 后，a 原来的 4 被 7 覆盖，此时 a 和 b 都是 7；再执行 b = a，b 依然是 7。交换两数必须借助第三个临时变量。"
+    },
+    {
+      "id": "l1-02-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K05-IDENT"],
+      "stem": "在 C++ 中，变量 `Score` 和变量 `score` 表示的是同一个变量。",
+      "answer": false,
+      "explanation": "错误！C++ 严格区分英文字母大小写，Score 和 score 是两个完全独立的变量。"
+    },
+    {
+      "id": "l1-02-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K07-INT"],
+      "stem": "如果要计算两个不超过 $10^9$（十亿）的正整数的**乘积**，为了防止结果溢出，存放乘积的变量应该定义为？",
+      "options": ["A. int", "B. long long", "C. char", "D. bool"],
+      "answer": "B",
+      "explanation": "10^9 × 10^9 = 10^18，远远超过了 int 的上限（约 2.1×10^9），必须使用 long long（上限约 9.2×10^18）。"
+    },
+    {
+      "id": "l1-02-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K05-VAR"],
+      "stem": "在 C++ 中，如果想定义一个永远不能被修改的整型常量 `MAX_N = 100`，应该在 `int` 前面加上哪个关键字？`____ int MAX_N = 100;`",
+      "answer": "const",
+      "explanation": "const 关键字用于声明只读常量，保证该值在程序运行期间不会被意外修改。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-02-code-1",
+      "tier": "required",
+      "title": "星舰航行总秒数",
+      "kpIds": ["L1-K05-VAR", "L1-K04-ASSIGN", "L1-K07-INT"],
+      "description": "机械萌芽号每天从 0 点 0 分 0 秒开始计时。现在输入 3 个整数，分别代表当前的**小时 `h`**（0~23）、**分钟 `m`**（0~59）和**秒 `s`**（0~59），请你计算并输出从今天 0 点到现在一共经过了多少秒。",
+      "constraintsHint": "1 小时 = 3600 秒，1 分钟 = 60 秒。一天最多 86400 秒，int 完全装得下。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int h = 0, m = 0, s = 0;\n    cin >> h >> m >> s;\n    // 计算总秒数并输出\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "给定 3 个整数 h, m, s（分别表示时、分、秒）",
+        "T": "输出一个整数：当天已过去的总秒数",
+        "A": "套用公式 total = h * 3600 + m * 60 + s",
+        "R": "测试样例 1 1 1 应输出 3661；再手测边界 0 0 0 应输出 0"
+      },
+      "samples": [
+        { "input": "1 1 1", "output": "3661" },
+        { "input": "2 30 5", "output": "9005" }
+      ],
+      "hints": [
+        "提示 1：1 小时等于 60 分钟，等于 3600 秒；先把小时和分钟都统一换算成秒。",
+        "提示 2：定义一个变量 `int ans = h * 3600 + m * 60 + s;`。",
+        "提示 3：最后用 `cout << ans << endl;` 输出即可。"
+      ],
+      "selfCheckChecklist": [
+        "已在小熊猫 C++ / Dev-C++ 中通过样例 1（1 1 1 → 3661）",
+        "测试了 0 0 0 边界情况，输出为 0",
+        "确认变量名全部合法且已初始化"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B3838 [GESP202306 一级] 时间规划",
+        "url": "https://www.luogu.com.cn/problem/B3838"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int h = 0, m = 0, s = 0;\n    cin >> h >> m >> s;\n    int total = h * 3600 + m * 60 + s;\n    cout << total << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-02-code-2",
+      "tier": "challenge",
+      "title": "超大星币合算（防溢出挑战）",
+      "kpIds": ["L1-K07-INT", "L1-K05-VAR"],
+      "description": "星际银行有两座金库，分别存有 $a$ 枚和 $b$ 枚星币（$1 \\le a, b \\le 10^{12}$）。请你读入 $a$ 和 $b$，输出两座金库合起来共有多少枚星币。",
+      "constraintsHint": "警告：a 和 b 最大可达 10^12（一万亿），远超 int 上限！必须使用 long long！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a = 0, b = 0;\n    cin >> a >> b;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个超大整数 a, b，最大到 10^12",
+        "T": "输出 a + b 的准确结果，不能溢出",
+        "A": "使用 long long 定义 a 和 b，直接输出 a + b",
+        "R": "输入 2000000000 2000000000，确认输出 4000000000 而非负数"
+      },
+      "samples": [
+        { "input": "2000000000 2000000000", "output": "4000000000" }
+      ],
+      "hints": [
+        "提示 1：千万不要用 int，改用 long long 定义两个变量。",
+        "提示 2：直接 `cout << a + b << endl;` 即可。"
+      ],
+      "selfCheckChecklist": [
+        "使用了 long long 类型",
+        "在本地输入 2000000000 2000000000 确认没有变成负数"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B2001 入门测试题目（long long 实测）",
+        "url": "https://www.luogu.com.cn/problem/B2001"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a = 0, b = 0;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}"
+    }
+  ]
+}

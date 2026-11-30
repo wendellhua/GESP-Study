@@ -1,0 +1,72 @@
+{
+  "lessonId": "l4-11-sort-bubble-select",
+  "objectiveQuestions": [
+    {
+      "id": "l4-11-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "对序列 `{6, 2, 9, 4, 1}` 进行升序**冒泡排序**，经过**第 1 趟**冒泡后，序列末尾（最右边）确定的数字一定是？",
+      "options": ["A. 1", "B. 2", "C. 6", "D. 9"],
+      "answer": "D",
+      "explanation": "升序冒泡排序每趟把未排序区的最大值一路推到最右端，第 1 趟结束后最大值 9 一定归位到最右端。"
+    },
+    {
+      "id": "l4-11-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-SORT-ALGO", "L4-K06-COMPLEXITY"],
+      "stem": "对长度为 `n` 的任意乱序数组执行**选择排序**，整个排序过程最多只会发生多少次元素交换（`swap`）？",
+      "options": ["A. n - 1 次", "B. n * n 次", "C. n * (n - 1) / 2 次", "D. 1 次"],
+      "answer": "A",
+      "explanation": "选择排序每轮只选出最小值下标并在轮末最多交换 1 次，共 n - 1 轮，最多交换 n - 1 次。"
+    },
+    {
+      "id": "l4-11-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K06-SORT-ALGO", "L4-K06-COMPLEXITY"],
+      "stem": "标准的选择排序算法是一种**稳定**的排序算法。",
+      "answer": false,
+      "explanation": "错误！选择排序的跨距交换会改变相等元素的相对先后位置（如 {5a, 5b, 2} 交换后变 {2, 5b, 5a}），属于不稳定排序。"
+    },
+    {
+      "id": "l4-11-q4",
+      "type": "trueFalse",
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "当待排序数据量极大、无法一次性全部装入计算机内存而必须借助硬盘外存辅助完成排序时，这种排序称为**外排序**。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-11-code-1",
+      "tier": "required",
+      "title": "真题演练：统计冒泡排序交换总次数 + 区间排序",
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "description": "输入整数 $n$（$1 \\le n \\le 100$）及 $n$ 个整数存入数组，接下来输入 $q$ 次区间排序操作（$1 \\le q \\le 100$），每次给定区间 $[l, r]$（$1 \\le l \\le r \\le n$，1 开始计数），请使用你自己手写的**冒泡排序**（或选择排序）将 `a[l..r]` 原地升序排列！\n全部 $q$ 次操作完成后，输出最终的序列（空格隔开）。（完全对标 2024 年 9 月四级真题《区间排序》！）",
+      "constraintsHint": "把冒泡排序写成支持任意区间的函数 `void bubbleRange(int a[], int l, int r)`：外层跑 r - l 趟，内层 j 从 l 到 r - 1 - step！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nint a[MAXN];\n\nvoid bubbleRange(int arr[], int l, int r) {\n    // 原地升序排序 arr[l..r]\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    int q = 0;\n    cin >> q;\n    while (q--) {\n        int l = 0, r = 0;\n        cin >> l >> r;\n        bubbleRange(a, l, r);\n    }\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "长度为 n 的数组（1..n）与 q 次 [l, r] 区间升序排序请求",
+        "T": "按顺序依次执行全部区间排序后输出最终数组",
+        "A": "bubbleRange(a, l, r)：外层 i = 0 .. r-l-1，内层 j = l .. r-1-i，若 arr[j] > arr[j+1] 则 swap",
+        "R": "测 5 / 3 4 5 2 1 / 3 次区间 (4,5),(3,4),(1,3) → 1 3 4 5 2"
+      },
+      "samples": [
+        { "input": "5\n3 4 5 2 1\n3\n4 5\n3 4\n1 3", "output": "1 3 4 5 2" }
+      ],
+      "hints": [
+        "提示 1：区间 `[l, r]` 共有 `len = r - l + 1` 个元素，所以冒泡趟数是 `len - 1 = r - l` 趟！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 / 3 4 5 2 1 样例 → 1 3 4 5 2",
+        "数组下标按 1..n 对齐，没有错位 1 格"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4041 [GESP202409 四级] 区间排序",
+        "url": "https://www.luogu.com.cn/problem/B4041"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 105;\nint a[MAXN];\n\nvoid bubbleRange(int arr[], int l, int r) {\n    int len = r - l + 1;\n    for (int i = 0; i < len - 1; i++) {\n        bool swapped = false;\n        for (int j = l; j < r - i; j++) {\n            if (arr[j] > arr[j + 1]) {\n                swap(arr[j], arr[j + 1]);\n                swapped = true;\n            }\n        }\n        if (!swapped) break;\n    }\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> a[i];\n    int q = 0;\n    cin >> q;\n    while (q--) {\n        int l = 0, r = 0;\n        cin >> l >> r;\n        bubbleRange(a, l, r);\n    }\n    for (int i = 1; i <= n; i++) {\n        if (i > 1) cout << \" \";\n        cout << a[i];\n    }\n    cout << endl;\n    return 0;\n}"
+    }
+  ]
+}

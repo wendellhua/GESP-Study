@@ -1,0 +1,118 @@
+{
+  "ideComparison": {
+    "title": "小熊猫 C++ vs 经典 Dev-C++ 5.11 考场对照卡",
+    "items": [
+      {
+        "feature": "新建源代码文件",
+        "redPanda": "Ctrl + N（或点左上角新建按钮）",
+        "classic": "Ctrl + N（文件 → 新建 → 源代码）"
+      },
+      {
+        "feature": "保存源文件",
+        "redPanda": "Ctrl + S（保存为 .cpp 后缀，推荐英文目录）",
+        "classic": "Ctrl + S（保存类型选 C++ source files *.cpp）"
+      },
+      {
+        "feature": "编译并运行",
+        "redPanda": "F11（或点击绿色播放+齿轮图标）",
+        "classic": "F11（运行 → 编译运行）"
+      },
+      {
+        "feature": "开启 C++11 标准",
+        "redPanda": "默认已开启 C++11/14，也可在 工具 → 选项 → 编译器 确认 -std=c++11",
+        "classic": "工具 → 编译选项 → 勾选“编译时加入以下命令”，填入 -std=c++11"
+      },
+      {
+        "feature": "格式化代码缩进",
+        "redPanda": "Ctrl + Shift + A（自动对齐花括号）",
+        "classic": "AStyle → 格式化当前文件（Ctrl + Shift + A）"
+      },
+      {
+        "feature": "单步断点调试",
+        "redPanda": "点击行号左侧打红点 → 按 F5 调试 → F7 下一步",
+        "classic": "先在编译选项开启“产生调试信息(Yes)” → 点击行号打红点 → F5 调试"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "id": "err-semicolon",
+      "level": "red",
+      "rawMessage": "expected ';' before 'return' / '}'",
+      "title": "上一行尾巴忘了写英文分号 ;",
+      "cause": "C++ 每句话结束都要写英文分号 ;。编译器往往在下一行才发现不对劲，所以报错行号常常比真正漏分号的那一行多 1 行！",
+      "fix": "立刻抬头看报错行号的「上一行」末尾，补上英文分号 ;。"
+    },
+    {
+      "id": "err-chinese-punct",
+      "level": "red",
+      "rawMessage": "stray '\\357' in program / extended character is not valid",
+      "title": "代码里混进了中文标点（如 ； “ ” （ ））",
+      "cause": "输入法忘记切回英文状态，把圆滚滚的中文分号、引号或括号敲进了代码里。",
+      "fix": "按 Shift 切回英文输入法，删除报错行里的中文标点并重新输入。"
+    },
+    {
+      "id": "err-not-declared",
+      "level": "red",
+      "rawMessage": "'cuot' was not declared in this scope",
+      "title": "单词拼错了，或者忘了先定义变量 / 漏写头文件",
+      "cause": "电脑不认识引号里的这个词：可能是把 cout 拼成了 cuot、大小写写错（Cout），或者忘了写 using namespace std; / 还没定义这个变量就先用了。",
+      "fix": "仔细核对单词拼写和大小写，确认变量已提前声明、头文件已 #include。"
+    },
+    {
+      "id": "err-missing-brace",
+      "level": "red",
+      "rawMessage": "expected '}' at end of input",
+      "title": "花括号 { } 没有成双成对",
+      "cause": "多开了一个 { 却忘记在结尾写配对的 }。",
+      "fix": "用自动格式化对齐缩进，从上往下检查每一个 { 是否都有对应的 }。"
+    },
+    {
+      "id": "err-cannot-open-exe",
+      "level": "amber",
+      "rawMessage": "cannot open output file xxx.exe: Permission denied",
+      "title": "上次运行的黑框还没关掉！",
+      "cause": "上一个程序正在运行占着 .exe 文件，编译器没法覆盖生成新程序。",
+      "fix": "找到任务栏里之前弹出的黑色控制台窗口把它关掉，再按 F11 重新运行！"
+    },
+    {
+      "id": "err-assign-in-if",
+      "level": "amber",
+      "rawMessage": "运行没报错，但 if 条件永远成立（把 == 写成了 =）",
+      "title": "把“判断相等 ==”误写成了“赋值 =”",
+      "cause": "if (a = 5) 会把 5 装进 a，结果非零所以条件永远为真！编译器不一定会报错，是最隐蔽的逻辑坑。",
+      "fix": "检查所有 if / while 里的相等比较，必须写成双等号 ==。"
+    },
+    {
+      "id": "err-scanf-amp",
+      "level": "red",
+      "rawMessage": "程序运行到输入时闪退，或结果变成奇怪的超大乱码",
+      "title": "scanf 里忘记写取址符 &，或占位符类型写错",
+      "cause": "scanf(\"%d\", a) 少了门牌号 &；或者把 double 变量写成了 %f 而不是 %lf。",
+      "fix": "牢记 scanf(\"%d\", &a); 和 double 用 %lf。"
+    },
+    {
+      "id": "err-infinite-loop",
+      "level": "amber",
+      "rawMessage": "黑框一直卡着不动，或者屏幕疯狂刷屏停不下来",
+      "title": "掉进了「死循环」！",
+      "cause": "while/for 循环条件一直满足，忘记更新循环变量（比如忘了写 i++ 或 n /= 10）。",
+      "fix": "先按 Ctrl + C 或直接点黑框右上角 X 强制结束，再检查循环里变量有没有朝结束条件靠近。"
+    }
+  ],
+  "cppQuickRef": {
+    "types": [
+      { "type": "int", "desc": "常用整数", "range": "约 -2.1×10^9 ~ +2.1×10^9（±21亿）", "scanf": "%d", "printf": "%d" },
+      { "type": "long long", "desc": "超大整数（防溢出）", "range": "约 -9.2×10^18 ~ +9.2×10^18", "scanf": "%lld", "printf": "%lld" },
+      { "type": "double", "desc": "双精度小数（推荐）", "range": "约 15~16 位有效数字", "scanf": "%lf", "printf": "%.2lf" },
+      { "type": "char", "desc": "单个字符（单引号）", "range": "1 个 ASCII 字符，如 'A' '0'", "scanf": "%c", "printf": "%c" },
+      { "type": "bool", "desc": "真假开关", "range": "true (1) 或 false (0)", "scanf": "—", "printf": "%d" }
+    ],
+    "ascii": [
+      { "char": "空格 ' '", "code": 32 },
+      { "char": "数字 '0' ~ '9'", "code": "48 ~ 57" },
+      { "char": "大写 'A' ~ 'Z'", "code": "65 ~ 90" },
+      { "char": "小写 'a' ~ 'z'", "code": "97 ~ 122" }
+    ]
+  }
+}

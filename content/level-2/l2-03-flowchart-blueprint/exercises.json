@@ -1,0 +1,82 @@
+{
+  "lessonId": "l2-03-flowchart-blueprint",
+  "objectiveQuestions": [
+    {
+      "id": "l2-03-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "在标准程序流程图中，用来表示**条件判断**（具有一个入口和「是/否」两个出口）的图形是？",
+      "options": ["A. 矩形", "B. 平行四边形", "C. 菱形", "D. 圆角矩形"],
+      "answer": "C",
+      "explanation": "菱形是流程图中的标准判断框，矩形是处理框，平行四边形是输入/输出框，圆角矩形是起止框。"
+    },
+    {
+      "id": "l2-03-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "在流程图中，如果要画出 `cin >> a;` 或 `cout << ans;` 这样的操作，应当使用哪种图形框？",
+      "options": ["A. 平行四边形", "B. 菱形", "C. 圆形", "D. 普通矩形"],
+      "answer": "A",
+      "explanation": "数据的输入与输出操作在标准流程图中使用平行四边形表示。"
+    },
+    {
+      "id": "l2-03-q3",
+      "type": "singleChoice",
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "追踪如下流程图描述的算法：初始 `s = 0, i = 1`；判断 `i <= 4`？若是，执行 `s = s + i * 2; i = i + 1;` 后箭头指回判断框；若否，输出 `s` 并结束。最终输出的 `s` 是？",
+      "options": ["A. 10", "B. 12", "C. 20", "D. 30"],
+      "answer": "C",
+      "explanation": "i 依次取 1, 2, 3, 4，s 依次加 2 + 4 + 6 + 8 = 20；i 变为 5 后不满足 i <= 4，输出 20。"
+    },
+    {
+      "id": "l2-03-q4",
+      "type": "trueFalse",
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "流程图不仅能用来描述顺序结构和分支结构，通过把流程线箭头指回前面的判断框，也可以清晰地描述循环结构。",
+      "answer": true,
+      "explanation": "正确！顺序、分支、循环三大基本结构都可以用标准流程图准确描述。"
+    },
+    {
+      "id": "l2-03-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K03-FLOW"],
+      "stem": "在流程图中，执行变量赋值和数学运算（如 `sum = sum + x`）的标准框叫「____框」（填写 2 个汉字）",
+      "answer": "处理",
+      "explanation": "普通矩形框称为处理框（或执行框），用来表示赋值与计算等处理操作。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-03-code-1",
+      "tier": "required",
+      "title": "批量数位之美检验（对照流程图编程）",
+      "kpIds": ["L2-K03-FLOW", "L2-K07-ENUM"],
+      "description": "输入正整数 $n$（$1 \\le n \\le 100$），接下来输入 $n$ 个正整数 $a_1, a_2, \\dots, a_n$（$1 \\le a_i \\le 10^{12}$）。\n如果某个数的**各位数字之和恰好是 7 的倍数**，输出 `Yes`，否则输出 `No`（每个结果占一行）。",
+      "constraintsHint": "先在草稿纸上画一遍“外层 for + 内层 while 拆数位”的流程图！注意每个数最大达 10^12，必须用 long long 读入！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        long long x = 0;\n        cin >> x;\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个不超过 10^12 的正整数（用 long long）",
+        "T": "逐行输出每个数的各位之和是否为 7 的倍数（Yes / No）",
+        "A": "对每个 x 置 s = 0，while (x > 0) 累加个位并 /= 10，最后判断 s % 7 == 0",
+        "R": "测 2 / 70 123（70→7→Yes，123→6→No）"
+      },
+      "samples": [
+        { "input": "2\n70\n123", "output": "Yes\nNo" }
+      ],
+      "hints": [
+        "提示 1：因为 $a_i$ 最大可达 $10^{12}$，一定要用 `long long x;` 读入！",
+        "提示 2：每次新读一个 x 前，把数位和 `int s = 0;` 定义在 for 循环里面重新清零。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 70 → Yes 和 123 → No",
+        "已使用 long long 测过 700000000000 → Yes"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B4036 [GESP202409 二级] 数位之和",
+        "url": "https://www.luogu.com.cn/problem/B4036"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        long long x = 0;\n        cin >> x;\n        int s = 0;\n        while (x > 0) {\n            s += (int)(x % 10);\n            x /= 10;\n        }\n        if (s % 7 == 0) cout << \"Yes\" << endl;\n        else cout << \"No\" << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

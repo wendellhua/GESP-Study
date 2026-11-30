@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 在线体验
+    url: https://wendellhua.github.io/GESP-Study/#/
+    about: 先用 GitHub Pages 体验站复现。链接请保留井号。
+  - name: 参与共建
+    url: https://github.com/wendellhua/GESP-Study/blob/main/CONTRIBUTING.md
+    about: 改课、加题和本地校验步骤。

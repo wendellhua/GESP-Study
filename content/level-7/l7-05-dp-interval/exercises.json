@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-05-dp-interval",
+  "objectiveQuestions": [
+    {
+      "id": "l7-05-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-INTERVAL"
+      ],
+      "stem": "石子 1、3、5、2 合并成一堆的最小代价是？",
+      "options": [
+        "A. 11",
+        "B. 18",
+        "C. 22",
+        "D. 28"
+      ],
+      "answer": "C",
+      "explanation": "按最后分割点枚举，最小代价为 22。"
+    },
+    {
+      "id": "l7-05-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-INTERVAL"
+      ],
+      "stem": "区间 DP 最稳妥的枚举顺序是？",
+      "options": [
+        "A. 长度从小到大",
+        "B. 长度从大到小",
+        "C. 随机枚举",
+        "D. 只枚举中点"
+      ],
+      "answer": "A",
+      "explanation": "长区间依赖它内部的短区间。"
+    },
+    {
+      "id": "l7-05-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K02-DP-INTERVAL"
+      ],
+      "stem": "求最小代价时，未计算状态可以初始化为 0。",
+      "answer": false,
+      "explanation": "0 会被 min 当成更优答案。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4\\n1 3 5 2",
+          "output": "22"
+        }
+      ],
+      "hints": [
+        "提示：dp 的未知状态先设成极大值。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 22",
+        "两堆石子的代价等于两堆之和"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-05-code-1",
+      "title": "合并能量石的最小代价",
+      "kpIds": [
+        "L7-K02-DP-INTERVAL"
+      ],
+      "description": "输入 n 和 n 堆石子重量，每次合并相邻两段，代价为该段重量和。输出全部合并的最小代价。",
+      "constraintsHint": "按长度从小到大，枚举最后一刀，并用前缀和求区间和。",
+      "templateCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "一排石子",
+        "T": "最小合并代价",
+        "A": "枚举区间与分割点",
+        "R": "样例输出 22"
+      },
+      "sample": {
+        "input": "4\\n1 3 5 2",
+        "output": "22"
+      },
+      "checks": [
+        "样例输出 22",
+        "两堆石子的代价等于两堆之和"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    long long a[105] = {}, sum[105] = {}, dp[105][105] = {};\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n        sum[i] = sum[i - 1] + a[i];\n    }\n    for (int len = 2; len <= n; len++) {\n        for (int l = 1; l + len - 1 <= n; l++) {\n            int r = l + len - 1;\n            dp[l][r] = 1000000000000000000LL;\n            for (int k = l; k < r; k++) dp[l][r] = min(dp[l][r], dp[l][k] + dp[k + 1][r] + sum[r] - sum[l - 1]);\n        }\n    }\n    cout << dp[1][n] << endl;\n    return 0;\n}"
+    }
+  ]
+}

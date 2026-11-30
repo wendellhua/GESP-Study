@@ -1,0 +1,329 @@
+{
+  "examId": "l2-mock-01",
+  "level": 2,
+  "title": "GESP C++ 二级全真模拟卷（第一套 · 摸底诊断卷）",
+  "subtitle": "100% 对标 CCF GESP 二级官方题型与 C++11 标准（全量覆盖 8 大知识块）",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l2-m1-sc01",
+        "score": 2,
+        "kpIds": ["L2-K01-MEM"],
+        "stem": "关于 RAM、ROM 和 Cache 三种存储器，下列说法**错误**的是？",
+        "options": [
+          "A. RAM 断电后其中保存的数据会丢失",
+          "B. ROM 通常用于存放开机引导等只读信息，断电不丢失",
+          "C. Cache（高速缓冲存储器）访问速度比 RAM 更快",
+          "D. Cache 的存储容量通常比内存条（RAM）大得多"
+        ],
+        "answer": "D",
+        "explanation": "Cache 速度最快但造价高，容量远小于普通内存 RAM。"
+      },
+      {
+        "id": "l2-m1-sc02",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-TYPE", "L2-K01-IP"],
+        "stem": "下列选项中，属于**合法 IPv4 地址**的是？",
+        "options": [
+          "A. 192.168.1.256",
+          "B. 255.255.0.1",
+          "C. 10.0.1.-5",
+          "D. 127.0.1"
+        ],
+        "answer": "B",
+        "explanation": "IPv4 地址由 4 段 0~255 的整数组成。A 出现 256，C 出现负数，D 只有 3 段。"
+      },
+      {
+        "id": "l2-m1-sc03",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-LAYER"],
+        "stem": "在互联网 TCP/IP 协议族中，通常用来在浏览器和网站服务器之间传输网页内容的应用层协议是？",
+        "options": ["A. HTTP / HTTPS", "B. SMTP", "C. IP", "D. UDP"],
+        "answer": "A",
+        "explanation": "HTTP/HTTPS 是超文本传输协议，用于浏览器访问网页。"
+      },
+      {
+        "id": "l2-m1-sc04",
+        "score": 2,
+        "kpIds": ["L2-K02-LANG"],
+        "stem": "关于程序设计语言的分类，下列说法正确的是？",
+        "options": [
+          "A. 机器语言可读性最好、最容易编写",
+          "B. 汇编语言属于高级语言",
+          "C. C++ 和 Python 都属于高级程序设计语言",
+          "D. 高级语言无需任何编译或解释就能由硬件直接运行"
+        ],
+        "answer": "C",
+        "explanation": "机器语言和汇编语言属于低级语言，C++ 和 Python 都属于高级语言。"
+      },
+      {
+        "id": "l2-m1-sc05",
+        "score": 2,
+        "kpIds": ["L2-K03-FLOW"],
+        "stem": "在绘制程序流程图时，以下哪种图形框用来表示**判断条件**（分出“是/否”两条分支）？",
+        "options": ["A. 矩形", "B. 平行四边形", "C. 菱形", "D. 圆角矩形"],
+        "answer": "C",
+        "explanation": "标准流程图中菱形代表判断框。"
+      },
+      {
+        "id": "l2-m1-sc06",
+        "score": 2,
+        "kpIds": ["L2-K04-ASCII"],
+        "stem": "已知大写字母 `'A'` 的 ASCII 码为 `65`，小写字母 `'a'` 的 ASCII 码为 `97`。那么表达式 `'d' - 'A'` 的结果是？",
+        "options": ["A. 32", "B. 35", "C. 29", "D. 3"],
+        "answer": "B",
+        "explanation": "'d' 的 ASCII 码为 97 + 3 = 100，100 - 65 = 35。"
+      },
+      {
+        "id": "l2-m1-sc07",
+        "score": 2,
+        "kpIds": ["L2-K04-ASCII"],
+        "stem": "执行以下代码后，屏幕上输出的字符是？\n```cpp\nchar c = 'M';\ncout << (char)(c - 'A' + 'a');\n```",
+        "options": ["A. m", "B. M", "C. 109", "D. 77"],
+        "answer": "A",
+        "explanation": "c - 'A' + 'a' 将大写字母 'M' 转换为对应的小写字母 'm'。"
+      },
+      {
+        "id": "l2-m1-sc08",
+        "score": 2,
+        "kpIds": ["L2-K05-EXPLICIT"],
+        "stem": "已知 `int a = 9, b = 4;`，执行 `cout << (double)(a / b) << \" \" << (double)a / b;` 的输出是？",
+        "options": ["A. 2.25 2.25", "B. 2 2.25", "C. 2 2", "D. 2.25 2"],
+        "answer": "B",
+        "explanation": "(double)(a / b) 先做整数除法得 2；(double)a / b 先将 a 转为 9.0 再除以 4 得 2.25。"
+      },
+      {
+        "id": "l2-m1-sc09",
+        "score": 2,
+        "kpIds": ["L2-K05-IMPLICIT"],
+        "stem": "执行 `int x = 3.98; int y = -3.98; cout << x + y;` 后，屏幕输出是？",
+        "options": ["A. 0", "B. 1", "C. -1", "D. -8"],
+        "answer": "A",
+        "explanation": "浮点数转整型向零截断，x = 3, y = -3，3 + (-3) = 0。"
+      },
+      {
+        "id": "l2-m1-sc10",
+        "score": 2,
+        "kpIds": ["L2-K06-NEST-IF"],
+        "stem": "执行下面代码后，屏幕上输出的是？\n```cpp\nint x = 12;\nif (x > 5) {\n    if (x % 4 == 0) cout << \"A\";\n    else cout << \"B\";\n} else {\n    cout << \"C\";\n}\n```",
+        "options": ["A. A", "B. B", "C. C", "D. AB"],
+        "answer": "A",
+        "explanation": "12 > 5 进入外层 if，12 % 4 == 0 成立输出 A。"
+      },
+      {
+        "id": "l2-m1-sc11",
+        "score": 2,
+        "kpIds": ["L2-K07-NEST-LOOP"],
+        "stem": "执行以下代码后，`cnt` 的输出值是？\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= i; j++) {\n        cnt += j;\n    }\n}\ncout << cnt;\n```",
+        "options": ["A. 10", "B. 15", "C. 20", "D. 25"],
+        "answer": "C",
+        "explanation": "i=1 加 1；i=2 加 1+2=3；i=3 加 1+2+3=6；i=4 加 1+2+3+4=10；总和 1+3+6+10 = 20。"
+      },
+      {
+        "id": "l2-m1-sc12",
+        "score": 2,
+        "kpIds": ["L2-K07-PATTERN"],
+        "stem": "在 $n \\times n$ 的字符矩阵中（行 `i`、列 `j` 均从 `1` 到 `n`），条件 `i == 1 || i == n || j == 1 || j == n` 画出的是？",
+        "options": ["A. 两条对角线", "B. 空心正方形的四条边框", "C. 十字形", "D. 实心三角形"],
+        "answer": "B",
+        "explanation": "第 1 行（顶边）、第 n 行（底边）、第 1 列（左边）、第 n 列（右边）合起来正是正方形的四条外边框。"
+      },
+      {
+        "id": "l2-m1-sc13",
+        "score": 2,
+        "kpIds": ["L2-K07-ENUM"],
+        "stem": "执行以下代码后，`ans` 的输出值是？\n```cpp\nint ans = 0;\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (i + j == 4) ans++;\n    }\n}\ncout << ans;\n```",
+        "options": ["A. 1", "B. 2", "C. 3", "D. 4"],
+        "answer": "C",
+        "explanation": "满足 i + j == 4 的数对有 (1,3)、(2,2)、(3,1)，共 3 组。"
+      },
+      {
+        "id": "l2-m1-sc14",
+        "score": 2,
+        "kpIds": ["L2-K08-ABS-SQRT", "L2-K08-MAX-MIN"],
+        "stem": "表达式 `max(abs(-15), (int)sqrt(144))` 的值是？",
+        "options": ["A. -15", "B. 12", "C. 15", "D. 144"],
+        "answer": "C",
+        "explanation": "abs(-15) = 15，sqrt(144) = 12，max(15, 12) = 15。"
+      },
+      {
+        "id": "l2-m1-sc15",
+        "score": 2,
+        "kpIds": ["L2-K08-RAND"],
+        "stem": "想使用 `rand()` 生成范围在 `[1, 100]`（含 1 和 100）之间的随机整数，正确表达式是？",
+        "options": [
+          "A. rand() % 100",
+          "B. rand() % 100 + 1",
+          "C. rand() % 99 + 1",
+          "D. rand() % 101"
+        ],
+        "answer": "B",
+        "explanation": "rand() % 100 得到 0~99，加 1 后范围恰好为 1~100。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l2-m1-tf01",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-TYPE"],
+        "stem": "广域网（WAN）的地理覆盖范围通常大于局域网（LAN）。",
+        "answer": true,
+        "explanation": "正确！覆盖范围从小到大为 LAN（局域网）< MAN（城域网）< WAN（广域网）。"
+      },
+      {
+        "id": "l2-m1-tf02",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-LAYER"],
+        "stem": "TCP 协议提供面向连接的可靠数据传输服务，常用于对数据准确性要求高的网页和文件传输。",
+        "answer": true,
+        "explanation": "正确！TCP 具备确认和重传机制，保证数据不丢不乱。"
+      },
+      {
+        "id": "l2-m1-tf03",
+        "score": 2,
+        "kpIds": ["L2-K02-LANG"],
+        "stem": "机器语言指令由 0 和 1 组成，因此在不同架构的 CPU 之间具有极强的通用可移植性。",
+        "answer": false,
+        "explanation": "错误！机器语言强依赖具体 CPU 指令集，换一种芯片架构就不能直接运行，可移植性最差；高级语言可移植性最好。"
+      },
+      {
+        "id": "l2-m1-tf04",
+        "score": 2,
+        "kpIds": ["L2-K03-FLOW"],
+        "stem": "在标准流程图中，输入和输出操作用平行四边形框表示，处理和计算操作用矩形框表示。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l2-m1-tf05",
+        "score": 2,
+        "kpIds": ["L2-K04-ASCII"],
+        "stem": "在 ASCII 编码中，空格字符 `' '` 的码值是 `32`，字符 `'0'` 的码值是 `48`。",
+        "answer": true,
+        "explanation": "正确！四个核心必背码：空格 32、'0' 48、'A' 65、'a' 97。"
+      },
+      {
+        "id": "l2-m1-tf06",
+        "score": 2,
+        "kpIds": ["L2-K05-EXPLICIT"],
+        "stem": "在 C++ 中，强制类型转换 `(int)5.9` 会把 `5.9` 自动四舍五入变成整数 `6`。",
+        "answer": false,
+        "explanation": "错误！强制转换为 int 是直接截断小数部分，(int)5.9 等于 5。"
+      },
+      {
+        "id": "l2-m1-tf07",
+        "score": 2,
+        "kpIds": ["L2-K06-NEST-IF"],
+        "stem": "在没有花括号的多层 `if` 嵌套语句中，`else` 的配对只看代码缩进对齐，与距离远近无关。",
+        "answer": false,
+        "explanation": "错误！C++ 编译器不看缩进，悬空 else 永远与上方距离最近的未配对 if 配对。"
+      },
+      {
+        "id": "l2-m1-tf08",
+        "score": 2,
+        "kpIds": ["L2-K07-NEST-LOOP"],
+        "stem": "在双层 `for` 循环中，外层循环执行 $m$ 次、内层循环每次执行 $n$ 次（无 `break`），则内层循环体总共执行 $m \\times n$ 次。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l2-m1-tf09",
+        "score": 2,
+        "kpIds": ["L2-K07-ENUM"],
+        "stem": "整数 `1` 只能被 1 和它自己整除，因此 `1` 是最小的素数。",
+        "answer": false,
+        "explanation": "错误！数学与信息学严格规定 1 既不是素数也不是合数，2 才是最小的素数。"
+      },
+      {
+        "id": "l2-m1-tf10",
+        "score": 2,
+        "kpIds": ["L2-K08-MAX-MIN"],
+        "stem": "引入 `<algorithm>` 头文件后，可以使用 `min(a, b)` 求出两个同类型变量 `a` 和 `b` 中较小的一个。",
+        "answer": true,
+        "explanation": "正确！"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l2-m1-code01",
+        "score": 25,
+        "kpIds": ["L2-K07-PATTERN", "L2-K07-NEST-LOOP", "L2-K06-NEST-IF"],
+        "title": "T1：齿轮逻辑谷的田字矩阵",
+        "description": "输入一个正奇数 $n$（$5 \\le n \\le 49$），请你构造一个 $n \\times n$ 的**田字矩阵**：\n- 最外圈四条边框（第 1 行、第 $n$ 行、第 1 列、第 $n$ 列）以及正中间的十字线（第 `(n+1)/2` 行和第 `(n+1)/2` 列）都输出半角星号 `*`；\n- 其余所有内部空心格子全部输出半角点号 `.`。\n\n**输入格式**：一行一个正奇数 $n$。\n**输出格式**：输出 $n$ 行，每行恰好 $n$ 个字符（行末无多余空格）。",
+        "constraintsHint": "6 大坐标公式直接秒杀！满足 i==1 || i==n || j==1 || j==n || i==mid || j==mid 输出 '*'，否则输出 '.'！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int mid = (n + 1) / 2;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "正奇数 n（5 <= n <= 49），mid = (n + 1) / 2",
+          "T": "输出 n×n 的田字矩阵（'*' 和 '.'）",
+          "A": "1..n 双层循环，判断 6 条线之一输出 '*'，其余输出 '.'",
+          "R": "测 n = 5，核验第 1/3/5 行全为 *****，第 2/4 行为 *.*.*"
+        },
+        "samples": [
+          { "input": "5", "output": "*****\n*.*.*\n*****\n*.*.*\n*****" }
+        ],
+        "hints": [
+          "提示 1：田字就是“四条外框”加上“正中间一横一竖”！",
+          "提示 2：条件可以合并写成一行：`if (i == 1 || i == n || j == 1 || j == n || i == mid || j == mid)`。"
+        ],
+        "selfCheckChecklist": [
+          "已通过 n = 5 样例，形状完全像汉字“田”",
+          "已测 n = 7 核验行列数均恰好为 7 且无多余空格"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：只画出了外框，漏画中间十字线或漏换行" },
+          { "points": 20, "label": "20 分：大部分正确，但中间行算成 n / 2（未加 1）导致图形偏移" },
+          { "points": 25, "label": "25 分：n = 5 与 n = 7 图形精准对称，满分！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3955 [GESP202403 二级] 小杨的日字矩阵",
+          "url": "https://www.luogu.com.cn/problem/B3955"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int mid = (n + 1) / 2;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (i == 1 || i == n || j == 1 || j == n || i == mid || j == mid) {\n                cout << '*';\n            } else {\n                cout << '.';\n            }\n        }\n        cout << endl;\n    }\n    return 0;\n}"
+      },
+      {
+        "id": "l2-m1-code02",
+        "score": 25,
+        "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP", "L2-K08-ABS-SQRT"],
+        "title": "T2：双素数之和拆解计数器",
+        "description": "著名的哥德巴赫猜想说：任意大于 2 的偶数都能写成两个素数之和！\n现在输入一个正偶数 $N$（$4 \\le N \\le 2000$），请你编写程序统计：一共有多少组**无序素数对** $(p, q)$ 满足：\n1. $p$ 和 $q$ 都是素数；\n2. $p \\le q$ 且 $p + q = N$。\n\n**输入格式**：一行一个正偶数 $N$。\n**输出格式**：输出一个整数，表示满足条件的素数对组数。",
+        "constraintsHint": "降维枚举 + 素数判定强强联合！外层只需枚举 p 从 2 到 N / 2（自然保证 p <= q），直接算出 q = N - p，再分别检查 p 和 q 是否都是素数！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int N = 0;\n    cin >> N;\n    int ans = 0;\n    for (int p = 2; p <= N / 2; p++) {\n        int q = N - p;\n        // 分别检查 p 和 q 是否都是素数\n        \n    }\n    cout << ans << endl;\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "偶数 N（4 <= N <= 2000）",
+          "T": "输出满足 p <= q 且 p+q = N 的素数对个数",
+          "A": "枚举 p=2..N/2，令 q=N-p；用两个内层循环（d*d<=p 与 d*d<=q）检查 p, q 均为素数则 ans++",
+          "R": "测 N=10（3+7, 5+5 → 2 组）；测 N=4（2+2 → 1 组！）"
+        },
+        "samples": [
+          { "input": "10", "output": "2" },
+          { "input": "4", "output": "1" }
+        ],
+        "hints": [
+          "提示 1：因为 p 从 2 枚举到 N / 2，所以 q = N - p 一定 >= p >= 2，连 x < 2 都天然不会踩到！",
+          "提示 2：千万记得 `d * d <= p` 和 `d * d <= q` 都要带等号，避免把 4 和 9 误当成素数！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 N = 10 → 2（3+7 和 5+5）和 N = 4 → 1（2+2）",
+          "已测试 N = 18 → 2（5+13 和 7+11，确认没有把 9+9 错算进去！）"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：会枚举 p 和 q，但素数判断逻辑有误" },
+          { "points": 20, "label": "20 分：基本正确，但枚举到 N 导致重复计数，或漏写 d*d<=p 等号把 9 算成素数" },
+          { "points": 25, "label": "25 分：所有样例与 18（防 9 误判）、4（2+2）边界均满分通过！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3840 [GESP202306 二级] 找素数",
+          "url": "https://www.luogu.com.cn/problem/B3840"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int N = 0;\n    cin >> N;\n    int ans = 0;\n    for (int p = 2; p <= N / 2; p++) {\n        int q = N - p;\n        bool okP = true, okQ = true;\n        for (int d = 2; d * d <= p; d++) {\n            if (p % d == 0) { okP = false; break; }\n        }\n        for (int d = 2; d * d <= q; d++) {\n            if (q % d == 0) { okQ = false; break; }\n        }\n        if (okP && okQ) ans++;\n    }\n    cout << ans << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

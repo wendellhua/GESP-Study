@@ -1,0 +1,70 @@
+{
+  "lessonId": "l5-08-bigint-add-sub",
+  "objectiveQuestions": [
+    {
+      "id": "l5-08-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K03-BIGINT-AS"],
+      "stem": "数组模拟高精度运算时，通常把数字字符串倒序存入数组（例如 `\"1234\"` 存为 `A[0]=4, A[1]=3, A[2]=2, A[3]=1`），最主要的原因是？",
+      "options": [
+        "A. 方便两个不同长度的大数天然个位对齐，且最高位进位时直接向数组末尾扩展",
+        "B. 为了节省一半内存空间",
+        "C. C++ 数组只能倒着存数字",
+        "D. 为了自动去除小数部分"
+      ],
+      "answer": "A",
+      "explanation": "倒序存储让个位永远对齐在下标 0，遇到最高位进位只需 C[lc++] = carry，无需整体右移数组！"
+    },
+    {
+      "id": "l5-08-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K03-BIGINT-AS"],
+      "stem": "在高精度减法去除高位多余前导零时，若写成 `while (C[lc - 1] == 0) lc--;`（漏写了 `lc > 1 &&`），当计算 `100 - 100` 时会发生什么？",
+      "options": [
+        "A. 依然正确输出 0",
+        "B. 会把唯一的 0 也删掉并越界，导致什么都不输出或程序崩溃",
+        "C. 输出 -0",
+        "D. 输出 100"
+      ],
+      "answer": "B",
+      "explanation": "必须写 while (lc > 1 && C[lc - 1] == 0) lc--; 保证结果为 0 时至少保留最后 1 位数字 0。"
+    },
+    {
+      "id": "l5-08-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K03-BIGINT-AS"],
+      "stem": "比较两个不含前导零的非负大整数字符串 `s1` 和 `s2` 的数值大小时，直接用 `s1 < s2`（字典序比较）就能 100% 得出正确数值大小关系。",
+      "answer": false,
+      "explanation": "错误！字典序下 \"9\" > \"100\"（因为 '9' > '1'），必须先比较字符串长度 s1.size() != s2.size()，长度相等时才能用 s1 < s2！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-08-code-1",
+      "tier": "required",
+      "title": "500 位超大数字高精度减法（含负数结果）",
+      "kpIds": ["L5-K03-BIGINT-AS"],
+      "description": "输入两个非负超大整数 $A$ 和 $B$（长度最高 500 位，不含多余前导零），请你用数组模拟高精度减法，输出 $A - B$ 的精确结果（如果 $A < B$，请先输出负号 `-` 再输出 $B - A$ 的数值！）。",
+      "constraintsHint": "先写 bool isLess(const string &a, const string &b)：长度不等比长度，长度相等比字典序！若 A < B 输出 '-' 并 swap(s1, s2)，保证后面始终是大数减小数！",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXL = 505;\nint A[MAXL], B[MAXL], C[MAXL];\n\nbool isLess(const string &a, const string &b) {\n    if (a.size() != b.size()) return a.size() < b.size();\n    return a < b;\n}\n\nint main() {\n    string s1, s2;\n    cin >> s1 >> s2;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个最长 500 位的非负整数串 s1, s2",
+        "T": "输出 s1 - s2 的精确值（含负号或 0）",
+        "A": "若 isLess(s1, s2) 输出 '-' 并 swap；倒序转数组；逐位相减借位；去前导零（保底 1 位）倒序输出",
+        "R": "测 1000 1 → 999；测 10 100 → -90；测 555 555 → 0"
+      },
+      "samples": [
+        { "input": "1000\n1", "output": "999" },
+        { "input": "10\n100", "output": "-90" }
+      ],
+      "hints": [
+        "提示 1：逐位减法核心：`int diff = A[i] - B[i] - borrow; if (diff < 0) { diff += 10; borrow = 1; } else borrow = 0; C[i] = diff;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1000 - 1 = 999、10 - 100 = -90、555 - 555 = 0",
+        "确认先比长度再比字典序"
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXL = 505;\nint A[MAXL], B[MAXL], C[MAXL];\n\nbool isLess(const string &a, const string &b) {\n    if (a.size() != b.size()) return a.size() < b.size();\n    return a < b;\n}\n\nint main() {\n    string s1, s2;\n    cin >> s1 >> s2;\n    if (isLess(s1, s2)) {\n        cout << '-';\n        swap(s1, s2);\n    }\n    int la = (int)s1.size(), lb = (int)s2.size();\n    for (int i = 0; i < la; i++) A[i] = s1[la - 1 - i] - '0';\n    for (int i = 0; i < lb; i++) B[i] = s2[lb - 1 - i] - '0';\n    int borrow = 0;\n    for (int i = 0; i < la; i++) {\n        int diff = A[i] - B[i] - borrow;\n        if (diff < 0) { diff += 10; borrow = 1; }\n        else borrow = 0;\n        C[i] = diff;\n    }\n    int lc = la;\n    while (lc > 1 && C[lc - 1] == 0) lc--;\n    for (int i = lc - 1; i >= 0; i--) cout << C[i];\n    cout << endl;\n    return 0;\n}"
+    }
+  ]
+}

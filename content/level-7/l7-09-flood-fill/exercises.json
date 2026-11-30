@@ -1,0 +1,111 @@
+{
+  "lessonId": "l7-09-flood-fill",
+  "objectiveQuestions": [
+    {
+      "id": "l7-09-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "上下左右相连的陆地中，计数器何时增加？",
+      "options": [
+        "A. 每个陆地格都加",
+        "B. 每发现一座新的未染色岛加一",
+        "C. 每行结束加一",
+        "D. 永不增加"
+      ],
+      "answer": "B",
+      "explanation": "一座岛只在首次发现时计数。"
+    },
+    {
+      "id": "l7-09-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "标准四方向泛洪不包含哪个方向？",
+      "options": [
+        "A. 上",
+        "B. 下",
+        "C. 左",
+        "D. 对角线"
+      ],
+      "answer": "D",
+      "explanation": "除非题目写明八连通，否则对角线不算。"
+    },
+    {
+      "id": "l7-09-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "染色后的陆地可以再次作为新岛屿的起点。",
+      "answer": false,
+      "explanation": "已经染色的格子必须跳过。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4 5\\n11000\\n11000\\n00100\\n00011",
+          "output": "3"
+        }
+      ],
+      "hints": [
+        "提示：左上、中间和右下是三座岛。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 3",
+        "全是 0 时输出 0"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-09-code-1",
+      "title": "卫星照片上的岛屿数",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "description": "输入 n、m 和只含 0、1 的网格。上下左右相连的 1 属于同一座岛，输出岛屿数。",
+      "constraintsHint": "发现新的 1 后立即四方向染色。",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "0/1 卫星图",
+        "T": "岛屿数量",
+        "A": "泛洪染色",
+        "R": "样例输出 3"
+      },
+      "sample": {
+        "input": "4 5\\n11000\\n11000\\n00100\\n00011",
+        "output": "3"
+      },
+      "checks": [
+        "样例输出 3",
+        "全是 0 时输出 0"
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring g[105];\nint n = 0, m = 0;\nint dr[4] = {-1, 1, 0, 0};\nint dc[4] = {0, 0, -1, 1};\n\nvoid paint(int r, int c) {\n    if (r < 0 || r >= n || c < 0 || c >= m || g[r][c] != '1') return;\n    g[r][c] = '0';\n    for (int d = 0; d < 4; d++) paint(r + dr[d], c + dc[d]);\n}\n\nint main() {\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    int islands = 0;\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) if (g[i][j] == '1') {\n        islands++;\n        paint(i, j);\n    }\n    cout << islands << endl;\n    return 0;\n}",
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "连通块：P1596 湖计数",
+        "url": "https://www.luogu.com.cn/problem/P1596"
+      }
+    }
+  ]
+}

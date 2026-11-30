@@ -1,0 +1,111 @@
+{
+  "lessonId": "l7-12-hash-stl",
+  "objectiveQuestions": [
+    {
+      "id": "l7-12-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "apple 插入两次后，count[apple] 是？",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 3"
+      ],
+      "answer": "C",
+      "explanation": "每次插入执行加一。"
+    },
+    {
+      "id": "l7-12-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "unordered_map 的遍历顺序是？",
+      "options": [
+        "A. 插入顺序",
+        "B. 字典序",
+        "C. 不保证固定顺序",
+        "D. 数值从小到大"
+      ],
+      "answer": "C",
+      "explanation": "哈希容器不提供有序遍历。"
+    },
+    {
+      "id": "l7-12-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "访问一个不存在的键时，operator[] 会把它插入并设成类型默认值。",
+      "answer": true,
+      "explanation": "int 的默认值是 0。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3\\napple banana apple\\napple",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：不存在的查询词应输出 0。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 2",
+        "查询 pear 输出 0"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-12-code-1",
+      "title": "星图单词计数器",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "description": "输入 n 个单词和查询词，输出查询词出现次数。",
+      "constraintsHint": "使用 unordered_map<string,int>。",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "单词列表",
+        "T": "查询词次数",
+        "A": "哈希计数",
+        "R": "样例输出 2"
+      },
+      "sample": {
+        "input": "3\\napple banana apple\\napple",
+        "output": "2"
+      },
+      "checks": [
+        "样例输出 2",
+        "查询 pear 输出 0"
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    unordered_map<string, int> count;\n    for (int i = 0; i < n; i++) {\n        string word;\n        cin >> word;\n        count[word]++;\n    }\n    string query;\n    cin >> query;\n    cout << count[query] << endl;\n    return 0;\n}",
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "哈希计数对照：P1102 A-B 数对",
+        "url": "https://www.luogu.com.cn/problem/P1102"
+      }
+    }
+  ]
+}

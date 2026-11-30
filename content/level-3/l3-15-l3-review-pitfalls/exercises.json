@@ -1,0 +1,91 @@
+{
+  "lessonId": "l3-15-l3-review-pitfalls",
+  "objectiveQuestions": [
+    {
+      "id": "l3-15-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K01-ENCODE", "L3-K03-BITWISE"],
+      "stem": "在 8 位补码和 32 位位运算中，下列哪一项结论是**错误**的？",
+      "options": [
+        "A. 8 位补码的最小负数是 -128",
+        "B. 任意整数 a 满足 a ^ a == 0",
+        "C. 表达式 ~4 的结果等于 -5",
+        "D. 在 C++ 中，表达式 x & 1 == 0 等价于 (x & 1) == 0"
+      ],
+      "answer": "D",
+      "explanation": "位运算 & 的优先级低于 ==，所以 x & 1 == 0 实际等价于 x & (1 == 0) 即 x & 0，永远为 0！必须加括号！"
+    },
+    {
+      "id": "l3-15-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K02-BASE"],
+      "stem": "十六进制数 `(2B)_{16}` 转换为二进制和十进制分别是？",
+      "options": [
+        "A. (101011)_2 和 43",
+        "B. (101101)_2 和 45",
+        "C. (111011)_2 和 59",
+        "D. (101010)_2 和 42"
+      ],
+      "answer": "A",
+      "explanation": "2=(0010)_2, B=11=(1011)_2，拼起来是 101011；十进制 2×16 + 11 = 43。"
+    },
+    {
+      "id": "l3-15-q3",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "对于 `string s = \"GESP2026\";`，`s.substr(4, 2)` 的结果是？",
+      "options": ["A. \"20\"", "B. \"202\"", "C. \"P2\"", "D. \"02\""],
+      "answer": "A",
+      "explanation": "下标 4 是字符 '2'，连续截取长度 2 个字符，得到 \"20\"。"
+    },
+    {
+      "id": "l3-15-q4",
+      "type": "trueFalse",
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "按照 CCF GESP C++11 三级标准，应使用编译期常量定义定长一维数组，不应使用变长数组 `int a[n];`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l3-15-q5",
+      "type": "trueFalse",
+      "kpIds": ["L3-K04-DESC"],
+      "stem": "一个合法的算法可以有 0 个输入，但不能有 0 个输出。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-15-code-1",
+      "tier": "required",
+      "title": "限时热身：进制转换小能手（十进制转十六进制大写）",
+      "kpIds": ["L3-K02-BASE", "L3-K06-STR-BASIC"],
+      "description": "输入一个非负整数 $n$（$0 \\le n \\le 10^9$），请你用短除法将它转换为**十六进制大写字符串**并输出（如输入 `42` 输出 `2A`，输入 `0` 输出 `0`）。",
+      "constraintsHint": "准备映射表 string hexChars = \"0123456789ABCDEF\"; 每次把 hexChars[n % 16] 拼进答案字符串，最后把字符串倒序输出！别忘了特判 n == 0！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    string hexChars = \"0123456789ABCDEF\";\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "非负整数 n（0 <= n <= 10^9）",
+        "T": "输出对应的十六进制大写字符串",
+        "A": "特判 n==0 输出 0；否则 while (n > 0) 不断取 hexChars[n % 16] 拼入 rev，再倒序输出",
+        "R": "测 42 → 2A、255 → FF、0 → 0"
+      },
+      "samples": [
+        { "input": "42", "output": "2A" },
+        { "input": "255", "output": "FF" }
+      ],
+      "hints": [
+        "提示 1：也可以把新算出的字符拼在字符串最前面：`ans = hexChars[n % 16] + ans;`，这样循环结束直接输出 `ans` 省去倒序步骤！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 42 → 2A、255 → FF 和边界 0 → 0"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题套刷：洛谷 B3868 进制判断 & B4038 平衡序列",
+        "url": "https://www.luogu.com.cn/problem/B3868"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    if (n == 0) {\n        cout << \"0\" << endl;\n        return 0;\n    }\n    string hexChars = \"0123456789ABCDEF\";\n    string ans = \"\";\n    while (n > 0) {\n        ans = hexChars[n % 16] + ans;\n        n /= 16;\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    }
+  ]
+}

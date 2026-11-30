@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-11-mst-prim",
+  "objectiveQuestions": [
+    {
+      "id": "l8-11-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "Prim 的基本动作是？",
+      "options": [
+        "A. 每次扩展一个最近的新点",
+        "B. 每次随机删边",
+        "C. 只排序点编号",
+        "D. 枚举所有排列"
+      ],
+      "answer": "A",
+      "explanation": "它维护当前连通块。"
+    },
+    {
+      "id": "l8-11-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "同一连通样例，Prim 的总权是？",
+      "options": [
+        "A. 10",
+        "B. 13",
+        "C. 3",
+        "D. 1"
+      ],
+      "answer": "C",
+      "explanation": "与 Kruskal 的最优值一致。"
+    },
+    {
+      "id": "l8-11-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "Prim 可以从任意起点开始，连通图的最小总权不变。",
+      "answer": true,
+      "explanation": "起点改变扩张顺序，不改变最优权。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+          "output": "3"
+        }
+      ],
+      "hints": [
+        "提示：起点代价先记 0。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 3",
+        "不连通输出 NO"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-11-code-1",
+      "title": "从一号岛扩张电缆",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "description": "用 Prim 求无向图最小生成树权值，不连通输出 NO。",
+      "constraintsHint": "使用邻接矩阵和 O(n^2) 扩张。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "带权图",
+        "T": "最小连接权",
+        "A": "Prim",
+        "R": "输出 3"
+      },
+      "sample": {
+        "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+        "output": "3"
+      },
+      "checks": [
+        "样例输出 3",
+        "不连通输出 NO"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main(){int n,m;cin>>n>>m;const long long INF=1000000000000000000LL;long long weight[105][105],dist[105];bool used[105]={};for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)weight[i][j]=INF;for(int i=0;i<m;i++){int u,v,w;cin>>u>>v>>w;weight[u][v]=weight[v][u]=min(weight[u][v],(long long)w);}for(int i=1;i<=n;i++)dist[i]=INF;dist[1]=0;long long answer=0;for(int iter=0;iter<n;iter++){int u=-1;for(int i=1;i<=n;i++)if(!used[i]&&(u==-1||dist[i]<dist[u]))u=i;if(dist[u]==INF){cout<<\"NO\\n\";return 0;}used[u]=true;answer+=dist[u];for(int v=1;v<=n;v++)if(!used[v]&&weight[u][v]<dist[v])dist[v]=weight[u][v];}cout<<answer<<endl;return 0;}"
+    }
+  ]
+}

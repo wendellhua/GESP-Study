@@ -1,0 +1,88 @@
+{
+  "lessonId": "l2-01-memory-and-languages",
+  "objectiveQuestions": [
+    {
+      "id": "l2-01-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K01-MEM"],
+      "stem": "关于电脑中的高速缓冲存储器（Cache）、内存（RAM）和硬盘，按**数据读取速度从快到慢**排列正确的是？",
+      "options": [
+        "A. 硬盘 > RAM > Cache",
+        "B. Cache > RAM > 硬盘",
+        "C. RAM > Cache > 硬盘",
+        "D. Cache > 硬盘 > RAM"
+      ],
+      "answer": "B",
+      "explanation": "存储速度金字塔从快到慢依次为：寄存器 > Cache（高速缓冲存储器） > RAM（内存） > 硬盘（外存）。"
+    },
+    {
+      "id": "l2-01-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K01-MEM"],
+      "stem": "电脑主板上的开机启动程序（BIOS）即使拔掉电源也不会丢失，且平时只允许读取不能随意改写，它通常存放在哪种存储器里？",
+      "options": ["A. RAM", "B. ROM", "C. Cache", "D. 键盘缓冲区"],
+      "answer": "B",
+      "explanation": "ROM（Read-Only Memory，只读存储器）断电后数据不丢失且一般只读，专门用于存放开机引导等固化程序。"
+    },
+    {
+      "id": "l2-01-q3",
+      "type": "singleChoice",
+      "kpIds": ["L2-K02-LANG"],
+      "stem": "下列程序设计语言中，CPU 硬件**不需要任何翻译**就能直接识别并执行的是？",
+      "options": ["A. C++ 语言", "B. Python 语言", "C. 汇编语言", "D. 机器语言"],
+      "answer": "D",
+      "explanation": "机器语言全部由二进制 0 和 1 构成，是 CPU 唯一能直接识别执行的底层指令语言。"
+    },
+    {
+      "id": "l2-01-q4",
+      "type": "trueFalse",
+      "kpIds": ["L2-K01-MEM"],
+      "stem": "高速缓冲存储器（Cache）的存取速度比普通内存（RAM）更快，通常它的存储容量也比内存更大。",
+      "answer": false,
+      "explanation": "错误！Cache 速度确实比 RAM 快，但造价高昂、集成在 CPU 内部或附近，因此容量远小于内存 RAM。"
+    },
+    {
+      "id": "l2-01-q5",
+      "type": "trueFalse",
+      "kpIds": ["L2-K02-LANG"],
+      "stem": "C++ 和 Python 都属于高级程序设计语言，比汇编语言更容易被人类阅读和编写。",
+      "answer": true,
+      "explanation": "正确！高级语言屏蔽了底层硬件细节，可读性和可移植性都远高于汇编语言和机器语言。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-01-code-1",
+      "tier": "required",
+      "title": "能量倍增安全阀（防溢出乘积）",
+      "kpIds": ["L2-K01-MEM", "L2-K02-LANG"],
+      "description": "齿轮逻辑谷的动力炉需要依次乘入 $n$ 个正整数放大系数 $a_1, a_2, \\dots, a_n$（$1 \\le n \\le 50$，$1 \\le a_i \\le 100$）。\n如果最终所有数的乘积不超过 $1000000$（一百万），请直接输出这个乘积；只要在相乘过程中乘积**超过 $1000000$**，请输出 `>1000000`。",
+      "constraintsHint": "千万不要把 50 个数全部乘完再判断是否超过 1000000！那样连 long long 都会爆炸溢出！每乘一个就立刻检查是否 > 1000000！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    long long prod = 1;\n    bool tooBig = false;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个正整数（n<=50, 每个最高 100），上限阈值 1000000",
+        "T": "乘积 <= 1000000 输出准确乘积，否则输出 >1000000",
+        "A": "初始 prod = 1；每读一个 x，在未超限时执行 prod *= x，若 prod > 1000000 标记 tooBig = true",
+        "R": "测 2 / 1000 1000 → 1000000（恰好等于不超限！）；测 3 / 1000 1000 2 → >1000000"
+      },
+      "samples": [
+        { "input": "2\n1000 1000", "output": "1000000" },
+        { "input": "3\n1000 1000 2", "output": ">1000000" }
+      ],
+      "hints": [
+        "提示 1：乘法累积器初值必须是 `1`（如果写成 0，乘任何数都永远是 0！）。",
+        "提示 2：一旦 `prod > 1000000` 就把 `tooBig = true;` 锁死，后面不再执行乘法，彻底杜绝溢出！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1000×1000 = 1000000（边界不超限）",
+        "已测试输入 20 个 100，确认正确输出 >1000000 而不会溢出成负数"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3954 [GESP202403 二级] 乘法问题",
+        "url": "https://www.luogu.com.cn/problem/B3954"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    long long prod = 1;\n    bool tooBig = false;\n    for (int i = 1; i <= n; i++) {\n        long long x = 0;\n        cin >> x;\n        if (!tooBig) {\n            prod *= x;\n            if (prod > 1000000) {\n                tooBig = true;\n            }\n        }\n    }\n    if (tooBig) cout << \">1000000\" << endl;\n    else cout << prod << endl;\n    return 0;\n}"
+    }
+  ]
+}

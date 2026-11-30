@@ -1,0 +1,69 @@
+{
+  "lessonId": "l5-17-greedy-classic",
+  "objectiveQuestions": [
+    {
+      "id": "l5-17-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "在一间礼堂内安排尽可能多的互不重叠活动（每个活动有开始时间 $s_i$ 和结束时间 $e_i$），正确的贪心排序依据是？",
+      "options": [
+        "A. 按开始时间 s_i 升序",
+        "B. 按结束时间 e_i 升序",
+        "C. 按活动时长 e_i - s_i 升序",
+        "D. 按活动时长 e_i - s_i 降序"
+      ],
+      "answer": "B",
+      "explanation": "按结束时间最早排序可以给后续活动留下最大剩余时间，保证选出最多互不冲突活动。"
+    },
+    {
+      "id": "l5-17-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "4 位同学排一队接水，接水耗时分别为 `5, 2, 8, 3` 分钟。按最优贪心顺序排队，这 4 位同学的**最小总等待时间**（不含自己接水时间）是？",
+      "options": ["A. 12 分钟", "B. 17 分钟", "C. 19 分钟", "D. 25 分钟"],
+      "answer": "B",
+      "explanation": "升序排为 2, 3, 5, 8：第 1 人等 0，第 2 人等 2，第 3 人等 2+3=5，第 4 人等 2+3+5=10，总等待 0+2+5+10 = 17 分钟！"
+    },
+    {
+      "id": "l5-17-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "在二进制非负整数的按位与最大值问题中，因为 $2^k > 2^{k-1} + 2^{k-2} + \\dots + 2^0$，所以从高位到低位贪心，只要某高位能取 `1` 就优先取 `1` 一定是全局最优的。",
+      "answer": true,
+      "explanation": "正确！这正是 2023 年 12 月五级真题《烹饪问题》(B3930) 的按位贪心证明核心。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-17-code-1",
+      "tier": "required",
+      "title": "排队接水：最小总等待时间计算",
+      "kpIds": ["L5-K08-GREEDY"],
+      "description": "有 $n$ 名同学（$1 \\le n \\le 10^5$）在一台饮水机前排队接水，第 $i$ 位同学接水需要 $t_i$ 秒（$1 \\le t_i \\le 10^4$）。\n请你安排最优排队顺序，使所有人的**总等待时间（不含自己接水耗时）**之和最小，输出这个最小总等待时间（注意结果可能超过 `int`，请用 `long long`！）",
+      "constraintsHint": "将 t[0..n-1] 升序排列后，第 i 个人接水时后面有 (n - 1 - i) 个人在等他！总等待时间就是累加 `t[i] * (n - 1 - i)`！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long t[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 名同学的接水耗时（n <= 10^5）",
+        "T": "输出最小总等待时间（long long）",
+        "A": "sort(t, t + n); 累加 ans += t[i] * (n - 1 - i);",
+        "R": "测 4 / 5 2 8 3 → 排序 2 3 5 8 → 2*3 + 3*2 + 5*1 + 8*0 = 17"
+      },
+      "samples": [
+        { "input": "4\n5 2 8 3", "output": "17" }
+      ],
+      "hints": [
+        "提示 1：也可以维护前缀耗时 `long long curWait = 0;`，每轮 `total += curWait; curWait += t[i];`，同样直观！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 / 5 2 8 3 → 17",
+        "使用 long long 防止 10^5 级累加溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题挑战：洛谷 B3930 [GESP202312 五级] 烹饪问题",
+        "url": "https://www.luogu.com.cn/problem/B3930"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long t[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> t[i];\n    sort(t, t + n);\n    long long total = 0, curWait = 0;\n    for (int i = 0; i < n; i++) {\n        total += curWait;\n        curWait += t[i];\n    }\n    cout << total << endl;\n    return 0;\n}"
+    }
+  ]
+}

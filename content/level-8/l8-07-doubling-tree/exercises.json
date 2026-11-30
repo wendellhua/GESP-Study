@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-07-doubling-tree",
+  "objectiveQuestions": [
+    {
+      "id": "l8-07-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "链 1—2—3—4—5 中，5 的第 3 个祖先是？",
+      "options": [
+        "A. 4",
+        "B. 3",
+        "C. 2",
+        "D. 1"
+      ],
+      "answer": "C",
+      "explanation": "5→4→3→2。"
+    },
+    {
+      "id": "l8-07-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "up[j][x] 表示什么？",
+      "options": [
+        "A. x 的第 2^j 个祖先",
+        "B. x 的儿子",
+        "C. x 的值加 j",
+        "D. 随机节点"
+      ],
+      "answer": "A",
+      "explanation": "这是倍增表的定义。"
+    },
+    {
+      "id": "l8-07-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "连续沿父指针跳 k 次与倍增结果相同，但复杂度更高。",
+      "answer": true,
+      "explanation": "倍增把复杂度降到对数。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "5 5 3",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：手工跳三步核对。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 2",
+        "k=1 时输出父亲"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-07-code-1",
+      "title": "家族链上的第 k 祖",
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "description": "节点 1 到 n 连成父亲为 i-1 的链。输入 n x k，输出 x 的第 k 个祖先。",
+      "constraintsHint": "用 up[j][i] 预处理，不要只写 k 次除法。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "链和查询",
+        "T": "第 k 祖",
+        "A": "二进制跳跃",
+        "R": "输出 2"
+      },
+      "sample": {
+        "input": "5 5 3",
+        "output": "2"
+      },
+      "checks": [
+        "样例输出 2",
+        "k=1 时输出父亲"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, x = 0, k = 0;\n    cin >> n >> x >> k;\n    int up[20][1005] = {};\n    for (int i = 1; i <= n; i++) up[0][i] = i - 1;\n    for (int j = 1; j < 20; j++) for (int i = 1; i <= n; i++) up[j][i] = up[j - 1][up[j - 1][i]];\n    for (int j = 0; j < 20; j++) if ((k >> j) & 1) x = up[j][x];\n    cout << x << endl;\n    return 0;\n}"
+    }
+  ]
+}

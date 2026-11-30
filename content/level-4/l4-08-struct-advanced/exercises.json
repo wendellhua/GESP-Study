@@ -1,0 +1,77 @@
+{
+  "lessonId": "l4-08-struct-advanced",
+  "objectiveQuestions": [
+    {
+      "id": "l4-08-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K03-STRUCT", "L4-K01-PTR"],
+      "stem": "已知 `struct Node { int val; }; Node a = {10}; Node *p = &a;`，下列哪一种写法**无法**正确访问 `a` 的成员 `val`？",
+      "options": ["A. a.val", "B. p->val", "C. (*p).val", "D. p.val"],
+      "answer": "D",
+      "explanation": "p 是指针变量而不是普通结构体变量，必须用 p->val 或 (*p).val，直接写 p.val 会编译报错。"
+    },
+    {
+      "id": "l4-08-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K03-STRUCT", "L4-K04-FUNC-PASS"],
+      "stem": "定义函数 `void printStu(const Student &s)` 时，参数里同时加上 `const` 和 `&` 的最佳理由是？",
+      "options": [
+        "A. 允许函数内部随意修改外部实参",
+        "B. 既避免拷贝大型结构体的开销，又防止函数内部误修改原数据",
+        "C. 为了让程序变慢以便调试",
+        "D. C++ 语法强制要求结构体传参必须带 const"
+      ],
+      "answer": "B",
+      "explanation": "const 引用传参兼顾了高性能（零拷贝）和安全性（只读保护）。"
+    },
+    {
+      "id": "l4-08-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K03-STRUCT"],
+      "stem": "在 C++ 中，一个结构体的成员变量可以是另一个已经定义好的结构体类型（结构体嵌套结构体）。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-08-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K03-STRUCT", "L4-K01-PTR"],
+      "stem": "通过结构体指针 `p` 访问其指向的结构体成员 `hp`，使用 2 个字符组成的箭头运算符：`p____hp`",
+      "answer": "->",
+      "explanation": "结构体指针成员访问运算符是减号加大于号组成的 ->。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-08-code-1",
+      "tier": "required",
+      "title": "嵌套结构体：计算矩形中心点与面积",
+      "kpIds": ["L4-K03-STRUCT", "L4-K04-FUNC-PASS"],
+      "description": "请定义平面点结构体 `struct Point { int x, y; };`，再嵌套定义矩形结构体 `struct Rect { Point topLeft; Point bottomRight; };`。\n编写只读函数 `int getArea(const Rect &r)`（计算矩形面积）以及指针函数 `void moveRect(Rect *p, int dx, int dy)`（将矩形两个顶点同时平移 `dx, dy`）。\n输入初始左上角 $(x_1, y_1)$、右下角 $(x_2, y_2)$（$x_1 < x_2, y_1 < y_2$）和平移量 $(dx, dy)$，先输出面积，再输出平移后新的左上角和右下角坐标。",
+      "constraintsHint": "完美融合嵌套结构体、const 引用传参和结构体指针 -> 修改！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nstruct Point { int x, y; };\nstruct Rect { Point tl; Point br; };\n\nint getArea(const Rect &r) {\n    // 补全面积计算\n}\n\nvoid moveRect(Rect *p, int dx, int dy) {\n    // 用箭头 -> 平移顶点\n}\n\nint main() {\n    Rect rect;\n    int dx = 0, dy = 0;\n    cin >> rect.tl.x >> rect.tl.y >> rect.br.x >> rect.br.y >> dx >> dy;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "嵌套结构体 Rect 含两个顶点 tl, br，以及平移量 dx, dy",
+        "T": "第 1 行输出面积，第 2 行输出平移后 4 个坐标值",
+        "A": "getArea 返回 (r.br.x - r.tl.x) * (r.br.y - r.tl.y)；moveRect 用 p->tl.x += dx 等平移",
+        "R": "测 1 2 5 6 10 -1 → 面积 16，新坐标 11 1 15 5"
+      },
+      "samples": [
+        { "input": "1 2 5 6 10 -1", "output": "16\n11 1 15 5" }
+      ],
+      "hints": [
+        "提示 1：通过指针 `p` 修改嵌套点坐标：`p->tl.x += dx; p->tl.y += dy;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 2 5 6 10 -1 → 16 和 11 1 15 5",
+        "同时用到了 const Rect &r 与 Rect *p 箭头访问"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题挑战：洛谷 B3851 [GESP202306 四级] 图像压缩",
+        "url": "https://www.luogu.com.cn/problem/B3851"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nstruct Point { int x, y; };\nstruct Rect { Point tl; Point br; };\n\nint getArea(const Rect &r) {\n    return (r.br.x - r.tl.x) * (r.br.y - r.tl.y);\n}\n\nvoid moveRect(Rect *p, int dx, int dy) {\n    p->tl.x += dx;\n    p->tl.y += dy;\n    p->br.x += dx;\n    p->br.y += dy;\n}\n\nint main() {\n    Rect rect;\n    int dx = 0, dy = 0;\n    cin >> rect.tl.x >> rect.tl.y >> rect.br.x >> rect.br.y >> dx >> dy;\n    cout << getArea(rect) << endl;\n    moveRect(&rect, dx, dy);\n    cout << rect.tl.x << \" \" << rect.tl.y << \" \" << rect.br.x << \" \" << rect.br.y << endl;\n    return 0;\n}"
+    }
+  ]
+}

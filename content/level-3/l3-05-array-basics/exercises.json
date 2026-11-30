@@ -1,0 +1,87 @@
+{
+  "lessonId": "l3-05-array-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l3-05-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "定义了一维数组 `int a[6] = {10, 20, 30};`，请问 `a[2]` 和 `a[5]` 的值分别是？",
+      "options": ["A. 20 和 0", "B. 30 和 0", "C. 30 和 30", "D. 20 和 30"],
+      "answer": "B",
+      "explanation": "下标从 0 开始：a[0]=10, a[1]=20, a[2]=30，后面未显式赋值的 a[3], a[4], a[5] 自动初始化为 0。"
+    },
+    {
+      "id": "l3-05-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "按照标准 C++11 规范（CCF GESP 三级不含变长数组），已知题目输入规模 $N \\le 1000$，下列数组定义最规范安全的是？",
+      "options": [
+        "A. int n; cin >> n; int a[n];",
+        "B. const int MAXN = 1005; int a[MAXN];",
+        "C. int a[999];",
+        "D. int a[];"
+      ],
+      "answer": "B",
+      "explanation": "A 是非标准变长数组 VLA；C 容量 999 装不下 1000 个元素；D 未指定大小也未初始化编译报错；B 用编译期常量且多留余量最规范。"
+    },
+    {
+      "id": "l3-05-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "对于定义 `int arr[10];`，程序访问 `arr[10]` 会造成数组下标越界。",
+      "answer": true,
+      "explanation": "正确！长度为 10 的数组合法下标范围是 0 ~ 9，arr[10] 已经超出了数组末尾。"
+    },
+    {
+      "id": "l3-05-q4",
+      "type": "trueFalse",
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "写 `int a[5] = {1};` 可以把数组 `a` 里的全部 5 个元素一次性都初始化成 `1`。",
+      "answer": false,
+      "explanation": "错误！这只会让 a[0] = 1，其余 a[1]~a[4] 全部被补 0。要全置 1 需要用循环。"
+    },
+    {
+      "id": "l3-05-q5",
+      "type": "fillBlank",
+      "kpIds": ["L3-K05-ARR-BASIC"],
+      "stem": "在 C++ 中，长度为 8 的一维数组 `int score[8];` 的最后一个合法元素的下标是 `____`（填写整数）",
+      "answer": "7",
+      "explanation": "下标从 0 开始，8 个元素依次为 0, 1, 2, 3, 4, 5, 6, 7。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-05-code-1",
+      "tier": "required",
+      "title": "高于平均分的小舰长人数",
+      "kpIds": ["L3-K05-ARR-BASIC", "L3-K05-ARR-APP"],
+      "description": "输入班级人数 $n$（$1 \\le n \\le 1000$），再输入 $n$ 个整数成绩（$0 \\sim 100$）。\n请你先用一维数组把这 $n$ 个成绩全部存下来，算出全班总分和平均分，再统计并输出一共有多少名同学的成绩**严格大于全班平均分**！",
+      "constraintsHint": "巧避小数误差！判断 score[i] > (double)sum / n 可以等价写成全整数乘法 `score[i] * n > sum`（零精度误差！）。数组请用 const int MAXN = 1005 定长声明！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint score[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个整数成绩（n <= 1000）",
+        "T": "输出严格大于平均分的人数",
+        "A": "第 1 遍循环读入数组并累加 sum；第 2 遍循环统计满足 score[i] * n > sum 的个数",
+        "R": "测 4 / 60 80 90 100（平均 82.5，高于平均分的是 90 和 100 → 2 人）；测 3 / 80 80 80 → 0 人"
+      },
+      "samples": [
+        { "input": "4\n60 80 90 100", "output": "2" },
+        { "input": "3\n80 80 80", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：为什么这题非用数组不可？因为读第 1 个人的成绩时还不知道全班平均分是多少，必须先全部存进数组！",
+        "提示 2：用 `score[i] * n > sum` 判断严格大于平均分，比浮点除法更稳妥！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 / 60 80 90 100 → 2 和全相等样例 3 / 80 80 80 → 0",
+        "未使用变长数组 int score[n]"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3867 [GESP202309 三级] 小杨的储蓄",
+        "url": "https://www.luogu.com.cn/problem/B3867"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint score[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> score[i];\n        sum += score[i];\n    }\n    int cnt = 0;\n    for (int i = 0; i < n; i++) {\n        if (score[i] * n > sum) cnt++;\n    }\n    cout << cnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

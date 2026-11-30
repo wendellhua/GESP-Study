@@ -1,0 +1,455 @@
+{
+  "examId": "l8-mock-02",
+  "level": 8,
+  "title": "GESP C++ 八级全真模拟卷（第二套）",
+  "subtitle": "题干、答案和编程样例均按知识块单独设计。跨级报考为 90 分；七级 80 分、八级 60 分是 CSP 免一轮的另一条规则。",
+  "durationMinutes": 180,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l8-m2-sc01",
+        "score": 2,
+        "kpIds": [
+          "L8-K01-COUNT"
+        ],
+        "stem": "3 种主食加 4 种饮料，各选一种有几种？",
+        "options": [
+          "A. 7",
+          "B. 12",
+          "C. 34",
+          "D. 1"
+        ],
+        "answer": "B",
+        "explanation": "3×4=12。"
+      },
+      {
+        "id": "l8-m2-sc02",
+        "score": 2,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "stem": "1+2+4+8+16 等于？",
+        "options": [
+          "A. 30",
+          "B. 32",
+          "C. 31",
+          "D. 16"
+        ],
+        "answer": "C",
+        "explanation": "2^5-1。"
+      },
+      {
+        "id": "l8-m2-sc03",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "方程解中 y 等于？",
+        "options": [
+          "A. 2",
+          "B. 3",
+          "C. 5",
+          "D. 8"
+        ],
+        "answer": "A",
+        "explanation": "x=3 代回得 y=2。"
+      },
+      {
+        "id": "l8-m2-sc04",
+        "score": 2,
+        "kpIds": [
+          "L8-K03-PASCAL"
+        ],
+        "stem": "C(5,0) 等于？",
+        "options": [
+          "A. 0",
+          "B. 5",
+          "C. 10",
+          "D. 1"
+        ],
+        "answer": "D",
+        "explanation": "不选也是一种。"
+      },
+      {
+        "id": "l8-m2-sc05",
+        "score": 2,
+        "kpIds": [
+          "L8-K02-PERM"
+        ],
+        "stem": "从 3 人中选 2 人且不计顺序，有几种？",
+        "options": [
+          "A. 6",
+          "B. 3",
+          "C. 9",
+          "D. 1"
+        ],
+        "answer": "B",
+        "explanation": "C(3,2)=3。"
+      },
+      {
+        "id": "l8-m2-sc06",
+        "score": 2,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "stem": "快速幂每次对底数做什么？",
+        "options": [
+          "A. 加一",
+          "B. 平方",
+          "C. 开方",
+          "D. 清零"
+        ],
+        "answer": "B",
+        "explanation": "同时指数除以 2。"
+      },
+      {
+        "id": "l8-m2-sc07",
+        "score": 2,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "stem": "up[j][x] 表示？",
+        "options": [
+          "A. 第 2^j 个祖先",
+          "B. 儿子",
+          "C. 边权",
+          "D. 深度加 j"
+        ],
+        "answer": "A",
+        "explanation": "倍增定义。"
+      },
+      {
+        "id": "l8-m2-sc08",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "叉积为 0 表示？",
+        "options": [
+          "A. 共线",
+          "B. 正三角形",
+          "C. 面积 2",
+          "D. 垂直"
+        ],
+        "answer": "A",
+        "explanation": "没有左右偏转。"
+      },
+      {
+        "id": "l8-m2-sc09",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "Prim 每次新增的是？",
+        "options": [
+          "A. 一个最近新点",
+          "B. 一条最长边",
+          "C. 一个环",
+          "D. 一个随机排列"
+        ],
+        "answer": "A",
+        "explanation": "向外扩张。"
+      },
+      {
+        "id": "l8-m2-sc10",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "样例 1→2→3 的最短路是？",
+        "options": [
+          "A. 10",
+          "B. 13",
+          "C. 3",
+          "D. 2"
+        ],
+        "answer": "C",
+        "explanation": "1+2。"
+      },
+      {
+        "id": "l8-m2-sc11",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "两个无穷距离相加前应该？",
+        "options": [
+          "A. 直接加",
+          "B. 判断都不是无穷",
+          "C. 变成 0",
+          "D. 删除图"
+        ],
+        "answer": "B",
+        "explanation": "防止溢出。"
+      },
+      {
+        "id": "l8-m2-sc12",
+        "score": 2,
+        "kpIds": [
+          "L8-K07-COMPLEXITY"
+        ],
+        "stem": "n=1000 的二重循环通常？",
+        "options": [
+          "A. 可以接受",
+          "B. 一定超时",
+          "C. 无法编译",
+          "D. 需要 Floyd"
+        ],
+        "answer": "A",
+        "explanation": "约 10^6 次。"
+      },
+      {
+        "id": "l8-m2-sc13",
+        "score": 2,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "stem": "前缀 0、1、3、6、10、15 的 2 到 4 项之和是？",
+        "options": [
+          "A. 10",
+          "B. 6",
+          "C. 9",
+          "D. 4"
+        ],
+        "answer": "C",
+        "explanation": "10-1=9。"
+      },
+      {
+        "id": "l8-m2-sc14",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "3 点只有 1 边时应输出？",
+        "options": [
+          "A. YES",
+          "B. NO",
+          "C. 0",
+          "D. 1"
+        ],
+        "answer": "B",
+        "explanation": "不足以连通。"
+      },
+      {
+        "id": "l8-m2-sc15",
+        "score": 2,
+        "kpIds": [
+          "L8-K07-COMPLEXITY"
+        ],
+        "stem": "八级考试时长是？",
+        "options": [
+          "A. 90 分钟",
+          "B. 120 分钟",
+          "C. 180 分钟",
+          "D. 60 分钟"
+        ],
+        "answer": "C",
+        "explanation": "五到八级 180 分钟。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l8-m2-tf01",
+        "score": 2,
+        "kpIds": [
+          "L8-K01-COUNT"
+        ],
+        "stem": "分步都要完成时使用乘法。",
+        "answer": true,
+        "explanation": "每一步的选择相乘。"
+      },
+      {
+        "id": "l8-m2-tf02",
+        "score": 2,
+        "kpIds": [
+          "L8-K05-GEOMETRY"
+        ],
+        "stem": "共线三点面积为 0。",
+        "answer": true,
+        "explanation": "没有高度。"
+      },
+      {
+        "id": "l8-m2-tf03",
+        "score": 2,
+        "kpIds": [
+          "L8-K04-DOUBLING"
+        ],
+        "stem": "连续跳 k 次父指针与倍增结果相同。",
+        "answer": true,
+        "explanation": "但倍增更快。"
+      },
+      {
+        "id": "l8-m2-tf04",
+        "score": 2,
+        "kpIds": [
+          "L8-K02-PERM"
+        ],
+        "stem": "交换排列中的两个位置通常得到新方案。",
+        "answer": true,
+        "explanation": "顺序重要。"
+      },
+      {
+        "id": "l8-m2-tf05",
+        "score": 2,
+        "kpIds": [
+          "L8-K03-PASCAL"
+        ],
+        "stem": "C(n,k)=C(n-1,k-1)+C(n-1,k)。",
+        "answer": true,
+        "explanation": "杨辉三角递推。"
+      },
+      {
+        "id": "l8-m2-tf06",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-MST"
+        ],
+        "stem": "边数达到 n-1 就一定连通。",
+        "answer": false,
+        "explanation": "边可能集中并成环。"
+      },
+      {
+        "id": "l8-m2-tf07",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "负边可以直接用 Dijkstra。",
+        "answer": false,
+        "explanation": "贪心确定顺序失效。"
+      },
+      {
+        "id": "l8-m2-tf08",
+        "score": 2,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "stem": "Floyd 可以一次计算所有点对。",
+        "answer": true,
+        "explanation": "它是全源算法。"
+      },
+      {
+        "id": "l8-m2-tf09",
+        "score": 2,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "stem": "静态区间和适合前缀和。",
+        "answer": true,
+        "explanation": "预处理后每次 O(1)。"
+      },
+      {
+        "id": "l8-m2-tf10",
+        "score": 2,
+        "kpIds": [
+          "L8-K07-COMPLEXITY"
+        ],
+        "stem": "CSP 复赛通常没有 GESP 的实时分数。",
+        "answer": true,
+        "explanation": "需要自己构造测试。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l8-m2-code01",
+        "score": 25,
+        "kpIds": [
+          "L8-K06-SHORTEST"
+        ],
+        "title": "Floyd 最短路",
+        "description": "输出 1 到 n 的最短路。边权非负，走不到时输出 -1。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+            "output": "3"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    const long long INF = 1000000000000000000LL;\n    long long dist[105][105];\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) dist[i][j] = (i == j ? 0 : INF);\n    }\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0, w = 0;\n        cin >> u >> v >> w;\n        if ((long long)w < dist[u][v]) {\n            dist[u][v] = w;\n            dist[v][u] = w;\n        }\n    }\n    for (int k = 1; k <= n; k++) {\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= n; j++) {\n                if (dist[i][k] < INF && dist[k][j] < INF && dist[i][j] > dist[i][k] + dist[k][j]) {\n                    dist[i][j] = dist[i][k] + dist[k][j];\n                }\n            }\n        }\n    }\n    if (dist[1][n] >= INF) cout << -1 << endl;\n    else cout << dist[1][n] << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l8-m2-code02",
+        "score": 25,
+        "kpIds": [
+          "L8-K08-OPTIMIZATION"
+        ],
+        "title": "区间和",
+        "description": "输出每个询问区间和。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "5 1\n1 2 3 4 5\n2 4",
+            "output": "9"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <iostream>\nusing namespace std;\nint main(){int n,q;cin>>n>>q;long long prefix[100005]={};for(int i=1;i<=n;i++){long long x;cin>>x;prefix[i]=prefix[i-1]+x;}while(q--){int l,r;cin>>l>>r;cout<<prefix[r]-prefix[l-1]<<endl;}return 0;}"
+      }
+    ]
+  }
+}

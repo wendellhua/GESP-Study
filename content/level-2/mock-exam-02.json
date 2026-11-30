@@ -1,0 +1,324 @@
+{
+  "examId": "l2-mock-02",
+  "level": 2,
+  "title": "GESP C++ 二级全真模拟卷（第二套 · 考前冲刺卷）",
+  "subtitle": "与第一套零重复！强化网络协议、ASCII 加密、多层分支与数字矩阵实战",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l2-m2-sc01",
+        "score": 2,
+        "kpIds": ["L2-K01-MEM"],
+        "stem": "下列存储器中，即使计算机完全断电，其中存储的数据也**不会丢失**的是？",
+        "options": ["A. 高速缓冲存储器（Cache）", "B. 随机存储器（RAM）", "C. 只读存储器（ROM）", "D. CPU 内部缓存"],
+        "answer": "C",
+        "explanation": "ROM（只读存储器）属于非易失性存储器，断电后内容依然保留。"
+      },
+      {
+        "id": "l2-m2-sc02",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-TYPE"],
+        "stem": "覆盖整座城市、用来连接全市多个办公区和学校的网络类型被称为？",
+        "options": ["A. LAN（局域网）", "B. MAN（城域网）", "C. WAN（广域网）", "D. 个人热点数网"],
+        "answer": "B",
+        "explanation": "MAN（Metropolitan Area Network）即城域网，覆盖范围通常为一座城市。"
+      },
+      {
+        "id": "l2-m2-sc03",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-LAYER", "L2-K01-IP"],
+        "stem": "在 TCP/IP 四层网络模型中，**IP 协议**位于哪一层？",
+        "options": ["A. 应用层", "B. 传输层", "C. 网络层（网际层）", "D. 网络接口层"],
+        "answer": "C",
+        "explanation": "IP 协议位于网络层（网际层），负责分组选路与地址寻址；TCP/UDP 位于传输层。"
+      },
+      {
+        "id": "l2-m2-sc04",
+        "score": 2,
+        "kpIds": ["L2-K02-LANG"],
+        "stem": "用简短的英文助记符（如 `MOV`、`ADD`）来代替枯燥的二进制 0/1 机器指令的语言是？",
+        "options": ["A. 机器语言", "B. 汇编语言", "C. C++ 语言", "D. Python 语言"],
+        "answer": "B",
+        "explanation": "汇编语言用英文助记符表示机器指令，属于低级语言。"
+      },
+      {
+        "id": "l2-m2-sc05",
+        "score": 2,
+        "kpIds": ["L2-K03-FLOW"],
+        "stem": "在标准流程图中，如果要表示“程序开始”和“程序结束”，应当选用哪种图形？",
+        "options": ["A. 圆角矩形（椭圆形）", "B. 菱形", "C. 平行四边形", "D. 三角形"],
+        "answer": "A",
+        "explanation": "起止框用圆角矩形或椭圆形表示。"
+      },
+      {
+        "id": "l2-m2-sc06",
+        "score": 2,
+        "kpIds": ["L2-K04-ASCII"],
+        "stem": "表达式 `('9' - '0') * 2 + ('B' - 'A')` 的计算结果是？",
+        "options": ["A. 18", "B. 19", "C. 115", "D. 10"],
+        "answer": "B",
+        "explanation": "'9' - '0' = 9，9 * 2 = 18；'B' - 'A' = 1；18 + 1 = 19。"
+      },
+      {
+        "id": "l2-m2-sc07",
+        "score": 2,
+        "kpIds": ["L2-K04-ASCII"],
+        "stem": "已知小写字母 `'a'` 的 ASCII 码为 `97`，则小写字母 `'z'` 的 ASCII 码是？",
+        "options": ["A. 120", "B. 121", "C. 122", "D. 123"],
+        "answer": "C",
+        "explanation": "英文字母共 26 个，'z' 比 'a' 大 25，97 + 25 = 122。"
+      },
+      {
+        "id": "l2-m2-sc08",
+        "score": 2,
+        "kpIds": ["L2-K05-EXPLICIT", "L2-K05-IMPLICIT"],
+        "stem": "为了把一个正小数 `double x = 4.6;` 四舍五入变成整数 `5`，下列写法最简洁准确的是？",
+        "options": ["A. (int)x", "B. (int)(x + 0.5)", "C. (int)x + 0.5", "D. (double)x + 1"],
+        "answer": "B",
+        "explanation": "正数加 0.5 再强转截断：(int)(4.6 + 0.5) = (int)5.1 = 5；而 4.4 + 0.5 = 4.9 截断得 4。"
+      },
+      {
+        "id": "l2-m2-sc09",
+        "score": 2,
+        "kpIds": ["L2-K06-NEST-IF"],
+        "stem": "执行下面代码后，屏幕上输出的是？\n```cpp\nint a = 2, b = 3;\nif (a == 2) {\n    if (b > 5) cout << 1;\n    else cout << 2;\n} else {\n    cout << 3;\n}\n```",
+        "options": ["A. 1", "B. 2", "C. 3", "D. 什么都不输出"],
+        "answer": "B",
+        "explanation": "a == 2 为真进入外层；内部 b > 5（3 > 5）为假走内部 else 输出 2。"
+      },
+      {
+        "id": "l2-m2-sc10",
+        "score": 2,
+        "kpIds": ["L2-K06-NEST-IF"],
+        "stem": "以下关于 `if` 语句嵌套的描述，**正确**的是？",
+        "options": [
+          "A. C++ 最多只允许嵌套 2 层 if 语句",
+          "B. if 语句内部可以再写 if 或 switch，用花括号能清晰界定层级",
+          "C. switch 语句里绝对不能写 if 语句",
+          "D. 只要缩进对齐了，花括号可以随意省略且不会影响配对"
+        ],
+        "answer": "B",
+        "explanation": "C++ 允许自由多层嵌套，且强烈建议使用完整花括号防止悬空 else 歧义。"
+      },
+      {
+        "id": "l2-m2-sc11",
+        "score": 2,
+        "kpIds": ["L2-K07-NEST-LOOP"],
+        "stem": "执行以下代码后，`cnt` 的输出值是？\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 4; j++) {\n        if (j == 2) continue;\n        cnt++;\n    }\n}\ncout << cnt;\n```",
+        "options": ["A. 3", "B. 6", "C. 9", "D. 12"],
+        "answer": "C",
+        "explanation": "内层每次循环跳过 j=2，实际执行 j=1,3,4 共 3 次；外层共 3 轮，3 × 3 = 9。"
+      },
+      {
+        "id": "l2-m2-sc12",
+        "score": 2,
+        "kpIds": ["L2-K07-PATTERN"],
+        "stem": "执行下面代码，第 2 行输出的字符是？\n```cpp\nchar c = 'A';\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= i; j++) {\n        cout << c;\n        c++;\n    }\n    cout << endl;\n}\n```",
+        "options": ["A. AB", "B. BC", "C. DEF", "D. BB"],
+        "answer": "B",
+        "explanation": "第 1 行输出 A；第 2 行输出 B 和 C（即 BC）；第 3 行输出 DEF。"
+      },
+      {
+        "id": "l2-m2-sc13",
+        "score": 2,
+        "kpIds": ["L2-K07-ENUM"],
+        "stem": "已知三位数 `x` 的百位、十位、个位分别是 `a, b, c`，则判断 `x` 是否为水仙花数（3 位自幂数）的条件是？",
+        "options": [
+          "A. a + b + c == x",
+          "B. a*a + b*b + c*c == x",
+          "C. a*a*a + b*b*b + c*c*c == x",
+          "D. a * b * c == x"
+        ],
+        "answer": "C",
+        "explanation": "3 位自幂数要求各位数字的 3 次方（立方）之和等于它本身。"
+      },
+      {
+        "id": "l2-m2-sc14",
+        "score": 2,
+        "kpIds": ["L2-K08-ABS-SQRT", "L2-K08-MAX-MIN"],
+        "stem": "已知 `int a = -7, b = 3;`，则表达式 `min(abs(a), abs(b)) + abs(a + b)` 的结果是？",
+        "options": ["A. 7", "B. 10", "C. 11", "D. -1"],
+        "answer": "A",
+        "explanation": "min(7, 3) = 3；a + b = -4，abs(-4) = 4；3 + 4 = 7。"
+      },
+      {
+        "id": "l2-m2-sc15",
+        "score": 2,
+        "kpIds": ["L2-K08-RAND"],
+        "stem": "使用 `rand()` 生成随机数时，如果在程序开头调用 `srand(time(0));`，它的主要作用是？",
+        "options": [
+          "A. 让程序运行速度加快 10 倍",
+          "B. 用当前系统时间播撒不同随机种子，使每次运行生成的随机序列不同",
+          "C. 限制随机数只能生成偶数",
+          "D. 把随机数排序"
+        ],
+        "answer": "B",
+        "explanation": "不设置种子时 rand() 默认使用固定种子 1，每次运行结果完全相同；srand(time(0)) 让每次运行的随机序列都不同。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l2-m2-tf01",
+        "score": 2,
+        "kpIds": ["L2-K01-IP"],
+        "stem": "一个合法的 IPv4 地址总共包含 4 个十进制数段，其中每段的取值范围都是 `0 ~ 255`。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l2-m2-tf02",
+        "score": 2,
+        "kpIds": ["L2-K01-NET-LAYER"],
+        "stem": "UDP 协议传输前不需要建立复杂连接，开销小、延迟低，常用于实时视频会议和在线语音通话。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l2-m2-tf03",
+        "score": 2,
+        "kpIds": ["L2-K02-LANG"],
+        "stem": "同一份 C++ 源代码，比对应的机器语言代码更容易被不同操作系统的编译器重新编译运行。",
+        "answer": true,
+        "explanation": "正确！高级语言具有很强的可移植性。"
+      },
+      {
+        "id": "l2-m2-tf04",
+        "score": 2,
+        "kpIds": ["L2-K03-FLOW"],
+        "stem": "流程图中的菱形判断框通常只有一个入口和一个出口。",
+        "answer": false,
+        "explanation": "错误！菱形判断框一般有 1 个入口、2 个出口（条件为「是」和「否」）。"
+      },
+      {
+        "id": "l2-m2-tf05",
+        "score": 2,
+        "kpIds": ["L2-K04-ASCII"],
+        "stem": "在 ASCII 码表中，大写字母 `'A'` 到 `'Z'` 的编码值是连续递增的，小写字母 `'a'` 比大写字母 `'A'` 大 `32`。",
+        "answer": true,
+        "explanation": "正确！'A'=65, 'a'=97, 97 - 65 = 32。"
+      },
+      {
+        "id": "l2-m2-tf06",
+        "score": 2,
+        "kpIds": ["L2-K05-IMPLICIT"],
+        "stem": "在 C++ 中，当 `int` 类型与 `double` 类型做加法运算时，`int` 会隐式转换为 `double` 再计算。",
+        "answer": true,
+        "explanation": "正确！隐式类型转换会自动向高精度宽类型提升。"
+      },
+      {
+        "id": "l2-m2-tf07",
+        "score": 2,
+        "kpIds": ["L2-K06-NEST-IF"],
+        "stem": "给每一层 `if` 和 `else` 都规范写上花括号 `{ }`，可以有效避免悬空 `else` 配对错误。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l2-m2-tf08",
+        "score": 2,
+        "kpIds": ["L2-K07-NEST-LOOP"],
+        "stem": "在双层 `for` 循环中，内层循环和外层循环可以放心使用同一个循环变量名 `i`，绝不会互相干扰。",
+        "answer": false,
+        "explanation": "错误！虽然局部作用域可能遮蔽外层变量，但极易引发逻辑混乱和错误读取，规范要求外层用 i、内层用 j。"
+      },
+      {
+        "id": "l2-m2-tf09",
+        "score": 2,
+        "kpIds": ["L2-K08-ABS-SQRT"],
+        "stem": "在 C++ 中，调用 `sqrt(25)` 需要引入 `<cmath>` 头文件，返回值类型为浮点型（`double`）。",
+        "answer": true,
+        "explanation": "正确！"
+      },
+      {
+        "id": "l2-m2-tf10",
+        "score": 2,
+        "kpIds": ["L2-K08-RAND"],
+        "stem": "表达式 `rand() % 6` 生成的随机整数范围是 `1` 到 `6`。",
+        "answer": false,
+        "explanation": "错误！任何非负整数对 6 取余的结果是 0 ~ 5，想要 1 ~ 6 必须写成 rand() % 6 + 1。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l2-m2-code01",
+        "score": 25,
+        "kpIds": ["L2-K07-PATTERN", "L2-K04-ASCII", "L2-K07-NEST-LOOP"],
+        "title": "T1：星际金字塔字母阵",
+        "description": "输入一个正整数 $n$（$1 \\le n \\le 26$），请输出一个 $n$ 行的**对称大写字母金字塔**：\n- 第 $i$ 行（$1 \\le i \\le n$）左侧先输出 `n - i` 个空格；\n- 接着依次输出 `2 * i - 1` 个第 $i$ 个大写字母（第 1 行输出 `'A'`，第 2 行输出 `'B'`，第 3 行输出 `'C'`……）。\n\n例如当 $n = 3$ 时输出：\n```\n  A\n BBB\nCCCCC\n```\n**注意**：每行字母右侧不要输出多余空格！",
+        "constraintsHint": "外层 for i = 1..n；内层写两个并列小 for：第 1 个打 n - i 个空格，第 2 个打 2 * i - 1 个字符 `(char)('A' + i - 1)`，最后换行！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        \n    }\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "正整数 n（1 <= n <= 26）",
+          "T": "输出 n 行对称大写字母金字塔（右侧无多余空格）",
+          "A": "第 i 行：先循环打 n - i 个 ' '，再循环打 2*i - 1 个 (char)('A' + i - 1)，再 endl",
+          "R": "测 n = 3（2 空格+A / 1 空格+BBB / 0 空格+CCCCC）与 n = 1（仅输出 A）"
+        },
+        "samples": [
+          { "input": "3", "output": "  A\n BBB\nCCCCC" }
+        ],
+        "hints": [
+          "提示 1：第 i 行对应的字母是 `char ch = (char)('A' + i - 1);`（验证：i=1 得 'A'，i=2 得 'B'）。",
+          "提示 2：第 i 行的空格数是 `n - i`，字母个数是 `2 * i - 1`。"
+        ],
+        "selfCheckChecklist": [
+          "已通过 n = 3 样例，金字塔左右完全对称",
+          "已通过 n = 1 边界（第一行左侧无空格，输出 A）"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：能打出字母但忘了左侧缩进空格，变成了左对齐三角形" },
+          { "points": 20, "label": "20 分：形状正确，但字符个数算成 i 而不是 2*i-1 或字母错位" },
+          { "points": 25, "label": "25 分：n = 3、n = 1 及 n = 26 均精准无误！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3837 [GESP202303 二级] 画三角形",
+          "url": "https://www.luogu.com.cn/problem/B3837"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 1; s <= n - i; s++) cout << ' ';\n        char ch = (char)('A' + i - 1);\n        for (int j = 1; j <= 2 * i - 1; j++) cout << ch;\n        cout << endl;\n    }\n    return 0;\n}"
+      },
+      {
+        "id": "l2-m2-code02",
+        "score": 25,
+        "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP", "L2-K08-MAX-MIN"],
+        "title": "T2：能量方块最优凑整方案",
+        "description": "星际补给站有三种包装的能量块：大箱每箱 **7 块**、中箱每箱 **3 块**、小盒每盒 **1 块**。\n现在需要正好凑齐 $S$ 块能量块，并且**总箱（盒）数恰好等于 $K$**（允许某一种包装买 `0` 箱/盒）。\n输入两个正整数 $S$ 和 $K$（$1 \\le K \\le 500$，$1 \\le S \\le 3500$），请你计算一共有多少种合法的采购组合？",
+        "constraintsHint": "百鸡问题同款降维套路！外层枚举大箱 a (0..K)，内层枚举中箱 b (0..K-a)，小盒 c = K - a - b，检查 7*a + 3*b + c == S 即可！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int S = 0, K = 0;\n    cin >> S >> K;\n    int ans = 0;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "目标总块数 S 与总箱数 K（<=500）",
+          "T": "输出满足 a+b+c=K 且 7a+3b+c=S 的非负整数方案数",
+          "A": "两层循环 a=0..K, b=0..K-a，算 c=K-a-b，若 7*a + 3*b + c == S 则 ans++",
+          "R": "测 S=15, K=5（大箱1+中箱2+小盒2 → 7+6+2=15；大箱0+中箱5+小盒0 → 15 → 共 2 种！）"
+        },
+        "samples": [
+          { "input": "15 5", "output": "2" },
+          { "input": "10 1", "output": "0" }
+        ],
+        "hints": [
+          "提示 1：因为允许某种包装买 0 箱，循环一定要从 `0` 开始而不是 `1`！",
+          "提示 2：直接算 `int c = K - a - b;` 消掉第三层循环，秒出结果！"
+        ],
+        "selfCheckChecklist": [
+          "已通过 15 5 → 2 和无解样例 10 1 → 0",
+          "确认 a、b 均从 0 开始枚举（允许买 0 箱）"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：循环边界错误或忘了 c = K - a - b" },
+          { "points": 20, "label": "20 分：逻辑正确但循环从 1 开始漏掉了包含 0 箱的方案" },
+          { "points": 25, "label": "25 分：样例、含 0 方案及无解边界 0 均完美通过！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3836 [GESP202303 二级] 百鸡问题",
+          "url": "https://www.luogu.com.cn/problem/B3836"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int S = 0, K = 0;\n    cin >> S >> K;\n    int ans = 0;\n    for (int a = 0; a <= K; a++) {\n        for (int b = 0; b <= K - a; b++) {\n            int c = K - a - b;\n            if (7 * a + 3 * b + c == S) {\n                ans++;\n            }\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

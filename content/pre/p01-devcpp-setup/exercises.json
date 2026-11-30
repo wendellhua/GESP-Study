@@ -1,0 +1,78 @@
+{
+  "lessonId": "p01-devcpp-setup",
+  "objectiveQuestions": [
+    {
+      "id": "p01-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "在小熊猫 C++ 或经典 Dev-C++ 中，新建的 C++ 源代码文件通常应该保存为什么后缀名？",
+      "options": ["A. .txt", "B. .cpp", "C. .doc", "D. .jpg"],
+      "answer": "B",
+      "explanation": "C++ 源代码文件的标准后缀名是 .cpp（C Plus Plus 的缩写）。保存为 .txt 无法被当作 C++ 源程序编译。"
+    },
+    {
+      "id": "p01-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "在小熊猫 C++ 和经典 Dev-C++ 中，一键“编译并运行”的常用快捷键是？",
+      "options": ["A. F1", "B. F5", "C. F11", "D. Ctrl + Z"],
+      "answer": "C",
+      "explanation": "F11 是小熊猫 C++ 与经典 Dev-C++ 共同的“编译并运行”快捷键；Ctrl + Z 是撤销。"
+    },
+    {
+      "id": "p01-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "在 C++ 程序中，每一条普通语句结尾的分号，可以用中文分号“；”代替英文分号“;”。",
+      "answer": false,
+      "explanation": "错误！C++ 编译器只能识别英文半角标点符号，中文分号会导致编译报错（stray error）。"
+    },
+    {
+      "id": "p01-q4",
+      "type": "fillBlank",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "补全下面这行代码，让屏幕输出 `Hi!` 并换行：`____ << \"Hi!\" << endl;`（请填写正确的 4 个小写字母）",
+      "answer": "cout",
+      "explanation": "cout 是 C++ 标准输出对象，配合 << 可以将内容输出到控制台屏幕。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "p01-code-1",
+      "tier": "required",
+      "title": "星舰开机三连播报",
+      "kpIds": ["L1-K02-IDE"],
+      "description": "请你打开小熊猫 C++（或 Dev-C++），编写一个程序，在屏幕上分 3 行依次输出以下内容（注意字母大小写、空格和感叹号）：\n\n第 1 行：`Starship Ready!`\n第 2 行：`Target: GESP Level 1`\n第 3 行：`Let's Go!`",
+      "constraintsHint": "本题不需要任何键盘输入，只需要使用 3 条 cout 语句并换行即可。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写出你的 3 行 cout 语句\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "无输入数据，使用 C++11 环境与 cout 输出工具",
+        "T": "在黑色控制台窗口精准输出 3 行指定英文句子",
+        "A": "使用 3 条 cout << \"...\" << endl; 依次打印并换行",
+        "R": "逐字核对大小写、冒号后的空格以及 Let's 里的英文单引号"
+      },
+      "samples": [
+        {
+          "input": "（本题无输入）",
+          "output": "Starship Ready!\nTarget: GESP Level 1\nLet's Go!"
+        }
+      ],
+      "hints": [
+        "提示 1：每一行文字都要用英文双引号 \" \" 包起来，并用 << endl; 换行。",
+        "提示 2：注意第 2 行冒号后面有一个空格：\"Target: GESP Level 1\"。",
+        "提示 3：第一行写法示例：cout << \"Starship Ready!\" << endl;"
+      ],
+      "selfCheckChecklist": [
+        "已将文件保存为英文名称（如 p01_practice.cpp）并按 F11 编译成功",
+        "检查了 3 行文字的大小写、空格和标点与样例完全一致",
+        "确认关闭旧的黑框后再重新运行测试了一次"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战：洛谷 B2002 Hello,World!（注意逗号后无空格）",
+        "url": "https://www.luogu.com.cn/problem/B2002"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Starship Ready!\" << endl;\n    cout << \"Target: GESP Level 1\" << endl;\n    cout << \"Let's Go!\" << endl;\n    return 0;\n}"
+    }
+  ]
+}

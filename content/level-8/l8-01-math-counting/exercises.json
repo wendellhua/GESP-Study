@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-01-math-counting",
+  "objectiveQuestions": [
+    {
+      "id": "l8-01-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "2 种杯型各搭配 3 种口味，配法有多少种？",
+      "options": [
+        "A. 5",
+        "B. 6",
+        "C. 8",
+        "D. 9"
+      ],
+      "answer": "B",
+      "explanation": "分步完成用 2×3=6。"
+    },
+    {
+      "id": "l8-01-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "只在 2 种杯型和 3 种口味中选择一件，共有多少种？",
+      "options": [
+        "A. 5",
+        "B. 6",
+        "C. 2",
+        "D. 3"
+      ],
+      "answer": "A",
+      "explanation": "两类互斥，用加法。"
+    },
+    {
+      "id": "l8-01-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "只要题目出现两类对象，就一定使用乘法原理。",
+      "answer": false,
+      "explanation": "必须先看两类是同时选择还是互斥选择。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "2 3",
+          "output": "5\n6"
+        }
+      ],
+      "hints": [
+        "提示：两行分别对应加法和乘法。"
+      ],
+      "selfCheckChecklist": [
+        "样例两行正确",
+        "使用 long long"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-01-code-1",
+      "title": "加法与乘法对照器",
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "description": "输入 x 和 y，第一行输出 x+y，第二行输出 x*y。",
+      "constraintsHint": "使用 long long。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long x = 0, y = 0;\n    cin >> x >> y;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个正整数",
+        "T": "和与积",
+        "A": "分别运算",
+        "R": "2 3 输出 5 和 6"
+      },
+      "sample": {
+        "input": "2 3",
+        "output": "5\n6"
+      },
+      "checks": [
+        "样例两行正确",
+        "使用 long long"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long x = 0, y = 0;\n    cin >> x >> y;\n    cout << x + y << \"\\n\" << x * y << endl;\n    return 0;\n}"
+    }
+  ]
+}

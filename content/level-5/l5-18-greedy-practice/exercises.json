@@ -1,0 +1,69 @@
+{
+  "lessonId": "l5-18-greedy-practice",
+  "objectiveQuestions": [
+    {
+      "id": "l5-18-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "有 3 个耗时均为 1 时段的游戏：A（截止 2，奖 100）、B（截止 1，奖 80）、C（截止 2，奖 60）。按《巧夺大奖》贪心算法安排，最多一共能拿到多少奖金？",
+      "options": ["A. 100", "B. 160", "C. 180", "D. 240"],
+      "answer": "C",
+      "explanation": "按奖金降序 A(100)→B(80)→C(60)：A 占最晚时段 2（+100）；B 占时段 1（+80）；C 找时段 2、1 全满跳过；总奖金 180！"
+    },
+    {
+      "id": "l5-18-q2",
+      "type": "trueFalse",
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "在《巧夺大奖》问题中，如果改变策略为“按截止期限从小到大排序，优先做最紧急的游戏”，一定总能得到最大总奖金。",
+      "answer": false,
+      "explanation": "错误！反例：截止 1 奖金 1 元，截止 1 奖金 100 元，只看截止期限会错选 1 元而丢掉 100 元！"
+    },
+    {
+      "id": "l5-18-q3",
+      "type": "singleChoice",
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "一个部分背包问题（可以把物品按比例切碎带走，如金砂、银粉），背包承重上限 `W`，为了使带走的总价值最大，正确的贪心策略是？",
+      "options": [
+        "A. 按总价值从大到小拿",
+        "B. 按重量从小到大拿",
+        "C. 按单位重量价值（性价比 `value / weight`）从大到小拿",
+        "D. 随便拿"
+      ],
+      "answer": "C",
+      "explanation": "可分割的部分背包按性价比（单价）从高到低贪心必最优！（注意：不可分割的 0-1 背包贪心会失效，将在 L6 动态规划解决！）"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-18-code-1",
+      "tier": "required",
+      "title": "星际金砂飞船（可分割部分背包贪心）",
+      "kpIds": ["L5-K08-GREEDY"],
+      "description": "星舰货仓剩余承重 $W$ 千克（$1 \\le W \\le 10^4$），星球上有 $n$ 堆可任意切割装袋的稀有矿砂（$1 \\le n \\le 1000$），第 $i$ 堆总重 $w_i$ 千克、总价值 $v_i$ 星币。\n请你按**性价比（单价 $v_i / w_i$）从高到低**装船，计算最多能带走多少总价值（用 `printf(\"%.2lf\\n\")` 保留 2 位小数输出）！",
+      "constraintsHint": "cmp 比较性价比可用交叉乘法 `a.v * b.w > b.v * a.w`（全整数零浮点误差！）；装不完一整堆时，按比例加上 `remainW * (1.0 * v / w)` 后立刻 break！",
+      "templateCode": "#include <iostream>\n#include <cstdio>\n#include <algorithm>\nusing namespace std;\n\nstruct Ore { long long w, v; };\nconst int MAXN = 1005;\nOre ores[MAXN];\n\nbool cmpOre(const Ore &a, const Ore &b) {\n    return a.v * b.w > b.v * a.w;\n}\n\nint main() {\n    int n = 0;\n    long long W = 0;\n    cin >> n >> W;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "货仓容量 W 与 n 堆可切割矿砂 (w_i, v_i)",
+        "T": "输出能装走的最大总价值（保留 2 位小数）",
+        "A": "按性价比降序 sort；逐堆装入，整堆装得下就全装，装不下就切走剩余容量 W 后 break",
+        "R": "测 3 50 / (10,60), (20,100), (30,120) → 性价比 6, 5, 4 → 全装前两堆(重30,值160)+第三堆切20(值80)=240.00"
+      },
+      "samples": [
+        { "input": "3 50\n10 60\n20 100\n30 120", "output": "240.00" }
+      ],
+      "hints": [
+        "提示 1：交叉乘法 `a.v * b.w > b.v * a.w` 完美避开了浮点除法精度问题！"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 3 50 → 240.00",
+        "已测试货仓大到能装下全部矿砂的情况（不会死循环或越界）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B3872 巧夺大奖 & B4071 武器强化",
+        "url": "https://www.luogu.com.cn/problem/B3872"
+      },
+      "referenceCode": "#include <iostream>\n#include <cstdio>\n#include <algorithm>\nusing namespace std;\n\nstruct Ore { long long w, v; };\nconst int MAXN = 1005;\nOre ores[MAXN];\n\nbool cmpOre(const Ore &a, const Ore &b) {\n    return a.v * b.w > b.v * a.w;\n}\n\nint main() {\n    int n = 0;\n    long long W = 0;\n    cin >> n >> W;\n    for (int i = 0; i < n; i++) cin >> ores[i].w >> ores[i].v;\n    sort(ores, ores + n, cmpOre);\n    double totalVal = 0.0;\n    for (int i = 0; i < n && W > 0; i++) {\n        if (W >= ores[i].w) {\n            totalVal += ores[i].v;\n            W -= ores[i].w;\n        } else {\n            totalVal += (double)W * ores[i].v / ores[i].w;\n            W = 0;\n        }\n    }\n    printf(\"%.2lf\\n\", totalVal);\n    return 0;\n}"
+    }
+  ]
+}

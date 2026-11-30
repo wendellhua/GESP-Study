@@ -1,0 +1,329 @@
+{
+  "examId": "l1-mock-01",
+  "level": 1,
+  "title": "GESP C++ 一级全真模拟卷（第一套）",
+  "subtitle": "100% 对标 CCF GESP 一级官方题型与 C++11 标准（全量覆盖 7 大知识块）",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l1-m1-sc01",
+        "score": 2,
+        "kpIds": ["L1-K01-HW"],
+        "stem": "下列计算机硬件设备中，属于**输入设备**的是？",
+        "options": ["A. 显示器", "B. 扫描仪", "C. 音箱", "D. 激光打印机"],
+        "answer": "B",
+        "explanation": "扫描仪将纸面图像信息输入到计算机中，属于输入设备；显示器、音箱和打印机均属于输出设备。"
+      },
+      {
+        "id": "l1-m1-sc02",
+        "score": 2,
+        "kpIds": ["L1-K01-OS", "L1-K01-HIST"],
+        "stem": "下列软件中，属于**操作系统**的是？",
+        "options": ["A. Dev-C++", "B. Linux", "C. 微信", "D. Microsoft Word"],
+        "answer": "B",
+        "explanation": "Windows、Linux、macOS 属于操作系统；Dev-C++ 是集成开发环境，微信和 Word 是应用软件。"
+      },
+      {
+        "id": "l1-m1-sc03",
+        "score": 2,
+        "kpIds": ["L1-K02-IDE"],
+        "stem": "关于 C++ 集成开发环境（如小熊猫 C++ / Dev-C++），下列描述**错误**的是？",
+        "options": [
+          "A. 可以创建、编辑和保存 .cpp 源代码文件",
+          "B. C++ 程序需要经过编译生成可执行程序后才能运行",
+          "C. 在 C++ 中编写完源代码后，不需要编译可以直接由硬件 CPU 逐行解释运行",
+          "D. 可以借助调试功能观察程序运行过程中变量的变化"
+        ],
+        "answer": "C",
+        "explanation": "C++ 是编译型高级语言，必须通过编译器翻译成机器指令生成可执行文件后才能运行。"
+      },
+      {
+        "id": "l1-m1-sc04",
+        "score": 2,
+        "kpIds": ["L1-K04-IO-C"],
+        "stem": "已知 `double pi = 3.14159;`，想在屏幕上精确保留 **2 位小数**输出 `3.14`，正确的 `printf` 语句是？",
+        "options": [
+          "A. printf(\"%.2d\", pi);",
+          "B. printf(\"%.2lf\", pi);",
+          "C. printf(\"%2lf\", pi);",
+          "D. printf(\"%.2lf\", &pi);"
+        ],
+        "answer": "B",
+        "explanation": "double 类型保留 2 位小数使用 %.2lf，且 printf 输出变量值时不能加取址符 &（只有 scanf 需要 &）。"
+      },
+      {
+        "id": "l1-m1-sc05",
+        "score": 2,
+        "kpIds": ["L1-K03-BRANCH", "L1-K04-SWITCH"],
+        "stem": "执行下面这段代码后，输出结果是？\n```cpp\nint x = 2, ans = 0;\nswitch (x) {\n    case 1: ans += 1;\n    case 2: ans += 2;\n    case 3: ans += 3; break;\n    default: ans += 10;\n}\ncout << ans;\n```",
+        "options": ["A. 2", "B. 5", "C. 6", "D. 15"],
+        "answer": "B",
+        "explanation": "x 为 2，从 case 2 进入执行 ans += 2（得 2）；由于 case 2 末尾没有 break，发生穿透继续执行 case 3（ans += 3 得 5），遇到 break 跳出，最终输出 5。"
+      },
+      {
+        "id": "l1-m1-sc06",
+        "score": 2,
+        "kpIds": ["L1-K03-LOOP", "L1-K04-FOR"],
+        "stem": "下面 `for` 循环的循环体一共会执行多少次？\n```cpp\nfor (int i = 1; i <= 10; i += 3) {\n    cout << i << \" \";\n}\n```",
+        "options": ["A. 3", "B. 4", "C. 5", "D. 10"],
+        "answer": "B",
+        "explanation": "变量 i 的取值依次为 1、4、7、10（下一次变为 13 超过 10 结束），共执行 4 次。"
+      },
+      {
+        "id": "l1-m1-sc07",
+        "score": 2,
+        "kpIds": ["L1-K04-CTRL", "L1-K04-FOR"],
+        "stem": "执行下面代码后，`sum` 的输出值是？\n```cpp\nint sum = 0;\nfor (int i = 1; i <= 6; i++) {\n    if (i == 3) continue;\n    if (i == 5) break;\n    sum += i;\n}\ncout << sum;\n```",
+        "options": ["A. 7", "B. 10", "C. 12", "D. 18"],
+        "answer": "A",
+        "explanation": "i=1 加 1(得1)；i=2 加 2(得3)；i=3 触发 continue 跳过累加；i=4 加 4(得7)；i=5 触发 break 直接结束循环。最终输出 7。"
+      },
+      {
+        "id": "l1-m1-sc08",
+        "score": 2,
+        "kpIds": ["L1-K05-IDENT"],
+        "stem": "在 C++ 中，下列哪一个标识符是**不合法**的变量名？",
+        "options": ["A. _gesp2026", "B. Star_1", "C. 3rd_level", "D. count"],
+        "answer": "C",
+        "explanation": "标识符只能由字母、数字和下划线组成，且不能以数字开头。3rd_level 以数字 3 开头，不合法。"
+      },
+      {
+        "id": "l1-m1-sc09",
+        "score": 2,
+        "kpIds": ["L1-K05-COMMENT"],
+        "stem": "执行下面代码后，屏幕上最终会输出什么？\n```cpp\nint a = 10;\n// a = a + 5;\na = a * 2; /* a = a + 100; */\ncout << a;\n```",
+        "options": ["A. 10", "B. 20", "C. 30", "D. 120"],
+        "answer": "B",
+        "explanation": "// 后的 a = a + 5; 和 /* ... */ 中的 a = a + 100; 均为注释，不会执行。实际只执行了 a = 10 和 a = a * 2，输出 20。"
+      },
+      {
+        "id": "l1-m1-sc10",
+        "score": 2,
+        "kpIds": ["L1-K06-ARITH"],
+        "stem": "在 C++ 中，算术表达式 `19 / 5 + 19 % 5 * 2` 的计算结果是？",
+        "options": ["A. 7", "B. 11", "C. 11.8", "D. 14"],
+        "answer": "B",
+        "explanation": "乘、除、取余优先级高于加法且从左到右计算：19 / 5 = 3，19 % 5 = 4，4 * 2 = 8，最后 3 + 8 = 11。"
+      },
+      {
+        "id": "l1-m1-sc11",
+        "score": 2,
+        "kpIds": ["L1-K06-INC"],
+        "stem": "执行以下代码后，`a` 和 `b` 的输出分别是？\n```cpp\nint a = 5;\nint b = ++a;\ncout << a << \" \" << b;\n```",
+        "options": ["A. 5 5", "B. 6 5", "C. 5 6", "D. 6 6"],
+        "answer": "D",
+        "explanation": "前置自增 ++a 会先将 a 增加 1（变为 6），再将增加后的值 6 赋给 b，因此两者都为 6。"
+      },
+      {
+        "id": "l1-m1-sc12",
+        "score": 2,
+        "kpIds": ["L1-K06-REL", "L1-K06-LOGIC"],
+        "stem": "若 `int n = 12;`，则表达式 `(n % 3 == 0) && (n % 5 != 0)` 的值是？",
+        "options": ["A. 0", "B. 1", "C. 12", "D. 编译报错"],
+        "answer": "B",
+        "explanation": "12 % 3 == 0 为真（1），12 % 5 != 0 也为真（1），两边都为真时 && 运算结果为真（1）。"
+      },
+      {
+        "id": "l1-m1-sc13",
+        "score": 2,
+        "kpIds": ["L1-K06-TERNARY"],
+        "stem": "已知 `int a = 8, b = 15;`，执行 `int c = (a > b) ? (a + 1) : (b - 2);` 后，`c` 的值是？",
+        "options": ["A. 8", "B. 9", "C. 13", "D. 15"],
+        "answer": "C",
+        "explanation": "条件 a > b（8 > 15）为假，因此三目运算取冒号后面的表达式 b - 2 = 15 - 2 = 13。"
+      },
+      {
+        "id": "l1-m1-sc14",
+        "score": 2,
+        "kpIds": ["L1-K07-FLOAT", "L1-K06-ARITH"],
+        "stem": "执行以下代码后，输出结果是？\n```cpp\ndouble x = 7 / 2;\ncout << x;\n```",
+        "options": ["A. 3", "B. 3.5", "C. 4", "D. 3.00"],
+        "answer": "A",
+        "explanation": "先计算等号右边的整数除法 7 / 2 得整数 3，再存入 double 变量 x 中，cout 默认不打印多余小数 0，输出 3。"
+      },
+      {
+        "id": "l1-m1-sc15",
+        "score": 2,
+        "kpIds": ["L1-K07-CHAR", "L1-K07-BOOL"],
+        "stem": "下列关于 `char` 和 `bool` 数据类型的说法中，**正确**的是？",
+        "options": [
+          "A. char c = \"A\"; 是合法的字符变量定义",
+          "B. bool flag = 0; 表示逻辑真",
+          "C. bool flag = -3; 存入后，用 cout 输出 flag 会得到 1",
+          "D. char 类型可以一次存放一个完整的英文单词 \"Hello\""
+        ],
+        "answer": "C",
+        "explanation": "bool 类型遵循“0 为假，非 0 皆为真”，-3 非零转为 true，输出为 1。char 必须用单引号且只能存 1 个字符。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l1-m1-tf01",
+        "score": 2,
+        "kpIds": ["L1-K01-HW"],
+        "stem": "计算机的中央处理器（CPU）主要负责指令的运算和控制。",
+        "answer": true,
+        "explanation": "正确！CPU 由运算器和控制器等核心部件组成，是计算机的大脑。"
+      },
+      {
+        "id": "l1-m1-tf02",
+        "score": 2,
+        "kpIds": ["L1-K01-HIST"],
+        "stem": "世界上第一台通用电子数字计算机 ENIAC 诞生于 1946 年。",
+        "answer": true,
+        "explanation": "正确！ENIAC 于 1946 年在美国宾夕法尼亚大学诞生，是计算机发展史上的重要里程碑。"
+      },
+      {
+        "id": "l1-m1-tf03",
+        "score": 2,
+        "kpIds": ["L1-K02-IDE"],
+        "stem": "只要程序在 Dev-C++ 中编译通过、没有任何红字语法报错，就一定能得到完全正确的运行结果。",
+        "answer": false,
+        "explanation": "错误！编译通过只说明语法合法，程序仍可能存在逻辑错误（如把 == 写成 =、死循环、整数溢出等）。"
+      },
+      {
+        "id": "l1-m1-tf04",
+        "score": 2,
+        "kpIds": ["L1-K04-WHILE"],
+        "stem": "在 C++ 中，无论循环条件一开始是真还是假，`do-while` 循环的循环体都至少会执行 1 次。",
+        "answer": true,
+        "explanation": "正确！do-while 是先执行一次循环体，再判断 while 括号里的条件。"
+      },
+      {
+        "id": "l1-m1-tf05",
+        "score": 2,
+        "kpIds": ["L1-K04-IF"],
+        "stem": "在 `if` 分支语句中，即使条件后面紧跟着多条语句，也可以省略花括号 `{ }`，编译器会自动把它们都当作分支内容。",
+        "answer": false,
+        "explanation": "错误！省略花括号时，if 只控制紧跟其后的第 1 条语句；若有多条语句必须用复合语句 { } 包裹。"
+      },
+      {
+        "id": "l1-m1-tf06",
+        "score": 2,
+        "kpIds": ["L1-K04-IO-C"],
+        "stem": "使用 `scanf(\"%d\", &a);` 读入整数变量 `a` 时，变量前的取址符 `&` 可以省略不写。",
+        "answer": false,
+        "explanation": "错误！scanf 需要知道变量的内存地址才能写入数据，省略 & 会导致程序运行崩溃或读入失败。"
+      },
+      {
+        "id": "l1-m1-tf07",
+        "score": 2,
+        "kpIds": ["L1-K05-VAR", "L1-K05-IDENT"],
+        "stem": "在 C++ 中，`int`、`double`、`while` 都是关键字，不能直接用作自定义变量名。",
+        "answer": true,
+        "explanation": "正确！C++ 关键字具有特殊语法含义，不允许被用作普通标识符/变量名。"
+      },
+      {
+        "id": "l1-m1-tf08",
+        "score": 2,
+        "kpIds": ["L1-K06-ARITH"],
+        "stem": "在 C++ 中，求余运算符 `%` 既可以用于两个整数，也可以直接用于两个 `double` 小数（例如 `5.5 % 2.0`）。",
+        "answer": false,
+        "explanation": "错误！C++ 的 % 运算符只能用于整型数据，对 double 直接使用 % 会导致编译错误。"
+      },
+      {
+        "id": "l1-m1-tf09",
+        "score": 2,
+        "kpIds": ["L1-K06-REL", "L1-K06-LOGIC"],
+        "stem": "表达式 `10 < x < 20` 在 C++ 中可以准确判断变量 `x` 是否严格大于 10 且小于 20。",
+        "answer": false,
+        "explanation": "错误！10 < x 的结果是 0 或 1，之后再与 20 比较永远为真。正确写法应为 x > 10 && x < 20。"
+      },
+      {
+        "id": "l1-m1-tf10",
+        "score": 2,
+        "kpIds": ["L1-K07-INT"],
+        "stem": "标准 C++11 中，如果一个正整数可能达到 $5 \\times 10^9$（50 亿），使用 `int` 类型存储会发生溢出，应当改用 `long long`。",
+        "answer": true,
+        "explanation": "正确！32 位有符号 int 的最大值约为 2.14×10^9，装不下 50 亿，必须使用 long long。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l1-m1-code01",
+        "score": 25,
+        "kpIds": ["L1-K03-SEQ", "L1-K03-BRANCH", "L1-K04-IO-CPP", "L1-K04-IF", "L1-K06-ARITH", "L1-K07-INT"],
+        "title": "T1：星际门票补差价",
+        "description": "机械萌芽岛天文馆正在举办团体科普日活动！\n已知团体共有 $n$ 名同学，每张门票原价 $p$ 元。天文馆规定：**如果总票价（$n \\times p$）满 200 元（含 200 元），整单立减 30 元！**\n\n现在星仔手里有 $m$ 元班费，请你编写程序帮他算一算，班费是否够买全部门票：\n- 如果钱**够用**（含刚好相等），第一行输出 `Yes`，第二行输出买完票后**剩余**的钱数；\n- 如果钱**不够**，第一行输出 `No`，第二行输出还**缺少**的钱数。\n\n**输入格式**：一行包含 3 个正整数 $n, p, m$（$1 \\le n \\le 10^4$，$1 \\le p \\le 10^4$，$1 \\le m \\le 10^9$）。\n**输出格式**：两行，按上述规则输出。",
+        "constraintsHint": "n × p 最大可达 10^8，int 可存下，但养成好习惯用 long long 更稳妥！重点检查“总价刚好等于 200 元”和“钱刚好够用剩余 0 元”两个边界！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0, p = 0, m = 0;\n    cin >> n >> p >> m;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "3 个正整数 n（人数）、p（单价）、m（班费），满 200（含）减 30",
+          "T": "输出两行：第一行 Yes 或 No，第二行剩余或缺少金额",
+          "A": "先算 cost = n * p；若 cost >= 200 则 cost -= 30；再比较 m >= cost 分流输出",
+          "R": "手测满减临界（n=10, p=20 → 原价200→实付170）与刚好够用（剩余 0）"
+        },
+        "samples": [
+          { "input": "10 20 180", "output": "Yes\n10" },
+          { "input": "5 30 120", "output": "No\n30" }
+        ],
+        "hints": [
+          "提示 1：分两步走！第一步先算打折后的实际总票价 cost，第二步再拿班费 m 和 cost 比较。",
+          "提示 2：注意“满 200 元（含 200 元）”要用 >= 而不是 >：`if (cost >= 200) cost -= 30;`。",
+          "提示 3：如果 `m >= cost` 输出 Yes 和 `m - cost`，否则输出 No 和 `cost - m`。"
+        ],
+        "selfCheckChecklist": [
+          "已在本地 IDE 通过样例 1（10 20 180 → Yes / 10）和样例 2（5 30 120 → No / 30）",
+          "已测试刚好满 200 元（10 20 170 → Yes / 0）",
+          "确认输出大小写严格为 Yes / No 且分两行输出"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或程序无法编译" },
+          { "points": 10, "label": "10 分：算出了总价和差价，但漏写了满 200 减 30 或判断条件有误" },
+          { "points": 20, "label": "20 分：主逻辑正确，但把满 200 写成了 > 200 或刚好够用输出了 No" },
+          { "points": 25, "label": "25 分：所有样例与临界边界（=200、余0）均完全通过！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B3863 [GESP202309 一级] 买文具",
+          "url": "https://www.luogu.com.cn/problem/B3863"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0, p = 0, m = 0;\n    cin >> n >> p >> m;\n    long long cost = n * p;\n    if (cost >= 200) {\n        cost -= 30;\n    }\n    if (m >= cost) {\n        cout << \"Yes\" << endl << m - cost << endl;\n    } else {\n        cout << \"No\" << endl << cost - m << endl;\n    }\n    return 0;\n}"
+      },
+      {
+        "id": "l1-m1-code02",
+        "score": 25,
+        "kpIds": ["L1-K03-LOOP", "L1-K04-FOR", "L1-K04-CTRL", "L1-K06-ARITH", "L1-K06-LOGIC", "L1-K07-INT"],
+        "title": "T2：机械岛能量脉冲筛选",
+        "description": "机械萌芽岛的雷达在编号区间 $[L, R]$（包含 $L$ 和 $R$）内扫描到了若干整数编号的能量脉冲。\n阿尔法导师规定：如果一个编号 $x$ 同时满足以下两个条件，就称它为**有效脉冲**：\n1. $x$ 是正整数 $a$ 的倍数；\n2. $x$ 的**个位数字**不等于 $b$。\n\n请你编写程序，统计区间 $[L, R]$ 内一共有多少个有效脉冲，以及这些有效脉冲的**编号总和**是多少。（若一个都没有，输出 `0 0`）\n\n**输入格式**：一行包含 4 个整数 $L, R, a, b$（$1 \\le L \\le R \\le 10^5$，$1 \\le a \\le 100$，$0 \\le b \\le 9$）。\n**输出格式**：一行包含两个整数（用空格隔开），依次为有效脉冲的个数与编号总和。",
+        "constraintsHint": "高危提醒：R 最大为 10^5，1 到 10^5 所有数相加大约是 5 × 10^9，会超过 int 上限！累加器 sum 必须使用 long long！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int L = 0, R = 0, a = 0, b = 0;\n    cin >> L >> R >> a >> b;\n    int cnt = 0;\n    long long sum = 0;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "4 个整数 L, R, a, b，其中 R <= 10^5（总和可能达 5×10^9，需 long long！）",
+          "T": "一行输出两个数：有效脉冲个数 cnt 与编号总和 sum",
+          "A": "用 for (int x = L; x <= R; x++) 遍历，判断 (x % a == 0 && x % 10 != b) 时 cnt++ 且 sum += x",
+          "R": "手测样例 1 20 3 2（3,6,9,15,18 → 5 个，和 51）；测试无解区间（如 1 2 5 0 → 0 0）与大数据 1 100000 1 9"
+        },
+        "samples": [
+          { "input": "1 20 3 2", "output": "5 51" },
+          { "input": "1 2 5 0", "output": "0 0" }
+        ],
+        "hints": [
+          "提示 1：怎样拿一个正整数 x 的个位数字？用 `x % 10`！",
+          "提示 2：有效脉冲的判断条件是 `x % a == 0 && x % 10 != b`。",
+          "提示 3：累加器 `sum` 一定要定义成 `long long sum = 0;` 并且初始化为 0，否则面对 1 到 100000 的大数据会溢出！"
+        ],
+        "selfCheckChecklist": [
+          "已通过样例 1（1 20 3 2 → 5 51）和样例 2（1 2 5 0 → 0 0）",
+          "已将 sum 定义为 long long 并实测 1 100000 1 9 没有变成负数",
+          "确认循环包含左右端点 L 和 R（x <= R）"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或无法编译" },
+          { "points": 10, "label": "10 分：写出了循环结构，但个位判断或倍数条件有误" },
+          { "points": 20, "label": "20 分：小数据完全正确，但 sum 用了 int 导致大数据（1~100000）溢出" },
+          { "points": 25, "label": "25 分：所有样例、无解边界（0 0）及大数据（long long）均完全通过！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B4035 [GESP202409 一级] 美丽数字",
+          "url": "https://www.luogu.com.cn/problem/B4035"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int L = 0, R = 0, a = 0, b = 0;\n    cin >> L >> R >> a >> b;\n    int cnt = 0;\n    long long sum = 0;\n    for (int x = L; x <= R; x++) {\n        if (x % a == 0 && x % 10 != b) {\n            cnt++;\n            sum += x;\n        }\n    }\n    cout << cnt << \" \" << sum << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "lessonId": "l4-16-devcpp-debug-pro",
+  "objectiveQuestions": [
+    {
+      "id": "l4-16-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "在小熊猫 C++ 或 Dev-C++ 单步调试过程中，当前高亮停在调用自定义函数 `check(x)` 这一行。如果想**钻进 `check()` 函数内部**逐行查看代码执行情况，应该使用？",
+      "options": [
+        "A. 单步步过（Next Line）",
+        "B. 单步步入（Step Into）",
+        "C. 停止运行",
+        "D. 删除断点"
+      ],
+      "answer": "B",
+      "explanation": "Step Into（单步步入）会进入自定义函数内部；Next Line（单步步过）会把整个函数调用当作一步直接跑完。"
+    },
+    {
+      "id": "l4-16-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "当你的 50 行程序输入 1000 个数结果出错时，最科学的调试第一步是？",
+      "options": [
+        "A. 直接从头开始把 1000 个数单步按 1000 次 F7",
+        "B. 构造一组只有 3~5 个数的极小测试样例复现错误，再打断点监视",
+        "C. 把所有代码删掉重写",
+        "D. 盲目把所有 int 都改成 double 试试"
+      ],
+      "answer": "B",
+      "explanation": "构造最小复现样例是高效 Debug 的黄金法则，几步单步就能精准定位根因。"
+    },
+    {
+      "id": "l4-16-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "在经典 Dev-C++ 5.11 中，如果发现按 F5 启动调试时根本不停在红点断点处，很可能是因为编译选项里忘记开启“产生调试信息（Generate debugging information）”。",
+      "answer": true,
+      "explanation": "正确！经典 Dev-C++ 5.11 默认可能关闭了调试符号，需要在编译选项里手动设为 Yes 后重新编译。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-16-code-1",
+      "tier": "required",
+      "title": "真题演练：通用 K 进制转十进制函数封装（B3869）",
+      "kpIds": ["L4-K04-FUNC-BASIC", "L4-K04-FUNC-PASS"],
+      "description": "挑战 2023 年 9 月 CCF GESP 四级真题《进制转换》！\n输入 $N$（$1 \\le N \\le 1000$），接下来 $N$ 行每行输入一个进制 $K$（$2 \\le K \\le 16$）和一个合法的 $K$ 进制正整数字符串 $S$（十进制结果保证不超过 $10^9$）。\n请你用 `const string &s` 常引用封装转换函数，逐行输出对应的十进制整数，并亲手在本地 IDE 打断点观察一次计算过程！",
+      "constraintsHint": "封装 `long long toDecimal(int K, const string &s)`，全程用 long long 累加最稳妥！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nlong long toDecimal(int K, const string &s) {\n    // 补全转换逻辑\n}\n\nint main() {\n    int N = 0;\n    cin >> N;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "N 组 (K, S)，2 <= K <= 16",
+        "T": "逐行输出对应的十进制数值",
+        "A": "封装 toDecimal(K, s)：遍历 s，数字字符减 '0'、大写字母减 'A' + 10，执行 ans = ans * K + d",
+        "R": "测 2 / 8 1362 / 16 3F0 → 754 和 1008"
+      },
+      "samples": [
+        { "input": "2\n8 1362\n16 3F0", "output": "754\n1008" }
+      ],
+      "hints": [
+        "提示 1：验算样例 2：`3*256 + 15*16 + 0 = 768 + 240 = 1008`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 8 1362 → 754 与 16 3F0 → 1008",
+        "已亲手在本地 IDE 试过打红点断点并用 Watch 监视 ans 变化"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3869 [GESP202309 四级] 进制转换",
+        "url": "https://www.luogu.com.cn/problem/B3869"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nlong long toDecimal(int K, const string &s) {\n    long long ans = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        int d = (s[i] >= '0' && s[i] <= '9') ? (s[i] - '0') : (s[i] - 'A' + 10);\n        ans = ans * K + d;\n    }\n    return ans;\n}\n\nint main() {\n    int N = 0;\n    cin >> N;\n    while (N--) {\n        int K = 0;\n        string s;\n        cin >> K >> s;\n        cout << toDecimal(K, s) << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

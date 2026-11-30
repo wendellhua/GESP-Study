@@ -1,0 +1,111 @@
+{
+  "lessonId": "l8-10-mst-kruskal",
+  "objectiveQuestions": [
+    {
+      "id": "l8-10-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "样例三条边 1、2、10 的最小生成树权值是？",
+      "options": [
+        "A. 13",
+        "B. 3",
+        "C. 12",
+        "D. 1"
+      ],
+      "answer": "B",
+      "explanation": "选择 1 和 2。"
+    },
+    {
+      "id": "l8-10-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "n 个点的树有几条边？",
+      "options": [
+        "A. n",
+        "B. n-1",
+        "C. n+1",
+        "D. 2n"
+      ],
+      "answer": "B",
+      "explanation": "连通无环图有 n-1 条边。"
+    },
+    {
+      "id": "l8-10-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "Kruskal 可以在图不连通时仍声称得到最小生成树。",
+      "answer": false,
+      "explanation": "必须先形成一棵连接全部点的树。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+          "output": "3"
+        }
+      ],
+      "hints": [
+        "提示：权 10 的边不会被选。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 3",
+        "删除所有边时输出 NO"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-10-code-1",
+      "title": "连接所有岛屿",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "description": "输入 n、m 和 m 条无向带权边。输出最小生成树权值；不连通输出 NO。",
+      "constraintsHint": "排序加并查集，并检查边数。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "带权无向图",
+        "T": "最小生成树",
+        "A": "Kruskal",
+        "R": "输出 3"
+      },
+      "sample": {
+        "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+        "output": "3"
+      },
+      "checks": [
+        "样例输出 3",
+        "删除所有边时输出 NO"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nstruct Edge { int u, v, w; };\nint parent[205];\nint findRoot(int x) { return parent[x] == x ? x : parent[x] = findRoot(parent[x]); }\nint main() {\n    int n = 0, m = 0; cin >> n >> m; Edge edges[1005];\n    for (int i = 0; i < m; i++) cin >> edges[i].u >> edges[i].v >> edges[i].w;\n    for (int i = 1; i <= n; i++) parent[i] = i;\n    sort(edges, edges + m, [](const Edge& a, const Edge& b) { return a.w < b.w; });\n    long long answer = 0; int used = 0;\n    for (int i = 0; i < m; i++) { int x = findRoot(edges[i].u), y = findRoot(edges[i].v); if (x != y) { parent[x] = y; answer += edges[i].w; used++; } }\n    if (used != n - 1) cout << \"NO\\n\"; else cout << answer << endl; return 0;\n}",
+      "externalOj": {
+        "platform": "OI Wiki",
+        "label": "先用本课小数组。P3366 的边数远超 1005，不要直接提交",
+        "url": "https://oi-wiki.org/graph/mst/"
+      }
+    }
+  ]
+}

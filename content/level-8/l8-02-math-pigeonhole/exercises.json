@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-02-math-pigeonhole",
+  "objectiveQuestions": [
+    {
+      "id": "l8-02-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "方程组 2x+y=8、x+y=5 的解是？",
+      "options": [
+        "A. x=2,y=3",
+        "B. x=3,y=2",
+        "C. x=4,y=1",
+        "D. x=1,y=4"
+      ],
+      "answer": "B",
+      "explanation": "相减得 x=3，代回得 y=2。"
+    },
+    {
+      "id": "l8-02-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "点 (0,0)、(4,0)、(0,3) 围成的面积是？",
+      "options": [
+        "A. 6",
+        "B. 12",
+        "C. 7",
+        "D. 3"
+      ],
+      "answer": "A",
+      "explanation": "叉积绝对值 12，面积为 6。"
+    },
+    {
+      "id": "l8-02-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "三个点按顺时针给出时，叉积可能为负，但面积仍是正数。",
+      "answer": true,
+      "explanation": "面积取绝对值。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "2 1 8 1 1 5",
+          "output": "3 2"
+        }
+      ],
+      "hints": [
+        "提示：代回后应同时满足两个方程。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 3 2",
+        "解已代回验证"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-02-code-1",
+      "title": "天平上的整数解",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "description": "输入 a1 b1 c1 a2 b2 c2，解 a1x+b1y=c1 与 a2x+b2y=c2。保证有唯一整数解，输出 x y。",
+      "constraintsHint": "用系数行列式，不要使用浮点试探。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a1, b1, c1, a2, b2, c2;\n    cin >> a1 >> b1 >> c1 >> a2 >> b2 >> c2;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个方程",
+        "T": "整数解",
+        "A": "消元",
+        "R": "输出 3 2"
+      },
+      "sample": {
+        "input": "2 1 8 1 1 5",
+        "output": "3 2"
+      },
+      "checks": [
+        "样例输出 3 2",
+        "解已代回验证"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a1, b1, c1, a2, b2, c2;\n    cin >> a1 >> b1 >> c1 >> a2 >> b2 >> c2;\n    long long det = a1 * b2 - a2 * b1;\n    cout << (c1 * b2 - c2 * b1) / det << \" \" << (a1 * c2 - a2 * c1) / det << endl;\n    return 0;\n}"
+    }
+  ]
+}

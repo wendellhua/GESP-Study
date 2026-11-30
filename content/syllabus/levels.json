@@ -1,0 +1,2378 @@
+{
+  "schemaVersion": 1,
+  "standardVersion": "CCF GESP C++ 1-8 级认证标准（C++11，含 2026 官方修订）",
+  "upcomingExams": [
+    {
+      "date": "2026-12-26",
+      "label": "2026 年 12 月第 16 次 GESP 认证"
+    },
+    {
+      "date": "2027-03-20",
+      "label": "2027 年 3 月 GESP 认证（预计）"
+    },
+    {
+      "date": "2027-06-26",
+      "label": "2027 年 6 月 GESP 认证（预计）"
+    },
+    {
+      "date": "2027-09-18",
+      "label": "2027 年 9 月 GESP 认证（预计）"
+    }
+  ],
+  "levels": [
+    {
+      "level": 0,
+      "code": "pre",
+      "name": "启航基地：星舰整备",
+      "shortName": "Pre 启航",
+      "subtitle": "零基础安装小熊猫 C++ 与编程键盘特训",
+      "gradeRange": "四年级上起步",
+      "examDurationMinutes": 0,
+      "totalLessons": 2,
+      "accentColor": "#0F766E",
+      "badgeName": "星舰启航徽章",
+      "description": "消除面对电脑、英文标点与编译报错的陌生感，成功在本地 IDE 跑通人生第一行 C++ 代码。",
+      "lessons": [
+        {
+          "id": "p01-devcpp-setup",
+          "order": 1,
+          "type": "prep",
+          "title": "启动代码星舰：安装小熊猫 C++ 与第一句 Hello World",
+          "subtitle": "配置 C++11 开发环境，按 F11 点亮第一行屏幕输出",
+          "status": "ready",
+          "contentPath": "pre/p01-devcpp-setup",
+          "kpIds": [
+            "L1-K02-IDE"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "p02-keyboard-and-bugs",
+          "order": 2,
+          "type": "prep",
+          "title": "星舰控制台特训：英文标点、注释与红字报错急救",
+          "subtitle": "攻克高频编程符号、单/多行注释与 4 大新手常见报错",
+          "status": "ready",
+          "contentPath": "pre/p02-keyboard-and-bugs",
+          "kpIds": [
+            "L1-K02-IDE",
+            "L1-K05-COMMENT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "code": "level-1",
+      "name": "第一星域：机械萌芽岛",
+      "shortName": "GESP 1 级",
+      "subtitle": "计算机基础、顺序/分支/循环三大结构与基础运算",
+      "gradeRange": "四年级上（第 1 考期）",
+      "examDurationMinutes": 120,
+      "totalLessons": 12,
+      "accentColor": "#0D9488",
+      "badgeName": "机械萌芽岛通关勋章",
+      "description": "零基础掌握 C++ 顺序、分支、循环核心语法与 Dev-C++ 基本操作，能独立写出单一功能的完整程序。",
+      "questionBankPath": "level-1/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l1-mock-01",
+          "title": "GESP C++ 一级全真模拟卷（第一套 · 摸底诊断卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-1/mock-exam-01.json"
+        },
+        {
+          "examId": "l1-mock-02",
+          "title": "GESP C++ 一级全真模拟卷（第二套 · 考前冲刺卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-1/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l1-01-computer-and-seq",
+          "order": 1,
+          "type": "lesson",
+          "title": "电脑大脑大揭秘与顺序起航（计算机基础 + cin/cout）",
+          "subtitle": "认识 CPU/内存/操作系统、编译与解释，写出首个交互程序",
+          "status": "ready",
+          "contentPath": "level-1/l1-01-computer-and-seq",
+          "kpIds": [
+            "L1-K01-HW",
+            "L1-K01-OS",
+            "L1-K01-HIST",
+            "L1-K02-IDE",
+            "L1-K03-SEQ",
+            "L1-K04-IO-CPP"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l1-02-vars-and-integers",
+          "order": 2,
+          "type": "lesson",
+          "title": "贴标签的收纳盒：变量、常量、标识符与整数家族",
+          "subtitle": "吃透变量赋值覆盖、两盒交换与 int / long long 防溢出",
+          "status": "ready",
+          "contentPath": "level-1/l1-02-vars-and-integers",
+          "kpIds": [
+            "L1-K05-IDENT",
+            "L1-K05-VAR",
+            "L1-K04-ASSIGN",
+            "L1-K07-INT"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l1-03-arithmetic-and-mod",
+          "order": 3,
+          "type": "lesson",
+          "title": "分糖果的秘密：算术运算、整除求余与自增自减",
+          "subtitle": "巧用 / 和 % 分配与拆数位，搞懂 ++i 与 i++ 区别",
+          "status": "ready",
+          "contentPath": "level-1/l1-03-arithmetic-and-mod",
+          "kpIds": [
+            "L1-K06-ARITH",
+            "L1-K06-INC",
+            "L1-K05-VAR"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l1-04-float-char-bool",
+          "order": 4,
+          "type": "lesson",
+          "title": "不止整数！小数、字符与真假开关",
+          "subtitle": "认识 float/double、char 与 bool，避开整数除法丢小数坑",
+          "status": "ready",
+          "contentPath": "level-1/l1-04-float-char-bool",
+          "kpIds": [
+            "L1-K07-FLOAT",
+            "L1-K07-CHAR",
+            "L1-K07-BOOL",
+            "L1-K06-ARITH"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l1-05-scanf-and-printf",
+          "order": 5,
+          "type": "lesson",
+          "title": "精准排版大师：scanf 与 printf 格式化专题",
+          "subtitle": "掌握 %d/%lf/& 取址符与保留两位小数 %.2lf 神技",
+          "status": "ready",
+          "contentPath": "level-1/l1-05-scanf-and-printf",
+          "kpIds": [
+            "L1-K04-IO-C",
+            "L1-K04-IO-CPP",
+            "L1-K07-FLOAT"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l1-06-branch-if-logic",
+          "order": 6,
+          "type": "lesson",
+          "title": "真假天平与分岔路口（关系/逻辑运算 + if 分支）",
+          "subtitle": "用切蛋糕法则做到分支条件不重不漏，避开 == 与 = 陷阱",
+          "status": "ready",
+          "contentPath": "level-1/l1-06-branch-if-logic",
+          "kpIds": [
+            "L1-K06-REL",
+            "L1-K06-LOGIC",
+            "L1-K03-BRANCH",
+            "L1-K04-IF"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l1-07-switch-and-ternary",
+          "order": 7,
+          "type": "lesson",
+          "title": "多路开关与快捷判断（switch 与三目运算）",
+          "subtitle": "破解 switch 穿透效应，用逻辑运算写出万年历闰年判定",
+          "status": "ready",
+          "contentPath": "level-1/l1-07-switch-and-ternary",
+          "kpIds": [
+            "L1-K04-SWITCH",
+            "L1-K06-TERNARY",
+            "L1-K03-BRANCH",
+            "L1-K06-LOGIC"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l1-08-for-loop-basics",
+          "order": 8,
+          "type": "lesson",
+          "title": "精准计次引擎：for 循环、累加器与计数器",
+          "subtitle": "掌握 for 循环圆环轨迹与 sum/cnt 经典统计模型",
+          "status": "ready",
+          "contentPath": "level-1/l1-08-for-loop-basics",
+          "kpIds": [
+            "L1-K03-LOOP",
+            "L1-K04-FOR",
+            "L1-K06-INC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l1-09-while-and-dowhile",
+          "order": 9,
+          "type": "lesson",
+          "title": "未知次数的探索：while 与 do-while 循环",
+          "subtitle": "攻克任意位数拆数模板与死循环防护",
+          "status": "ready",
+          "contentPath": "level-1/l1-09-while-and-dowhile",
+          "kpIds": [
+            "L1-K03-LOOP",
+            "L1-K04-WHILE"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l1-10-break-continue-debug",
+          "order": 10,
+          "type": "lesson",
+          "title": "急刹车与跳栏杆：break、continue 与调试初体验",
+          "subtitle": "区分跳出与跳过，学会在小熊猫 C++ 中抓出隐藏 Bug",
+          "status": "ready",
+          "contentPath": "level-1/l1-10-break-continue-debug",
+          "kpIds": [
+            "L1-K04-CTRL",
+            "L1-K05-COMMENT",
+            "L1-K02-IDE"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l1-11-l1-review-pitfalls",
+          "order": 11,
+          "type": "review",
+          "title": "第一星域大盘点：L1 全景复习与 10 大避坑专题",
+          "subtitle": "经典 Dev-C++ 5.11 考场适应与错题清零挑战",
+          "status": "ready",
+          "contentPath": "level-1/l1-11-l1-review-pitfalls",
+          "kpIds": [
+            "L1-K01-HW",
+            "L1-K02-IDE",
+            "L1-K03-SEQ",
+            "L1-K04-IF",
+            "L1-K05-IDENT",
+            "L1-K06-ARITH",
+            "L1-K07-INT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l1-12-l1-mock-exam",
+          "order": 12,
+          "type": "review",
+          "title": "机械萌芽岛终极试炼：GESP 一级全真模拟考与复盘",
+          "subtitle": "120 分钟全真机考演练，输出 7 维薄弱点雷达图",
+          "status": "ready",
+          "mockExamId": "l1-mock-01",
+          "kpIds": [
+            "L1-K01-HW",
+            "L1-K02-IDE",
+            "L1-K03-LOOP",
+            "L1-K04-FOR",
+            "L1-K05-VAR",
+            "L1-K06-LOGIC",
+            "L1-K07-FLOAT"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "code": "level-2",
+      "name": "第二星域：齿轮逻辑谷",
+      "shortName": "GESP 2 级",
+      "subtitle": "存储与网络、流程图、ASCII 编码、多层嵌套与基础数学函数",
+      "gradeRange": "四年级下前段（第 2 考期）",
+      "examDurationMinutes": 120,
+      "totalLessons": 14,
+      "accentColor": "#0284C7",
+      "badgeName": "齿轮逻辑谷通关勋章",
+      "description": "理解 RAM/ROM/网络分层与 ASCII 编码，熟练驾驭多层分支/循环嵌套与 abs/sqrt/max/min/rand 函数。",
+      "questionBankPath": "level-2/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l2-mock-01",
+          "title": "GESP C++ 二级全真模拟卷（第一套 · 摸底诊断卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-2/mock-exam-01.json"
+        },
+        {
+          "examId": "l2-mock-02",
+          "title": "GESP C++ 二级全真模拟卷（第二套 · 考前冲刺卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-2/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l2-01-memory-and-languages",
+          "order": 1,
+          "type": "lesson",
+          "title": "电脑的记忆宫殿与编程语言家族（RAM/ROM/Cache + 语言分类）",
+          "subtitle": "搭建存储速度金字塔，理清机器语言、汇编语言与高级语言演进",
+          "status": "ready",
+          "contentPath": "level-2/l2-01-memory-and-languages",
+          "kpIds": [
+            "L2-K01-MEM",
+            "L2-K02-LANG"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l2-02-network-and-ip",
+          "order": 2,
+          "type": "lesson",
+          "title": "跨越星系的信息快递网（LAN/MAN/WAN、TCP/IP 与 IP 地址）",
+          "subtitle": "用快递寄送类比理解网络分类、OSI 七层与 TCP/IP 四层及 IPv4 地址",
+          "status": "ready",
+          "contentPath": "level-2/l2-02-network-and-ip",
+          "kpIds": [
+            "L2-K01-NET-TYPE",
+            "L2-K01-NET-LAYER",
+            "L2-K01-IP"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l2-03-flowchart-blueprint",
+          "order": 3,
+          "type": "lesson",
+          "title": "代码的施工蓝图：流程图符号与三大结构绘制",
+          "subtitle": "认识起止/处理/判断/输入输出框，会读会画顺序、分支与循环流程图",
+          "status": "ready",
+          "contentPath": "level-2/l2-03-flowchart-blueprint",
+          "kpIds": [
+            "L2-K03-FLOW"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l2-04-ascii-cipher",
+          "order": 4,
+          "type": "lesson",
+          "title": "ASCII 密码本：字母大小写与数字字符的魔法互转",
+          "subtitle": "熟记 32/48/65/97 四个核心码值，掌握字符加密与大小写一键转换",
+          "status": "ready",
+          "contentPath": "level-2/l2-04-ascii-cipher",
+          "kpIds": [
+            "L2-K04-ASCII",
+            "L2-K05-IMPLICIT"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l2-05-type-casting",
+          "order": 5,
+          "type": "lesson",
+          "title": "数据变身术：隐式转换、强制转换与精度守卫",
+          "subtitle": "彻底吃透不同类型混合运算的自动提升与 (int)/(double)/(char) 强转",
+          "status": "ready",
+          "contentPath": "level-2/l2-05-type-casting",
+          "kpIds": [
+            "L2-K05-IMPLICIT",
+            "L2-K05-EXPLICIT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l2-06-math-toolbox",
+          "order": 6,
+          "type": "lesson",
+          "title": "数学工具箱：abs、sqrt、max、min 与随机数 rand",
+          "subtitle": "解锁 <cmath> 与 <algorithm> 高频函数，学会用 rand 生成指定区间随机数",
+          "status": "ready",
+          "contentPath": "level-2/l2-06-math-toolbox",
+          "kpIds": [
+            "L2-K08-ABS-SQRT",
+            "L2-K08-MAX-MIN",
+            "L2-K08-RAND"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l2-07-nested-branches",
+          "order": 7,
+          "type": "lesson",
+          "title": "多层分支迷宫：if / switch 嵌套与悬空 else 排雷",
+          "subtitle": "掌握就近配对原则与花括号护盾，清晰拆分复杂多条件判断",
+          "status": "ready",
+          "contentPath": "level-2/l2-07-nested-branches",
+          "kpIds": [
+            "L2-K06-NEST-IF",
+            "L2-K03-FLOW"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l2-08-nested-branch-practice",
+          "order": 8,
+          "type": "lesson",
+          "title": "多层分支综合实战：数字黑洞与三数重排逻辑",
+          "subtitle": "结合 max/min 与多层分支模拟 495 数字黑洞真题",
+          "status": "ready",
+          "contentPath": "level-2/l2-08-nested-branch-practice",
+          "kpIds": [
+            "L2-K06-NEST-IF",
+            "L2-K08-MAX-MIN"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l2-09-nested-loops-clock",
+          "order": 9,
+          "type": "lesson",
+          "title": "时钟齿轮转动！双层循环轨迹与九九乘法表",
+          "subtitle": "建立‘外层管行、内层管列’齿轮思维，准确追踪内外循环执行次数",
+          "status": "ready",
+          "contentPath": "level-2/l2-09-nested-loops-clock",
+          "kpIds": [
+            "L2-K07-NEST-LOOP"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l2-10-matrix-patterns",
+          "order": 10,
+          "type": "lesson",
+          "title": "坐标魔法师：用 (i, j) 玩转 X/H/日/N 字矩阵",
+          "subtitle": "攻克 GESP 二级最高频编程题型：坐标法秒杀各类字符矩阵",
+          "status": "ready",
+          "contentPath": "level-2/l2-10-matrix-patterns",
+          "kpIds": [
+            "L2-K07-PATTERN",
+            "L2-K04-ASCII"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l2-11-nested-enum-basics",
+          "order": 11,
+          "type": "lesson",
+          "title": "多重循环枚举入门：百鸡问题与勾股数探索",
+          "subtitle": "用嵌套循环穷举方案，并学会减少一层循环的巧妙优化",
+          "status": "ready",
+          "contentPath": "level-2/l2-11-nested-enum-basics",
+          "kpIds": [
+            "L2-K07-ENUM",
+            "L2-K07-NEST-LOOP"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l2-12-primes-and-narcissistic",
+          "order": 12,
+          "type": "lesson",
+          "title": "嵌套循环遇上数论与拆数：找素数与自幂数判断",
+          "subtitle": "结合 sqrt() 加速区间找素数，掌握水仙花数与自幂数嵌套判定",
+          "status": "ready",
+          "contentPath": "level-2/l2-12-primes-and-narcissistic",
+          "kpIds": [
+            "L2-K07-ENUM",
+            "L2-K08-ABS-SQRT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l2-13-l2-review-pitfalls",
+          "order": 13,
+          "type": "review",
+          "title": "第二星域大盘点：L2 全景复习与嵌套循环避坑指南",
+          "subtitle": "复盘存储网络/ASCII/矩阵坐标/多层循环高频坑与真题限时演练",
+          "status": "ready",
+          "contentPath": "level-2/l2-13-l2-review-pitfalls",
+          "kpIds": [
+            "L2-K01-MEM",
+            "L2-K02-LANG",
+            "L2-K03-FLOW",
+            "L2-K04-ASCII",
+            "L2-K05-EXPLICIT",
+            "L2-K06-NEST-IF",
+            "L2-K07-PATTERN",
+            "L2-K08-ABS-SQRT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l2-14-l2-mock-exam",
+          "order": 14,
+          "type": "review",
+          "title": "齿轮逻辑谷终极试炼：GESP 二级全真模拟考与复盘",
+          "subtitle": "120 分钟二级全真机考 + 8 维知识块能力雷达图诊断",
+          "status": "ready",
+          "mockExamId": "l2-mock-01",
+          "kpIds": [
+            "L2-K01-MEM",
+            "L2-K02-LANG",
+            "L2-K03-FLOW",
+            "L2-K04-ASCII",
+            "L2-K05-EXPLICIT",
+            "L2-K06-NEST-IF",
+            "L2-K07-ENUM",
+            "L2-K08-MAX-MIN"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "code": "level-3",
+      "name": "第三星域：比特密码城",
+      "shortName": "GESP 3 级",
+      "subtitle": "原反补码、进制转换、位运算、一维数组、字符串与枚举模拟",
+      "gradeRange": "四年级下后段+暑期（第 3 考期）",
+      "examDurationMinutes": 120,
+      "totalLessons": 16,
+      "accentColor": "#2563EB",
+      "badgeName": "比特密码城通关勋章",
+      "description": "打通二进制编码与位运算，掌握一维数组（不含 VLA）与 string 函数，迈出枚举法与模拟法第一步。",
+      "questionBankPath": "level-3/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l3-mock-01",
+          "title": "GESP C++ 三级全真模拟卷（第一套 · 摸底诊断卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-3/mock-exam-01.json"
+        },
+        {
+          "examId": "l3-mock-02",
+          "title": "GESP C++ 三级全真模拟卷（第二套 · 考前冲刺卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-3/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l3-01-math-binary-lamps",
+          "order": 1,
+          "type": "math_bridge",
+          "title": "数学加油站 M01：只有 0 和 1 的魔法世界",
+          "subtitle": "用 8 盏开关灯泡彻底玩懂二进制位权、2 的幂次与十/八/十六进制直觉",
+          "status": "ready",
+          "contentPath": "level-3/l3-01-math-binary-lamps",
+          "kpIds": [
+            "L3-K02-BASE"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l3-02-base-conversion",
+          "order": 2,
+          "type": "lesson",
+          "title": "进制穿梭机：二、八、十、十六进制互转全攻略",
+          "subtitle": "掌握按权展开、短除法倒序取余，以及 2↔8/16 分组秒转法",
+          "status": "ready",
+          "contentPath": "level-3/l3-02-base-conversion",
+          "kpIds": [
+            "L3-K02-BASE"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l3-03-signed-encoding",
+          "order": 3,
+          "type": "lesson",
+          "title": "负数的密码档案：原码、反码与补码",
+          "subtitle": "彻底搞懂 8 位有符号整数正负数编码规则与 -128~127 范围",
+          "status": "ready",
+          "contentPath": "level-3/l3-03-signed-encoding",
+          "kpIds": [
+            "L3-K01-ENCODE"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l3-04-bitwise-ops",
+          "order": 4,
+          "type": "lesson",
+          "title": "位运算超能力：& | ~ ^ << >> 原理与妙用",
+          "subtitle": "用互动实验室玩懂 6 大位运算符、奇偶秒判与异或找孤单数",
+          "status": "ready",
+          "contentPath": "level-3/l3-04-bitwise-ops",
+          "kpIds": [
+            "L3-K03-BITWISE"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l3-05-array-basics",
+          "order": 5,
+          "type": "lesson",
+          "title": "一维数组火车车厢：定长声明（不含 VLA）与下标防越界",
+          "subtitle": "掌握 C++11 标准定长数组定义、下标 0 与防越界铁律",
+          "status": "ready",
+          "contentPath": "level-3/l3-05-array-basics",
+          "kpIds": [
+            "L3-K05-ARR-BASIC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l3-06-array-bucket-stats",
+          "order": 6,
+          "type": "lesson",
+          "title": "桶计数与数组标记：春游点名与频率统计",
+          "subtitle": "用数组下标对号入座，1 行代码搞定去重、查缺席与众数统计",
+          "status": "ready",
+          "contentPath": "level-3/l3-06-array-bucket-stats",
+          "kpIds": [
+            "L3-K05-ARR-APP",
+            "L3-K05-ARR-BASIC"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l3-07-array-traversal-tricks",
+          "order": 7,
+          "type": "lesson",
+          "title": "数组区间扫描：逆序、最值与平衡序列",
+          "subtitle": "掌握原地倒序、寻找倍数与‘切一刀左右和相等’的平衡序列真题",
+          "status": "ready",
+          "contentPath": "level-3/l3-07-array-traversal-tricks",
+          "kpIds": [
+            "L3-K05-ARR-APP",
+            "L3-K05-ARR-BASIC"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l3-08-string-basics",
+          "order": 8,
+          "type": "lesson",
+          "title": "文字加工厂：string 入门、getline 与大小写转换",
+          "subtitle": "用 #include <string> 轻松操作整句文字，攻克混用吃回车坑",
+          "status": "ready",
+          "contentPath": "level-3/l3-08-string-basics",
+          "kpIds": [
+            "L3-K06-STR-BASIC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l3-09-string-functions",
+          "order": 9,
+          "type": "lesson",
+          "title": "字符串魔术工具：find 搜索、substr 截取、replace 替换与分割",
+          "subtitle": "精准掌握 CCF 三级考纲全部字符串核心函数与末尾补符分割术",
+          "status": "ready",
+          "contentPath": "level-3/l3-09-string-functions",
+          "kpIds": [
+            "L3-K06-STR-FUNC"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l3-10-string-practice",
+          "order": 10,
+          "type": "lesson",
+          "title": "字符串综合实战：回文拼接与密码合规安检",
+          "subtitle": "综合运用 substr、逗号分割与字符分类，攻克三级经典字符串真题",
+          "status": "ready",
+          "contentPath": "level-3/l3-10-string-practice",
+          "kpIds": [
+            "L3-K06-STR-FUNC",
+            "L3-K06-STR-BASIC"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l3-11-algo-description",
+          "order": 11,
+          "type": "lesson",
+          "title": "算法总设计师：自然语言、流程图与伪代码三件套",
+          "subtitle": "理解算法的五大核心特征，学会先写伪代码再翻译 C++",
+          "status": "ready",
+          "contentPath": "level-3/l3-11-algo-description",
+          "kpIds": [
+            "L3-K04-DESC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔"
+        },
+        {
+          "id": "l3-12-enum-algorithm",
+          "order": 12,
+          "type": "lesson",
+          "title": "枚举算法：不重不漏的地毯式搜查与范围剪枝",
+          "subtitle": "系统掌握枚举三要素与 j = i + 1 配对法，拿下真题《完全平方数》",
+          "status": "ready",
+          "contentPath": "level-3/l3-12-enum-algorithm",
+          "kpIds": [
+            "L3-K04-ENUM",
+            "L3-K05-ARR-APP"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则"
+        },
+        {
+          "id": "l3-13-sim-algorithm-1",
+          "order": 13,
+          "type": "lesson",
+          "title": "模拟算法（上）：把现实规则精准翻译成 C++ 状态机",
+          "subtitle": "用 STAR 破案四步卡拆解规则题，学会维护当前状态一步步仿真",
+          "status": "ready",
+          "contentPath": "level-3/l3-13-sim-algorithm-1",
+          "kpIds": [
+            "L3-K04-SIM"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        },
+        {
+          "id": "l3-14-sim-algorithm-2",
+          "order": 14,
+          "type": "lesson",
+          "title": "模拟算法（下）：小猫分鱼逆推与“枚举 + 模拟”强强联合",
+          "subtitle": "攻克 2023 年 12 月三级高难度经典真题《小猫分鱼》，打通逆向模拟思维",
+          "status": "ready",
+          "contentPath": "level-3/l3-14-sim-algorithm-2",
+          "kpIds": [
+            "L3-K04-SIM",
+            "L3-K04-ENUM"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l3-15-l3-review-pitfalls",
+          "order": 15,
+          "type": "review",
+          "title": "第三星域大盘点：L3 六大知识块全景复盘与 10 大避坑",
+          "subtitle": "扫清原反补码、进制位运算、定长数组与字符串函数高频坑",
+          "status": "ready",
+          "contentPath": "level-3/l3-15-l3-review-pitfalls",
+          "kpIds": [
+            "L3-K01-ENCODE",
+            "L3-K02-BASE",
+            "L3-K03-BITWISE",
+            "L3-K04-DESC",
+            "L3-K04-ENUM",
+            "L3-K04-SIM",
+            "L3-K05-ARR-BASIC",
+            "L3-K05-ARR-APP",
+            "L3-K06-STR-BASIC",
+            "L3-K06-STR-FUNC"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话"
+        },
+        {
+          "id": "l3-16-l3-mock-exam",
+          "order": 16,
+          "type": "review",
+          "title": "比特密码城终极试炼：GESP 三级全真模拟考与复盘",
+          "subtitle": "120 分钟三级全真机考 + 6 维知识块能力雷达图诊断",
+          "status": "ready",
+          "mockExamId": "l3-mock-01",
+          "kpIds": [
+            "L3-K01-ENCODE",
+            "L3-K02-BASE",
+            "L3-K03-BITWISE",
+            "L3-K04-ENUM",
+            "L3-K05-ARR-APP",
+            "L3-K06-STR-FUNC"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "code": "level-4",
+      "name": "第四星域：函数工坊镇",
+      "shortName": "GESP 4 级",
+      "subtitle": "函数/指针/结构体/二维数组、递推、基础排序、文件读写与异常",
+      "gradeRange": "五年级上（第 4–5 考期）",
+      "examDurationMinutes": 120,
+      "totalLessons": 18,
+      "accentColor": "#4F46E5",
+      "badgeName": "函数工坊镇通关勋章",
+      "description": "掌握模块化函数、指针、结构体与冒泡/插入/选择排序，养成 freopen 文件读写与断点调试习惯。",
+      "questionBankPath": "level-4/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l4-mock-01",
+          "title": "GESP C++ 四级全真模拟卷（第一套 · 摸底诊断卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-4/mock-exam-01.json"
+        },
+        {
+          "examId": "l4-mock-02",
+          "title": "GESP C++ 四级全真模拟卷（第二套 · 考前冲刺卷）",
+          "durationMinutes": 120,
+          "status": "ready",
+          "path": "level-4/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l4-01-math-domino-growth",
+          "order": 1,
+          "type": "math_bridge",
+          "title": "数学加油站 M02：多米诺骨牌与增长竞赛",
+          "subtitle": "直观建立数列递推直觉，看懂多项式 n² 与指数 2ⁿ 增长的惊人差距",
+          "status": "ready",
+          "contentPath": "level-4/l4-01-math-domino-growth",
+          "kpIds": [
+            "L4-K05-RECURRENCE",
+            "L4-K06-COMPLEXITY"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l4-02-function-basics",
+          "order": 2,
+          "type": "lesson",
+          "title": "积木工坊开张：函数的声明、定义、调用与形参实参",
+          "subtitle": "正式揭晓「金字塔原理」！把长代码拆成各司其职的模块化小函数",
+          "status": "ready",
+          "contentPath": "level-4/l4-02-function-basics",
+          "kpIds": [
+            "L4-K04-FUNC-BASIC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l4-03-scope-and-pass",
+          "order": 3,
+          "type": "lesson",
+          "title": "变量住在哪？全局/局部作用域、值传递与引用传递",
+          "subtitle": "彻底破解“函数里改了变量，为什么外面没变”的千古谜案",
+          "status": "ready",
+          "contentPath": "level-4/l4-03-scope-and-pass",
+          "kpIds": [
+            "L4-K04-FUNC-BASIC",
+            "L4-K04-FUNC-PASS"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l4-04-pointer-intro",
+          "order": 4,
+          "type": "lesson",
+          "title": "快递门牌号：指针定义、取址 &、解引用 * 与指针传参",
+          "subtitle": "用写着门牌号的小纸条秒懂指针，集齐值/引用/指针三大传参方式",
+          "status": "ready",
+          "contentPath": "level-4/l4-04-pointer-intro",
+          "kpIds": [
+            "L4-K01-PTR",
+            "L4-K04-FUNC-PASS"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l4-05-array2d-basics",
+          "order": 5,
+          "type": "lesson",
+          "title": "二维矩阵棋盘：二维/多维定长数组（不含 VLA）与遍历",
+          "subtitle": "从一排车厢升级为网格楼房，拿下四级样题《填幻方》",
+          "status": "ready",
+          "contentPath": "level-4/l4-05-array2d-basics",
+          "kpIds": [
+            "L4-K02-ARR2D"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l4-06-array2d-submatrix",
+          "order": 6,
+          "type": "lesson",
+          "title": "二维矩阵实战：方向数组与 4×4 黑白方块侦测",
+          "subtitle": "学会 dr/dc 方向数组查邻居，攻克真题《黑白方块》",
+          "status": "ready",
+          "contentPath": "level-4/l4-06-array2d-submatrix",
+          "kpIds": [
+            "L4-K02-ARR2D",
+            "L4-K04-FUNC-BASIC"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l4-07-struct-basics",
+          "order": 7,
+          "type": "lesson",
+          "title": "角色属性卡：结构体定义、结构体数组与字典查找",
+          "subtitle": "把多类型属性打包进自定义信息卡，攻克真题《小杨的字典》",
+          "status": "ready",
+          "contentPath": "level-4/l4-07-struct-basics",
+          "kpIds": [
+            "L4-K03-STRUCT"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l4-08-struct-advanced",
+          "order": 8,
+          "type": "lesson",
+          "title": "结构体进阶：嵌套结构体、结构体指针 -> 与 const 护盾",
+          "subtitle": "吃透四级考纲结构体全部高阶细节：嵌套、-> 与 const 常引用",
+          "status": "ready",
+          "contentPath": "level-4/l4-08-struct-advanced",
+          "kpIds": [
+            "L4-K03-STRUCT",
+            "L4-K01-PTR",
+            "L4-K04-FUNC-PASS"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l4-09-recurrence-1d",
+          "order": 9,
+          "type": "lesson",
+          "title": "多米诺骨牌倒下！一维递推：爬楼梯与 Recamán 数列",
+          "subtitle": "学会站在终点看最后一步推公式，攻克真题《Recamán》",
+          "status": "ready",
+          "contentPath": "level-4/l4-09-recurrence-1d",
+          "kpIds": [
+            "L4-K05-RECURRENCE"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l4-10-recurrence-2d",
+          "order": 10,
+          "type": "lesson",
+          "title": "二维递推升级：网格寻路方案数与杨辉三角雏形",
+          "subtitle": "把多米诺骨牌搬上二维棋盘，体验 f[i][j] 填表递推的惊艳魅力",
+          "status": "ready",
+          "contentPath": "level-4/l4-10-recurrence-2d",
+          "kpIds": [
+            "L4-K05-RECURRENCE",
+            "L4-K02-ARR2D"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l4-11-sort-bubble-select",
+          "order": 11,
+          "type": "lesson",
+          "title": "排队整理大师（上）：内/外排序、冒泡排序与选择排序",
+          "subtitle": "用交互排序动画实验室看懂冒泡与选择排序每一步",
+          "status": "ready",
+          "contentPath": "level-4/l4-11-sort-bubble-select",
+          "kpIds": [
+            "L4-K06-SORT-ALGO",
+            "L4-K06-COMPLEXITY"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l4-12-sort-insert-stability",
+          "order": 12,
+          "type": "lesson",
+          "title": "排队整理大师（下）：插入排序、排序稳定性与 std::sort",
+          "subtitle": "用理扑克牌学会插入排序，吃透三大排序对比与多关键字 cmp",
+          "status": "ready",
+          "contentPath": "level-4/l4-12-sort-insert-stability",
+          "kpIds": [
+            "L4-K06-SORT-ALGO",
+            "L4-K06-COMPLEXITY",
+            "L4-K03-STRUCT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l4-13-complexity-basics",
+          "order": 13,
+          "type": "lesson",
+          "title": "算法体检仪：时间与空间复杂度估算（多项式 vs 指数）",
+          "subtitle": "学会用大 O 记号给代码测速称重，看穿超时与爆内存的秘密",
+          "status": "ready",
+          "contentPath": "level-4/l4-13-complexity-basics",
+          "kpIds": [
+            "L4-K06-COMPLEXITY"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l4-14-file-io",
+          "order": 14,
+          "type": "lesson",
+          "title": "数据档案室：freopen 文件重定向（CSP 必备！）与文件读写",
+          "subtitle": "打通 CSP-J/S 复赛生死线：2 行 freopen + fstream 流操作",
+          "status": "ready",
+          "contentPath": "level-4/l4-14-file-io",
+          "kpIds": [
+            "L4-K07-FILE"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l4-15-exception-handling",
+          "order": 15,
+          "type": "lesson",
+          "title": "程序安全气囊：try / catch / throw 异常处理机制",
+          "subtitle": "当程序遇上除数为 0 或非法越界时优雅接住错误、不崩溃退出",
+          "status": "ready",
+          "contentPath": "level-4/l4-15-exception-handling",
+          "kpIds": [
+            "L4-K08-EXCEPT"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l4-16-devcpp-debug-pro",
+          "order": 16,
+          "type": "lesson",
+          "title": "排错大师课：小熊猫 C++ / Dev-C++ 断点与 Watch 监视实战",
+          "subtitle": "正式解锁单步断点调试技能，结合真题《进制转换》实战排雷",
+          "status": "ready",
+          "contentPath": "level-4/l4-16-devcpp-debug-pro",
+          "kpIds": [
+            "L4-K04-FUNC-BASIC",
+            "L4-K01-PTR"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l4-17-l4-review-pitfalls",
+          "order": 17,
+          "type": "review",
+          "title": "第四星域大盘点：L4 八大知识块全景复盘与 10 大避坑",
+          "subtitle": "收官 Phase 2（1–4 级基础语法全景）！扫清 10 大高频失分红灯",
+          "status": "ready",
+          "contentPath": "level-4/l4-17-l4-review-pitfalls",
+          "kpIds": [
+            "L4-K01-PTR",
+            "L4-K02-ARR2D",
+            "L4-K03-STRUCT",
+            "L4-K04-FUNC-BASIC",
+            "L4-K04-FUNC-PASS",
+            "L4-K05-RECURRENCE",
+            "L4-K06-SORT-ALGO",
+            "L4-K06-COMPLEXITY",
+            "L4-K07-FILE",
+            "L4-K08-EXCEPT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l4-18-l4-mock-exam",
+          "order": 18,
+          "type": "review",
+          "title": "函数工坊镇终极试炼：GESP 四级全真模拟考与复盘",
+          "subtitle": "120 分钟四级全真机考 + 8 维知识块能力雷达图诊断",
+          "status": "ready",
+          "mockExamId": "l4-mock-01",
+          "kpIds": [
+            "L4-K01-PTR",
+            "L4-K02-ARR2D",
+            "L4-K03-STRUCT",
+            "L4-K04-FUNC-PASS",
+            "L4-K05-RECURRENCE",
+            "L4-K06-SORT-ALGO",
+            "L4-K07-FILE",
+            "L4-K08-EXCEPT"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "code": "level-5",
+      "name": "第五星域：数论秘境塔",
+      "shortName": "GESP 5 级",
+      "subtitle": "初等数论、高精度、链表、二分、递归分治（归并/快排）与贪心",
+      "gradeRange": "五年级下前段+寒假（第 6–7 考期）",
+      "examDurationMinutes": 180,
+      "totalLessons": 20,
+      "accentColor": "#7C3AED",
+      "badgeName": "数论秘境塔通关勋章",
+      "description": "跨越算法分水岭（含 3 节数学前置加油站），进入 180 分钟高阶机考节奏，掌握经典核心算法。",
+      "questionBankPath": "level-5/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l5-mock-01",
+          "title": "GESP C++ 五级全真模拟卷（第一套 · 180 分钟摸底卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-5/mock-exam-01.json"
+        },
+        {
+          "examId": "l5-mock-02",
+          "title": "GESP C++ 五级全真模拟卷（第二套 · 180 分钟冲刺卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-5/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l5-01-math-clock-mod",
+          "order": 1,
+          "type": "math_bridge",
+          "title": "数学加油站 M03：时钟上的余数魔法与乐高唯一分解",
+          "subtitle": "用时钟表盘秒懂同余防溢出，用乐高积木理解唯一分解与约数个数公式",
+          "status": "ready",
+          "contentPath": "level-5/l5-01-math-clock-mod",
+          "kpIds": [
+            "L5-K01-THEORY",
+            "L5-K01-FACTOR"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l5-02-math-log-scale",
+          "order": 2,
+          "type": "math_bridge",
+          "title": "数学加油站 M04：对半切西瓜的威力（对数 log₂n 与复杂度标尺）",
+          "subtitle": "用 1~1000 猜数字 10 步锁真相建立对数直觉，打通五级 O(log n) 与 O(n log n) 复杂度估算！",
+          "status": "ready",
+          "contentPath": "level-5/l5-02-math-log-scale",
+          "kpIds": [
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l5-03-math-greedy-counter",
+          "order": 3,
+          "type": "math_bridge",
+          "title": "数学加油站 M05：贪心能不能赢？外星怪币反例法",
+          "subtitle": "对比人民币找零与外星怪币（1/3/4 凑 6），学会反例证伪避坑法",
+          "status": "ready",
+          "contentPath": "level-5/l5-03-math-greedy-counter",
+          "kpIds": [
+            "L5-K08-GREEDY"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l5-04-gcd-lcm-euclid",
+          "order": 4,
+          "type": "lesson",
+          "title": "欧几里得辗转相除法：最大公约数 GCD 与最小公倍数 LCM",
+          "subtitle": "O(log n) 闪电求 GCD，牢记先除后乘防 LCM 溢出",
+          "status": "ready",
+          "contentPath": "level-5/l5-04-gcd-lcm-euclid",
+          "kpIds": [
+            "L5-K01-THEORY",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l5-05-prime-factorization",
+          "order": 5,
+          "type": "lesson",
+          "title": "拆开数字的乐高积木：试除法质因数分解与唯一分解定理",
+          "subtitle": "O(√n) 拆分 10^12 大数，拿下高频真题《因数分解》",
+          "status": "ready",
+          "contentPath": "level-5/l5-05-prime-factorization",
+          "kpIds": [
+            "L5-K01-FACTOR",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l5-06-sieve-eratosthenes",
+          "order": 6,
+          "type": "lesson",
+          "title": "素数捕捉网（上）：埃拉托斯特尼筛法与平方倍数筛",
+          "subtitle": "O(n log log n) 极速捞出百万素数，搭配前缀和 O(1) 秒查区间",
+          "status": "ready",
+          "contentPath": "level-5/l5-06-sieve-eratosthenes",
+          "kpIds": [
+            "L5-K01-SIEVE",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l5-07-sieve-euler",
+          "order": 7,
+          "type": "lesson",
+          "title": "素数捕捉网（下）：欧拉线性筛法 O(n) 终极加速",
+          "subtitle": "一句 i % primes[j] == 0 刹车让每个合数只被最小质因数筛 1 次",
+          "status": "ready",
+          "contentPath": "level-5/l5-07-sieve-euler",
+          "kpIds": [
+            "L5-K01-SIEVE",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l5-08-bigint-add-sub",
+          "order": 8,
+          "type": "lesson",
+          "title": "超大数字计算器（上）：数组模拟高精度加法与减法",
+          "subtitle": "倒序对齐数组 + 进借位 + 去前导零，突破 500 位数字运算极限",
+          "status": "ready",
+          "contentPath": "level-5/l5-08-bigint-add-sub",
+          "kpIds": [
+            "L5-K03-BIGINT-AS"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l5-09-bigint-mul-div",
+          "order": 9,
+          "type": "lesson",
+          "title": "超大数字计算器（下）：数组模拟高精度乘法与除法",
+          "subtitle": "吃透 C[i+j] 错位累加高乘高与从高位顺除的高除低模板",
+          "status": "ready",
+          "contentPath": "level-5/l5-09-bigint-mul-div",
+          "kpIds": [
+            "L5-K03-BIGINT-MD"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l5-10-linked-list-single",
+          "order": 10,
+          "type": "lesson",
+          "title": "可拆装的寻宝车厢（上）：单链表的增删查与原地反转",
+          "subtitle": "掌握先连后断插删原则、虚拟头节点与三指针原地反转",
+          "status": "ready",
+          "contentPath": "level-5/l5-10-linked-list-single",
+          "kpIds": [
+            "L5-K04-LIST"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l5-11-linked-list-double-circle",
+          "order": 11,
+          "type": "lesson",
+          "title": "可拆装的寻宝车厢（下）：双链表、循环链表与约瑟夫问题",
+          "subtitle": "对比三大链表结构，用静态循环链表秒杀约瑟夫报数环",
+          "status": "ready",
+          "contentPath": "level-5/l5-11-linked-list-double-circle",
+          "kpIds": [
+            "L5-K04-LIST"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l5-12-recursion-and-memo",
+          "order": 12,
+          "type": "lesson",
+          "title": "俄罗斯套娃的艺术：递归、调用栈复杂度与记忆化优化",
+          "subtitle": "吃透递归两要素与汉诺塔，用 memo[] 把 O(2ⁿ) 一秒提速成 O(n)",
+          "status": "ready",
+          "contentPath": "level-5/l5-12-recursion-and-memo",
+          "kpIds": [
+            "L5-K06-RECURSION",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l5-13-divide-merge-sort",
+          "order": 13,
+          "type": "lesson",
+          "title": "分而治之（上）：归并排序原理、稳定 O(n log n) 与逆序对",
+          "subtitle": "手写稳定 O(n log n) 归并排序并顺手秒杀十万级逆序对",
+          "status": "ready",
+          "contentPath": "level-5/l5-13-divide-merge-sort",
+          "kpIds": [
+            "L5-K07-DIVIDE",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l5-14-divide-quick-sort",
+          "order": 14,
+          "type": "lesson",
+          "title": "分而治之（下）：快速排序、基准划分与最坏退化分析",
+          "subtitle": "掌握中值基准防退化快排，背牢归并 vs 快排全部考点",
+          "status": "ready",
+          "contentPath": "level-5/l5-14-divide-quick-sort",
+          "kpIds": [
+            "L5-K07-DIVIDE",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l5-15-binary-search",
+          "order": 15,
+          "type": "lesson",
+          "title": "猜数字的最高境界（上）：有序数组二分查找与防死循环模板",
+          "subtitle": "用闭区间 + ans 记录万能模板实现 0 死循环 O(log n) 边界定位",
+          "status": "ready",
+          "contentPath": "level-5/l5-15-binary-search",
+          "kpIds": [
+            "L5-K05-BSEARCH",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l5-16-binary-answer",
+          "order": 16,
+          "type": "lesson",
+          "title": "猜数字的最高境界（下）：二分答案与单调性 check(mid)",
+          "subtitle": "把“最大值最小 / 最小值最大”难题变成简单判断题",
+          "status": "ready",
+          "contentPath": "level-5/l5-16-binary-answer",
+          "kpIds": [
+            "L5-K05-BANSWER",
+            "L5-K02-COMPLEXITY"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l5-17-greedy-classic",
+          "order": 17,
+          "type": "lesson",
+          "title": "只看眼前的智慧（上）：排队接水与区间活动选择模型",
+          "subtitle": "吃透短作业优先与结束时间最早两大经典排序贪心母模型",
+          "status": "ready",
+          "contentPath": "level-5/l5-17-greedy-classic",
+          "kpIds": [
+            "L5-K08-GREEDY"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l5-18-greedy-practice",
+          "order": 18,
+          "type": "lesson",
+          "title": "只看眼前的智慧（下）：巧夺大奖与五级贪心综合实战",
+          "subtitle": "掌握高奖金优先 + 截止倒找最晚空档策略，拿下真题《巧夺大奖》",
+          "status": "ready",
+          "contentPath": "level-5/l5-18-greedy-practice",
+          "kpIds": [
+            "L5-K08-GREEDY"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l5-19-l5-review-pitfalls",
+          "order": 19,
+          "type": "review",
+          "title": "第五星域大盘点：L5 八大知识块全景、180 分钟策略与 10 大避坑",
+          "subtitle": "适应 3 小时高阶机考节奏与巧拿部分分策略，清零五级红灯坑",
+          "status": "ready",
+          "contentPath": "level-5/l5-19-l5-review-pitfalls",
+          "kpIds": [
+            "L5-K01-THEORY",
+            "L5-K01-FACTOR",
+            "L5-K01-SIEVE",
+            "L5-K02-COMPLEXITY",
+            "L5-K03-BIGINT-AS",
+            "L5-K03-BIGINT-MD",
+            "L5-K04-LIST",
+            "L5-K05-BSEARCH",
+            "L5-K05-BANSWER",
+            "L5-K06-RECURSION",
+            "L5-K07-DIVIDE",
+            "L5-K08-GREEDY"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l5-20-l5-mock-exam",
+          "order": 20,
+          "type": "review",
+          "title": "数论秘境塔终极试炼：180 分钟 GESP 五级全真模拟考与复盘",
+          "subtitle": "180 分钟五级高阶机考 + 8 维知识块能力雷达图诊断",
+          "status": "ready",
+          "mockExamId": "l5-mock-01",
+          "kpIds": [
+            "L5-K01-SIEVE",
+            "L5-K02-COMPLEXITY",
+            "L5-K03-BIGINT-AS",
+            "L5-K04-LIST",
+            "L5-K05-BANSWER",
+            "L5-K06-RECURSION",
+            "L5-K07-DIVIDE",
+            "L5-K08-GREEDY"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "code": "level-6",
+      "name": "第六星域：森罗决策林",
+      "shortName": "GESP 6 级",
+      "subtitle": "树与二叉树、哈夫曼/格雷编码、DFS/BFS、一维 DP 与背包、OOP 与栈队列",
+      "gradeRange": "五年级下后段+暑期（第 8–9 考期）",
+      "examDurationMinutes": 180,
+      "totalLessons": 18,
+      "accentColor": "#9333EA",
+      "badgeName": "森罗决策林通关勋章",
+      "description": "掌握树形结构、深搜/广搜与简单动态规划（含 2 节数学前置加油站），建立面向对象与线性表思维。",
+      "questionBankPath": "level-6/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l6-mock-01",
+          "title": "GESP C++ 六级全真模拟卷（第一套 · 180 分钟摸底卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-6/mock-exam-01.json"
+        },
+        {
+          "examId": "l6-mock-02",
+          "title": "GESP C++ 六级全真模拟卷（第二套 · 180 分钟冲刺卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-6/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l6-01-math-tree-family",
+          "order": 1,
+          "type": "math_bridge",
+          "title": "数学加油站 M06：家谱与二进制分支（树的规律与格雷码直觉）",
+          "subtitle": "用家族谱系掌握树的边数 n-1、完全二叉树 2i/2i+1 编号与密码锁相邻单比特翻转",
+          "status": "ready",
+          "contentPath": "level-6/l6-01-math-tree-family",
+          "kpIds": [
+            "L6-K01-TREE-BASIC",
+            "L6-K02-CODING"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l6-02-math-dp-notebook",
+          "order": 2,
+          "type": "math_bridge",
+          "title": "数学加油站 M07：寻宝记录本（从递归到动态规划状态表）",
+          "subtitle": "用“翻开记录本做最优决策”零压力看透动态规划三要素：状态、转移与边界",
+          "status": "ready",
+          "contentPath": "level-6/l6-02-math-dp-notebook",
+          "kpIds": [
+            "L6-K04-DP-LINEAR"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l6-03-stack-basics",
+          "order": 3,
+          "type": "lesson",
+          "title": "叠盘子的艺术：栈（LIFO）、std::stack 与括号匹配",
+          "subtitle": "吃透后进先出原则、合法出栈序列判定与括号匹配经典模板",
+          "status": "ready",
+          "contentPath": "level-6/l6-03-stack-basics",
+          "kpIds": [
+            "L6-K06-STACK-QUEUE"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l6-04-queue-and-circular",
+          "order": 4,
+          "type": "lesson",
+          "title": "排队的规矩：队列（FIFO）与防假溢出的循环队列",
+          "subtitle": "掌握先进先出队列、STL std::queue，以及六级客观题必考的循环队列取模公式",
+          "status": "ready",
+          "contentPath": "level-6/l6-04-queue-and-circular",
+          "kpIds": [
+            "L6-K06-STACK-QUEUE"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l6-05-tree-and-traversals",
+          "order": 5,
+          "type": "lesson",
+          "title": "倒立的魔法森林：二叉树构造与前/中/后/层序遍历",
+          "subtitle": "3 分钟记牢前中后层四种遍历，掌握已知前+中序或后+中序唯一还原二叉树",
+          "status": "ready",
+          "contentPath": "level-6/l6-05-tree-and-traversals",
+          "kpIds": [
+            "L6-K01-TREE-BASIC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l6-06-special-trees",
+          "order": 6,
+          "type": "lesson",
+          "title": "特种二叉树三剑客：完全二叉树、BST 与哈夫曼树",
+          "subtitle": "精准辨析 CCF 六级必考三大特种树的结构特征、构造规则与高频性质",
+          "status": "ready",
+          "contentPath": "level-6/l6-06-special-trees",
+          "kpIds": [
+            "L6-K01-TREE-TYPES"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l6-07-huffman-and-gray",
+          "order": 7,
+          "type": "lesson",
+          "title": "基于树的压缩与防错密码：哈夫曼编码与格雷编码",
+          "subtitle": "吃透前缀无二义性压缩原理，并用一行位运算 n ^ (n >> 1) 秒算第 n 个格雷码",
+          "status": "ready",
+          "contentPath": "level-6/l6-07-huffman-and-gray",
+          "kpIds": [
+            "L6-K02-CODING"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l6-08-dfs-backtracking",
+          "order": 8,
+          "type": "lesson",
+          "title": "迷宫双雄（上）：深度优先搜索（DFS）与回溯剪枝",
+          "subtitle": "用交互迷宫实验室亲眼看懂一条路走到黑与退步撤销现场的深搜回溯魔法",
+          "status": "ready",
+          "contentPath": "level-6/l6-08-dfs-backtracking",
+          "kpIds": [
+            "L6-K03-DFS"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l6-09-bfs-shortest-path",
+          "order": 9,
+          "type": "lesson",
+          "title": "迷宫双雄（下）：广度优先搜索（BFS）与迷宫最短路",
+          "subtitle": "水波纹逐层扩散！用队列 BFS 保证第一次碰见终点必是最短步数",
+          "status": "ready",
+          "contentPath": "level-6/l6-09-bfs-shortest-path",
+          "kpIds": [
+            "L6-K03-BFS",
+            "L6-K06-STACK-QUEUE"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l6-10-tree-search-practice",
+          "order": 10,
+          "type": "lesson",
+          "title": "树上搜索综合实战：BST 查找插入与共同祖先（P10109）",
+          "subtitle": "掌握二叉排序树递归查找插入，攻克 2023 年 12 月六级真题《工作沟通》",
+          "status": "ready",
+          "contentPath": "level-6/l6-10-tree-search-practice",
+          "kpIds": [
+            "L6-K01-TREE-TYPES",
+            "L6-K03-DFS",
+            "L6-K03-BFS"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l6-11-dp-linear-1d",
+          "order": 11,
+          "type": "lesson",
+          "title": "动态规划启蒙：一维线性 DP（最大子段和与闯关游戏）",
+          "subtitle": "练成动态规划四步曲，横扫《下楼梯》与《闯关游戏》",
+          "status": "ready",
+          "contentPath": "level-6/l6-11-dp-linear-1d",
+          "kpIds": [
+            "L6-K04-DP-LINEAR"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l6-12-dp-knapsack-01",
+          "order": 12,
+          "type": "lesson",
+          "title": "背包九讲入门（上）：0-1 背包（二维填表与一维倒序滚动）",
+          "subtitle": "亲手操作交互式 DP 填表实验室，彻底搞懂 0-1 背包与倒序神技",
+          "status": "ready",
+          "contentPath": "level-6/l6-12-dp-knapsack-01",
+          "kpIds": [
+            "L6-K04-DP-KNAPSACK"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l6-13-dp-knapsack-complete",
+          "order": 13,
+          "type": "lesson",
+          "title": "背包九讲入门（下）：完全背包（正序滚动）与整数拆分（P11246）",
+          "subtitle": "从倒序变正序秒通完全背包与 2024 年 9 月六级真题《小杨和整数拆分》",
+          "status": "ready",
+          "contentPath": "level-6/l6-13-dp-knapsack-complete",
+          "kpIds": [
+            "L6-K04-DP-KNAPSACK"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l6-14-oop-class-basics",
+          "order": 14,
+          "type": "lesson",
+          "title": "面向对象初体验：类（class）、对象与构造/析构函数",
+          "subtitle": "用星舰蓝图吃透 C++ class、访问权限、构造函数与析构函数",
+          "status": "ready",
+          "contentPath": "level-6/l6-14-oop-class-basics",
+          "kpIds": [
+            "L6-K05-OOP"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "MECE 逻辑树"
+        },
+        {
+          "id": "l6-15-oop-three-pillars",
+          "order": 15,
+          "type": "lesson",
+          "title": "面向对象三大特征：封装、继承与多态（含 virtual 虚函数）",
+          "subtitle": "看懂公有继承、派生类构造顺序与虚函数动态多态的终极魔力",
+          "status": "ready",
+          "contentPath": "level-6/l6-15-oop-three-pillars",
+          "kpIds": [
+            "L6-K05-OOP"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "金字塔原理"
+        },
+        {
+          "id": "l6-16-stack-queue-tree-combo",
+          "order": 16,
+          "type": "lesson",
+          "title": "六级综合演练：表达式树/后缀求值与真题大练兵（P10721）",
+          "subtitle": "玩转后缀表达式栈求值，打通栈、树与动态规划综合编程题",
+          "status": "ready",
+          "contentPath": "level-6/l6-16-stack-queue-tree-combo",
+          "kpIds": [
+            "L6-K06-STACK-QUEUE",
+            "L6-K01-TREE-BASIC",
+            "L6-K04-DP-LINEAR"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        },
+        {
+          "id": "l6-17-l6-review-pitfalls",
+          "order": 17,
+          "type": "review",
+          "title": "六级全景复盘：六大知识块思维导图与 10 大避坑红灯榜",
+          "subtitle": "出征 180 分钟六级全真模考前，清零六级十大隐形地雷",
+          "status": "ready",
+          "contentPath": "level-6/l6-17-l6-review-pitfalls",
+          "kpIds": [
+            "L6-K01-TREE-BASIC",
+            "L6-K01-TREE-TYPES",
+            "L6-K02-CODING",
+            "L6-K03-DFS",
+            "L6-K03-BFS",
+            "L6-K04-DP-LINEAR",
+            "L6-K04-DP-KNAPSACK",
+            "L6-K05-OOP",
+            "L6-K06-STACK-QUEUE"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "PREP 表达法"
+        },
+        {
+          "id": "l6-18-l6-mock-exam",
+          "order": 18,
+          "type": "review",
+          "title": "森罗决策林终极试炼：180 分钟 GESP 六级全真模拟考与复盘",
+          "subtitle": "180 分钟六级高阶机考 + 6 维知识块能力雷达图诊断",
+          "status": "ready",
+          "mockExamId": "l6-mock-01",
+          "kpIds": [
+            "L6-K01-TREE-BASIC",
+            "L6-K02-CODING",
+            "L6-K03-DFS",
+            "L6-K03-BFS",
+            "L6-K04-DP-LINEAR",
+            "L6-K04-DP-KNAPSACK",
+            "L6-K05-OOP",
+            "L6-K06-STACK-QUEUE"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "STAR 模型"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "code": "level-7",
+      "name": "第七星域：星际航路网",
+      "shortName": "GESP 7 级",
+      "subtitle": "高阶数学库函数、二维与区间 DP、图遍历与泛洪、哈希表",
+      "gradeRange": "六年级上（第 10 考期 · CSP-J 衔接线）",
+      "examDurationMinutes": 180,
+      "totalLessons": 18,
+      "accentColor": "#C026D3",
+      "badgeName": "星际航路网通关勋章",
+      "description": "攻克复杂动态规划、图论遍历、泛洪算法与哈希应用，冲刺 80+ 分并衔接 CSP-J。",
+      "questionBankPath": "level-7/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l7-mock-01",
+          "title": "GESP C++ 七级全真模拟卷（第一套 · 180 分钟摸底卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-7/mock-exam-01.json"
+        },
+        {
+          "examId": "l7-mock-02",
+          "title": "GESP C++ 七级全真模拟卷（第二套 · 180 分钟冲刺卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-7/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l7-01-math-functions",
+          "order": 1,
+          "type": "math_bridge",
+          "title": "数学加油站 M08：摩天轮与指数爆炸",
+          "subtitle": "用座舱高度理解 sin/cos，用细菌分裂理解 exp 与 log 互逆",
+          "status": "ready",
+          "contentPath": "level-7/l7-01-math-functions",
+          "kpIds": [
+            "L7-K01-MATH-LIB"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l7-02-math-graph-coordinate",
+          "order": 2,
+          "type": "math_bridge",
+          "title": "数学加油站 M09：地铁线路图抽象法",
+          "subtitle": "把车站变成点、轨道变成边，数出每个换乘站的度",
+          "status": "ready",
+          "contentPath": "level-7/l7-02-math-graph-coordinate",
+          "kpIds": [
+            "L7-K03-GRAPH-BASIC"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l7-03-dp-2d-grid",
+          "order": 3,
+          "type": "lesson",
+          "title": "二维路径 DP：只能向右或向下",
+          "subtitle": "定义 dp[i][j] 为到达该格的路线数，障碍格保持为 0",
+          "status": "ready",
+          "contentPath": "level-7/l7-03-dp-2d-grid",
+          "kpIds": [
+            "L7-K02-DP-2D"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l7-04-dp-lis-lcs",
+          "order": 4,
+          "type": "lesson",
+          "title": "最长上升子序列（LIS）",
+          "subtitle": "dp[i] 表示以第 i 个数结尾的最长上升长度",
+          "status": "ready",
+          "contentPath": "level-7/l7-04-dp-lis-lcs",
+          "kpIds": [
+            "L7-K02-DP-LIS-LCS"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l7-05-dp-interval",
+          "order": 5,
+          "type": "lesson",
+          "title": "区间 DP：石子合并的最后一刀",
+          "subtitle": "按区间长度枚举，最后一次分割点决定代价",
+          "status": "ready",
+          "contentPath": "level-7/l7-05-dp-interval",
+          "kpIds": [
+            "L7-K02-DP-INTERVAL"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l7-06-dp-optimization",
+          "order": 6,
+          "type": "lesson",
+          "title": "最长公共子序列（LCS）与滚动数组",
+          "subtitle": "字符相等走斜上方，不相等取上或左的较大值",
+          "status": "ready",
+          "contentPath": "level-7/l7-06-dp-optimization",
+          "kpIds": [
+            "L7-K02-DP-LIS-LCS"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l7-07-graph-storage",
+          "order": 7,
+          "type": "lesson",
+          "title": "邻接矩阵与邻接表",
+          "subtitle": "稠密小图用矩阵，稀疏大图用 vector 邻接表",
+          "status": "ready",
+          "contentPath": "level-7/l7-07-graph-storage",
+          "kpIds": [
+            "L7-K03-GRAPH-BASIC"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l7-08-graph-dfs-bfs",
+          "order": 8,
+          "type": "lesson",
+          "title": "图的 BFS：边数最少的航线",
+          "subtitle": "图可能有环，入队瞬间标记距离",
+          "status": "ready",
+          "contentPath": "level-7/l7-08-graph-dfs-bfs",
+          "kpIds": [
+            "L7-K03-GRAPH-TRAV"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l7-09-flood-fill",
+          "order": 9,
+          "type": "lesson",
+          "title": "泛洪染色：数清岛屿",
+          "subtitle": "从一个陆地格向四方向扩展，整座岛只计数一次",
+          "status": "ready",
+          "contentPath": "level-7/l7-09-flood-fill",
+          "kpIds": [
+            "L7-K04-FLOOD-FILL"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l7-10-multi-source-flood",
+          "order": 10,
+          "type": "lesson",
+          "title": "多源 BFS：最近的火焰",
+          "subtitle": "所有火源以距离 0 同时入队",
+          "status": "ready",
+          "contentPath": "level-7/l7-10-multi-source-flood",
+          "kpIds": [
+            "L7-K04-FLOOD-FILL"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l7-11-hash-theory",
+          "order": 11,
+          "type": "lesson",
+          "title": "哈希表：抽屉编号与冲突",
+          "subtitle": "哈希函数选桶，拉链法处理同一个桶里的多个钥匙",
+          "status": "ready",
+          "contentPath": "level-7/l7-11-hash-theory",
+          "kpIds": [
+            "L7-K05-HASH-BASIC"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l7-12-hash-stl",
+          "order": 12,
+          "type": "lesson",
+          "title": "unordered_map：单词出现次数",
+          "subtitle": "平均 O(1) 查询，但不保证遍历顺序",
+          "status": "ready",
+          "contentPath": "level-7/l7-12-hash-stl",
+          "kpIds": [
+            "L7-K05-HASH-APP"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l7-13-hash-string",
+          "order": 13,
+          "type": "lesson",
+          "title": "字母频次签名：判断异位词",
+          "subtitle": "两串字符排序后相同，或 26 个字母计数互相抵消",
+          "status": "ready",
+          "contentPath": "level-7/l7-13-hash-string",
+          "kpIds": [
+            "L7-K05-HASH-APP"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l7-14-graph-hash-combo",
+          "order": 14,
+          "type": "lesson",
+          "title": "共同好友：邻接表加上哈希集合",
+          "subtitle": "遍历一人的朋友，在另一人的集合里 O(1) 询问",
+          "status": "ready",
+          "contentPath": "level-7/l7-14-graph-hash-combo",
+          "kpIds": [
+            "L7-K03-GRAPH-TRAV",
+            "L7-K05-HASH-APP"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l7-15-l7-review",
+          "order": 15,
+          "type": "review",
+          "title": "七级复盘：十条真正会丢分的红灯",
+          "subtitle": "用一张选型表区分 DP、BFS、泛洪和哈希",
+          "status": "ready",
+          "contentPath": "level-7/l7-15-l7-review",
+          "kpIds": [
+            "L7-K02-DP-2D",
+            "L7-K02-DP-LIS-LCS",
+            "L7-K03-GRAPH-TRAV",
+            "L7-K04-FLOOD-FILL",
+            "L7-K05-HASH-APP"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l7-16-csp-bridge",
+          "order": 16,
+          "type": "review",
+          "title": "CSP-J 衔接：先看 n 再写算法",
+          "subtitle": "GESP 可多次提交，CSP 复赛没有实时分数",
+          "status": "ready",
+          "contentPath": "level-7/l7-16-csp-bridge",
+          "kpIds": [
+            "L7-K03-GRAPH-TRAV",
+            "L7-K02-DP-2D"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l7-17-l7-mock-prep",
+          "order": 17,
+          "type": "review",
+          "title": "180 分钟节奏：50、110、20",
+          "subtitle": "先稳 50 分客观题，再分层完成两道编程题",
+          "status": "ready",
+          "contentPath": "level-7/l7-17-l7-mock-prep",
+          "kpIds": [
+            "L7-K05-HASH-APP",
+            "L7-K02-DP-2D"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l7-18-l7-mock-exam",
+          "order": 18,
+          "type": "review",
+          "title": "星际航路网终极试炼",
+          "subtitle": "进入 180 分钟双套模拟卷，交卷后看知识块雷达图",
+          "status": "ready",
+          "contentPath": "level-7/l7-18-l7-mock-exam",
+          "kpIds": [
+            "L7-K02-DP-2D",
+            "L7-K03-GRAPH-TRAV",
+            "L7-K05-HASH-APP"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）",
+          "mockExamId": "l7-mock-01"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "code": "level-8",
+      "name": "第八星域：智慧巅峰殿",
+      "shortName": "GESP 8 级",
+      "subtitle": "计数/排列组合/杨辉三角、倍增、初中几何代数、MST/最短路与算法优化",
+      "gradeRange": "六年级下（第 11–12 考期 · CSP 毕业级）",
+      "examDurationMinutes": 180,
+      "totalLessons": 18,
+      "accentColor": "#D97706",
+      "badgeName": "智慧巅峰殿大师勋章",
+      "description": "集齐组合计数、倍增、几何、最小生成树与最短路，完成 GESP 到 CSP-J/S 的毕业级衔接。",
+      "questionBankPath": "level-8/question-bank.json",
+      "mockExams": [
+        {
+          "examId": "l8-mock-01",
+          "title": "GESP C++ 八级全真模拟卷（第一套 · 180 分钟摸底卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-8/mock-exam-01.json"
+        },
+        {
+          "examId": "l8-mock-02",
+          "title": "GESP C++ 八级全真模拟卷（第二套 · 180 分钟冲刺卷）",
+          "durationMinutes": 180,
+          "status": "ready",
+          "path": "level-8/mock-exam-02.json"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l8-01-math-counting",
+          "order": 1,
+          "type": "math_bridge",
+          "title": "数学加油站 M10：奶茶有多少种配法",
+          "subtitle": "分类用加法，分步用乘法",
+          "status": "ready",
+          "contentPath": "level-8/l8-01-math-counting",
+          "kpIds": [
+            "L8-K01-COUNT"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l8-02-math-pigeonhole",
+          "order": 2,
+          "type": "math_bridge",
+          "title": "数学加油站 M11：天平方程与三角形面积",
+          "subtitle": "用消元解二元一次方程，用叉积计算面积",
+          "status": "ready",
+          "contentPath": "level-8/l8-02-math-pigeonhole",
+          "kpIds": [
+            "L8-K05-GEOMETRY"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l8-03-math-geometry",
+          "order": 3,
+          "type": "math_bridge",
+          "title": "数学加油站 M12：高斯的神速求和",
+          "subtitle": "等差数列首尾配对，等比数列用闭合公式",
+          "status": "ready",
+          "contentPath": "level-8/l8-03-math-geometry",
+          "kpIds": [
+            "L8-K08-OPTIMIZATION",
+            "L8-K01-COUNT"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l8-04-pascal-combination",
+          "order": 4,
+          "type": "lesson",
+          "title": "杨辉三角：C(n,k) 的递推",
+          "subtitle": "每个数等于左肩与右肩之和",
+          "status": "ready",
+          "contentPath": "level-8/l8-04-pascal-combination",
+          "kpIds": [
+            "L8-K03-PASCAL"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l8-05-permutation-counting",
+          "order": 5,
+          "type": "lesson",
+          "title": "排列与组合：顺序是否重要",
+          "subtitle": "排列看顺序，组合只看选择",
+          "status": "ready",
+          "contentPath": "level-8/l8-05-permutation-counting",
+          "kpIds": [
+            "L8-K02-PERM"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l8-06-doubling-basics",
+          "order": 6,
+          "type": "lesson",
+          "title": "倍增法（上）：快速幂",
+          "subtitle": "把指数拆成 2 的幂，每次平方",
+          "status": "ready",
+          "contentPath": "level-8/l8-06-doubling-basics",
+          "kpIds": [
+            "L8-K04-DOUBLING"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l8-07-doubling-tree",
+          "order": 7,
+          "type": "lesson",
+          "title": "倍增法（下）：第 k 个祖先",
+          "subtitle": "预处理 2 的幂次祖先，按二进制跳跃",
+          "status": "ready",
+          "contentPath": "level-8/l8-07-doubling-tree",
+          "kpIds": [
+            "L8-K04-DOUBLING"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l8-08-geometry-vector",
+          "order": 8,
+          "type": "lesson",
+          "title": "叉积：判断左转还是右转",
+          "subtitle": "用向量叉积的符号判断转向",
+          "status": "ready",
+          "contentPath": "level-8/l8-08-geometry-vector",
+          "kpIds": [
+            "L8-K05-GEOMETRY"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l8-09-geometry-coordinate",
+          "order": 9,
+          "type": "lesson",
+          "title": "坐标三角形的整数面积",
+          "subtitle": "叉积绝对值除以 2",
+          "status": "ready",
+          "contentPath": "level-8/l8-09-geometry-coordinate",
+          "kpIds": [
+            "L8-K05-GEOMETRY"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l8-10-mst-kruskal",
+          "order": 10,
+          "type": "lesson",
+          "title": "Kruskal：排序、并查集与连通检查",
+          "subtitle": "选 n-1 条不成环的最小边",
+          "status": "ready",
+          "contentPath": "level-8/l8-10-mst-kruskal",
+          "kpIds": [
+            "L8-K06-MST"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l8-11-mst-prim",
+          "order": 11,
+          "type": "lesson",
+          "title": "Prim：从一座岛向外扩张",
+          "subtitle": "每次把离当前连通块最近的点加进来",
+          "status": "ready",
+          "contentPath": "level-8/l8-11-mst-prim",
+          "kpIds": [
+            "L8-K06-MST"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l8-12-shortest-dijkstra",
+          "order": 12,
+          "type": "lesson",
+          "title": "Dijkstra：非负边权的最短路",
+          "subtitle": "每次确定当前距离最小的点",
+          "status": "ready",
+          "contentPath": "level-8/l8-12-shortest-dijkstra",
+          "kpIds": [
+            "L8-K06-SHORTEST"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l8-13-shortest-floyd",
+          "order": 13,
+          "type": "lesson",
+          "title": "Floyd：允许所有点做中转",
+          "subtitle": "按中转点 k 更新所有点对",
+          "status": "ready",
+          "contentPath": "level-8/l8-13-shortest-floyd",
+          "kpIds": [
+            "L8-K06-SHORTEST"
+          ],
+          "thinkingModel": "PYRAMID",
+          "thinkingKidName": "搭积木金字塔（金字塔原理）"
+        },
+        {
+          "id": "l8-14-complexity-selection",
+          "order": 14,
+          "type": "lesson",
+          "title": "从数据范围倒推算法",
+          "subtitle": "5000 内可平方，百万级找 n log n",
+          "status": "ready",
+          "contentPath": "level-8/l8-14-complexity-selection",
+          "kpIds": [
+            "L8-K07-COMPLEXITY"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l8-15-optimization-toolkit",
+          "order": 15,
+          "type": "lesson",
+          "title": "前缀和：把重复区间求和变成减法",
+          "subtitle": "一次预处理，每次询问 O(1)",
+          "status": "ready",
+          "contentPath": "level-8/l8-15-optimization-toolkit",
+          "kpIds": [
+            "L8-K08-OPTIMIZATION"
+          ],
+          "thinkingModel": "MECE",
+          "thinkingKidName": "切蛋糕法则（MECE）"
+        },
+        {
+          "id": "l8-16-csp-bridge",
+          "order": 16,
+          "type": "review",
+          "title": "CSP-J/S 衔接：自己构造反例",
+          "subtitle": "没有实时分数时，用极小、极大和断图测试",
+          "status": "ready",
+          "contentPath": "level-8/l8-16-csp-bridge",
+          "kpIds": [
+            "L8-K07-COMPLEXITY",
+            "L8-K06-SHORTEST"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）"
+        },
+        {
+          "id": "l8-17-l8-review",
+          "order": 17,
+          "type": "review",
+          "title": "八级复盘：五张选型卡",
+          "subtitle": "计数、倍增、几何、生成树和最短路各留一个反例",
+          "status": "ready",
+          "contentPath": "level-8/l8-17-l8-review",
+          "kpIds": [
+            "L8-K03-PASCAL",
+            "L8-K04-DOUBLING",
+            "L8-K06-MST",
+            "L8-K06-SHORTEST",
+            "L8-K08-OPTIMIZATION"
+          ],
+          "thinkingModel": "PREP",
+          "thinkingKidName": "小小讲师四句话（PREP）"
+        },
+        {
+          "id": "l8-18-l8-mock-exam",
+          "order": 18,
+          "type": "review",
+          "title": "智慧巅峰殿终极试炼",
+          "subtitle": "180 分钟双套模拟卷与毕业雷达图",
+          "status": "ready",
+          "contentPath": "level-8/l8-18-l8-mock-exam",
+          "kpIds": [
+            "L8-K07-COMPLEXITY",
+            "L8-K06-MST",
+            "L8-K06-SHORTEST"
+          ],
+          "thinkingModel": "STAR",
+          "thinkingKidName": "破案四步卡（STAR）",
+          "mockExamId": "l8-mock-01"
+        }
+      ]
+    }
+  ]
+}

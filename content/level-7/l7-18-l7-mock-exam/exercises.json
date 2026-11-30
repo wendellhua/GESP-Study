@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-18-l7-mock-exam",
+  "objectiveQuestions": [
+    {
+      "id": "l7-18-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "七级模拟卷的总分结构是？",
+      "options": [
+        "A. 50 分",
+        "B. 15 道单选、10 道判断、2 道编程，共 100 分",
+        "C. 只有编程题",
+        "D. 10 道大题"
+      ],
+      "answer": "B",
+      "explanation": "与 GESP 官方结构一致。"
+    },
+    {
+      "id": "l7-18-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "交卷后最先查看的诊断是？",
+      "options": [
+        "A. 知识块雷达图",
+        "B. 字体大小",
+        "C. 安装目录",
+        "D. 随机颜色"
+      ],
+      "answer": "A",
+      "explanation": "雷达图指向需要回炉的课时。"
+    },
+    {
+      "id": "l7-18-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "两套模拟卷应该使用完全相同的题干。",
+      "answer": false,
+      "explanation": "第二套用于检验是否只会记忆第一套答案。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4 9 2",
+          "output": "9"
+        }
+      ],
+      "hints": [
+        "提示：负数样例 -1 -5 -3 应输出 -1。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 9",
+        "全负数样例已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-18-code-1",
+      "title": "输入输出热身：三个数最大值",
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "description": "输入三个整数，输出最大值。",
+      "constraintsHint": "使用 max，注意三个数都要参与比较。",
+      "templateCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "三个整数",
+        "T": "最大值",
+        "A": "两次 max",
+        "R": "样例输出 9"
+      },
+      "sample": {
+        "input": "4 9 2",
+        "output": "9"
+      },
+      "checks": [
+        "样例输出 9",
+        "全负数样例已测试"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0, c = 0;\n    cin >> a >> b >> c;\n    cout << max(a, max(b, c)) << endl;\n    return 0;\n}"
+    }
+  ]
+}

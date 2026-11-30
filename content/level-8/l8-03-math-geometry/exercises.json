@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-03-math-geometry",
+  "objectiveQuestions": [
+    {
+      "id": "l8-03-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K08-OPTIMIZATION"
+      ],
+      "stem": "1 到 100 的和是？",
+      "options": [
+        "A. 5000",
+        "B. 5050",
+        "C. 10000",
+        "D. 101"
+      ],
+      "answer": "B",
+      "explanation": "100×101/2=5050。"
+    },
+    {
+      "id": "l8-03-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "1+2+4+8+16 等于？",
+      "options": [
+        "A. 16",
+        "B. 30",
+        "C. 31",
+        "D. 32"
+      ],
+      "answer": "C",
+      "explanation": "五个 2 的幂之和是 2^5-1。"
+    },
+    {
+      "id": "l8-03-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K08-OPTIMIZATION"
+      ],
+      "stem": "计算 n×(n+1)/2 时，应先做乘法再用整数除法。",
+      "answer": true,
+      "explanation": "先除可能把奇数部分截掉。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "5",
+          "output": "15\n31"
+        }
+      ],
+      "hints": [
+        "提示：第二行等于 2 的 n 次方减 1。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "n=1 输出 1 和 1"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-03-code-1",
+      "title": "高斯求和与幂次求和",
+      "kpIds": [
+        "L8-K08-OPTIMIZATION"
+      ],
+      "description": "输入 n（1 到 30）。第一行输出 1 到 n 的和，第二行输出 2^0 到 2^(n-1) 的和。",
+      "constraintsHint": "使用公式和 long long。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "上限 n",
+        "T": "两类和",
+        "A": "闭合公式",
+        "R": "5 输出 15 和 31"
+      },
+      "sample": {
+        "input": "5",
+        "output": "15\n31"
+      },
+      "checks": [
+        "样例正确",
+        "n=1 输出 1 和 1"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n = 0;\n    cin >> n;\n    cout << n * (n + 1) / 2 << \"\\n\" << (1LL << n) - 1 << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "l6-15-oop-three-pillars",
+  "objectiveQuestions": [
+    {
+      "id": "l6-15-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "面向对象编程（OOP）最核心的三大基本特征是？",
+      "options": [
+        "A. 顺序、分支、循环",
+        "B. 封装、继承、多态",
+        "C. 指针、数组、链表",
+        "D. 递归、分治、贪心"
+      ],
+      "answer": "B",
+      "explanation": "封装、继承、多态是面向对象程序设计的三大基本特征。"
+    },
+    {
+      "id": "l6-15-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "若类 `Dog` 公有继承自类 `Animal`，当创建一个 `Dog d;` 对象并在作用域结束时销毁它，构造与析构函数的执行顺序是？",
+      "options": [
+        "A. Dog构造 → Animal构造 → Dog析构 → Animal析构",
+        "B. Animal构造 → Dog构造 → Animal析构 → Dog析构",
+        "C. Animal构造 → Dog构造 → Dog析构 → Animal析构",
+        "D. Dog构造 → Animal构造 → Animal析构 → Dog析构"
+      ],
+      "answer": "C",
+      "explanation": "先盖地基（Animal构造）再盖上层（Dog构造）；拆楼时先拆上层（Dog析构）再拆地基（Animal析构）！"
+    },
+    {
+      "id": "l6-15-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "如果基类 `Animal` 中的 `speak()` 函数**没有**加 `virtual` 关键字，那么即便用基类指针 `Animal* p = &dog;` 调用 `p->speak()`，程序依然会调用 `Animal` 的版本，而不会触发运行期多态。",
+      "answer": true,
+      "explanation": "正确！动态多态必须依靠基类声明 virtual 虚函数才能在运行期动态绑定到派生类重写版本。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-15-code-1",
+      "tier": "required",
+      "title": "OOP 多态实战：星图几何图形面积计算器",
+      "kpIds": ["L6-K05-OOP"],
+      "description": "请你设计一个基类 `Shape`（含虚函数 `virtual long long area() const = 0;` 或返回 `0`），并派生两个子类：\n- `Rect`（矩形，参数长 `w`、宽 `h`，面积 `w * h`）；\n- `Square`（正方形，参数边长 `a`，面积 `a * a`）。\n输入 $n$ 个图形（`R w h` 或 `S a`），通过基类引用统一累加输出这 $n$ 个图形的**总面积**！",
+      "constraintsHint": "定义一个工具函数 `long long calc(const Shape& s) { return s.area(); }` 体验通过基类引用实现多态！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nclass Shape {\npublic:\n    virtual ~Shape() {}\n    virtual long long area() const = 0;\n};\n\n// 补全 Rect 和 Square 两个公有派生类\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个矩形 R w h 或正方形 S a",
+        "T": "用继承 + virtual 虚函数多态统一求面积总和",
+        "A": "Rect 与 Square 公有继承 Shape 并 override area()；主函数读类型构造对应对象传给 calc(const Shape&) 累加",
+        "R": "测 3 / R 3 4 / S 5 / R 2 6 → 12 + 25 + 12 = 49！"
+      },
+      "samples": [
+        { "input": "3\nR 3 4\nS 5\nR 2 6", "output": "49" }
+      ],
+      "hints": [
+        "提示 1：纯虚函数 `virtual long long area() const = 0;` 让 `Shape` 成为抽象基类，强迫每个子类都必须写出自己的 `area()`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 / R 3 4 / S 5 / R 2 6 → 49",
+        "已用 virtual 虚函数 + 基类引用实现动态多态"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nclass Shape {\npublic:\n    virtual ~Shape() {}\n    virtual long long area() const = 0;\n};\n\nclass Rect : public Shape {\nprivate:\n    long long w, h;\npublic:\n    Rect(long long w_, long long h_) : w(w_), h(h_) {}\n    long long area() const override { return w * h; }\n};\n\nclass Square : public Shape {\nprivate:\n    long long a;\npublic:\n    Square(long long a_) : a(a_) {}\n    long long area() const override { return a * a; }\n};\n\nlong long getArea(const Shape& s) { return s.area(); }\n\nint main() {\n    int n = 0;\n    cin >> n;\n    long long total = 0;\n    for (int i = 0; i < n; i++) {\n        char t = 0; cin >> t;\n        if (t == 'R') {\n            long long w = 0, h = 0; cin >> w >> h;\n            Rect r(w, h);\n            total += getArea(r);\n        } else {\n            long long a = 0; cin >> a;\n            Square sq(a);\n            total += getArea(sq);\n        }\n    }\n    cout << total << endl;\n    return 0;\n}"
+    }
+  ]
+}

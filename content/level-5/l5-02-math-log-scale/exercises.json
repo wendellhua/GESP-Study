@@ -1,0 +1,73 @@
+{
+  "lessonId": "l5-02-math-log-scale",
+  "objectiveQuestions": [
+    {
+      "id": "l5-02-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "下面这段代码的时间复杂度（用大 O 记号表示）是？\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= n; i *= 2) {\n    cnt++;\n}\n```",
+      "options": ["A. O(1)", "B. O(log n)", "C. O(n)", "D. O(n^2)"],
+      "answer": "B",
+      "explanation": "每次循环 i 翻倍（1, 2, 4, 8, ...），最多执行约 log2(n) 次就会超过 n，因此时间复杂度为 O(log n)。"
+    },
+    {
+      "id": "l5-02-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "将以下 4 种时间复杂度按**运行速度从快到慢**（即增长量级从小到大）正确排序的是？",
+      "options": [
+        "A. O(n) < O(log n) < O(n log n) < O(n^2)",
+        "B. O(log n) < O(n) < O(n log n) < O(n^2)",
+        "C. O(log n) < O(n log n) < O(n) < O(n^2)",
+        "D. O(n^2) < O(n log n) < O(n) < O(log n)"
+      ],
+      "answer": "B",
+      "explanation": "增长量级严格满足 O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n)。"
+    },
+    {
+      "id": "l5-02-q3",
+      "type": "singleChoice",
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "下面嵌套循环的时间复杂度是？\n```cpp\nfor (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= n; j *= 2) {\n        ans++;\n    }\n}\n```",
+      "options": ["A. O(n)", "B. O(log n)", "C. O(n log n)", "D. O(n^2)"],
+      "answer": "C",
+      "explanation": "外层跑 n 次，内层每次翻倍跑 log2(n) 次，相乘得 O(n log n)。"
+    },
+    {
+      "id": "l5-02-q4",
+      "type": "trueFalse",
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "如果题目数据范围是 $n = 2 \\times 10^5$，时间限制为 1 秒，那么采用时间复杂度为 $O(n \\log n)$ 的归并排序或快速排序通常能够轻松通过。",
+      "answer": true,
+      "explanation": "正确！2×10^5 × log2(2×10^5) ≈ 3.6×10^6，远低于 1 秒 10^8 次上限。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-02-code-1",
+      "tier": "required",
+      "title": "猜数字最多需要猜几次（对数计算器）",
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "description": "在 `1` 到 $N$（$1 \\le N \\le 10^{18}$）的有序区间里每次猜正中间，请你不用浮点 `log2`（防止大数精度误差！），仅用纯整数循环算出能装下 $N$ 个可能性的最少二进制提问次数 $k$（即最小的整数 $k$ 满足 $2^k \\ge N$）！",
+      "constraintsHint": "初始 long long cap = 1; int k = 0; 只要 cap < N 就翻倍 cap *= 2 且 k++！（注意防止 cap * 2 溢出，可判 cap < N 时若 N <= 10^18，2^60 ≈ 1.15×10^18 不会溢出 long long！）",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long N = 0;\n    cin >> N;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "区间大小 N（1 <= N <= 10^18）",
+        "T": "输出满足 2^k >= N 的最小整数 k",
+        "A": "cap = 1, k = 0; while (cap < N) { cap *= 2; k++; }",
+        "R": "测 1000 → 10（2^10=1024>=1000）；测 1024 → 10；测 1 → 0"
+      },
+      "samples": [
+        { "input": "1000", "output": "10" },
+        { "input": "1000000", "output": "20" }
+      ],
+      "hints": [
+        "提示 1：因为 long long 上限约 9.2×10^18，而 2^60 ≈ 1.15×10^18 已经超过 10^18，所以循环最多跑 60 次绝不会溢出！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1000 → 10、1000000 → 20、1000000000 → 30 和边界 1 → 0"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long N = 0;\n    cin >> N;\n    long long cap = 1;\n    int k = 0;\n    while (cap < N) {\n        cap *= 2;\n        k++;\n    }\n    cout << k << endl;\n    return 0;\n}"
+    }
+  ]
+}

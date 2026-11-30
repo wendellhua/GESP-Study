@@ -1,0 +1,80 @@
+{
+  "lessonId": "l2-11-nested-enum-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l2-11-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-ENUM"],
+      "stem": "在百鸡问题中（公鸡 5 元、母鸡 3 元、小鸡 3 只 1 元，100 元买 100 只，允许某种鸡买 0 只），判断条件写为 `5*i + 3*j + k/3 == 100` 而漏写了 `k % 3 == 0`，会导致统计出的方案数？",
+      "options": [
+        "A. 比正确答案少",
+        "B. 比正确答案多（把不能凑整包的假方案也混进去了）",
+        "C. 永远等于 0",
+        "D. 与正确答案完全相同"
+      ],
+      "answer": "B",
+      "explanation": "整数除法 k / 3 会截断余数，导致 k 不能被 3 整除的非法买法被误判为总价刚好 100 元，使统计结果偏多。"
+    },
+    {
+      "id": "l2-11-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-ENUM", "L2-K07-NEST-LOOP"],
+      "stem": "寻找满足 $1 \\le a \\le b < c \\le n$ 且 $a^2 + b^2 = c^2$ 的勾股数时，为了避免把 `(3, 4, 5)` 和 `(4, 3, 5)` 重复算成两组，内层 `b` 的起点应该设为？",
+      "options": ["A. b = 1", "B. b = a", "C. b = 0", "D. b = n"],
+      "answer": "B",
+      "explanation": "让 b 从 a 开始枚举（for (int b = a; b <= n; b++)），天然保证 a <= b，做到不重不漏！"
+    },
+    {
+      "id": "l2-11-q3",
+      "type": "trueFalse",
+      "kpIds": ["L2-K07-ENUM"],
+      "stem": "在已知三个非负整数满足 $i + j + k = m$ 时，只需用两层循环枚举 `i` 和 `j`，令 `k = m - i - j` 就能求出 `k`，比三层循环快得多。",
+      "answer": true,
+      "explanation": "正确！这是最经典的枚举降维优化技巧。"
+    },
+    {
+      "id": "l2-11-q4",
+      "type": "singleChoice",
+      "kpIds": ["L2-K07-ENUM"],
+      "stem": "在 $1 \\sim 10$ 之间，满足 $a \\le b < c \\le 10$ 且 $a^2 + b^2 = c^2$ 的整数勾股数组合一共有多少组？",
+      "options": ["A. 1 组", "B. 2 组", "C. 3 组", "D. 4 组"],
+      "answer": "B",
+      "explanation": "分别是 (3, 4, 5) 和 (6, 8, 10)，一共 2 组！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-11-code-1",
+      "tier": "required",
+      "title": "真题演练：统计 N 以内的勾股数组数",
+      "kpIds": ["L2-K07-ENUM", "L2-K08-ABS-SQRT"],
+      "description": "挑战 GESP 二级官方样题《勾股数》！给定正整数 $n$（$1 \\le n \\le 1000$），请你统计有多少组正整数 $(a, b, c)$ 满足：\n1. $1 \\le a \\le b < c \\le n$；\n2. $a^2 + b^2 = c^2$。",
+      "constraintsHint": "同样用降维绝技！两层循环枚举 a (1..n) 和 b (a..n)，算出 s = a*a + b*b，用 c = (int)sqrt(s) 检查 c <= n && c * c == s，速度瞬间起飞！",
+      "templateCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int cnt = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数上限 n（最高 1000）",
+        "T": "输出满足 a<=b<c<=n 且 a^2+b^2=c^2 的组数",
+        "A": "两层循环 a=1..n, b=a..n，算 s=a*a+b*b，c=(int)sqrt(s)，检验 c<=n && c*c==s",
+        "R": "测 n=5 → 1 组 (3,4,5)；测 n=10 → 2 组 (3,4,5) 和 (6,8,10)"
+      },
+      "samples": [
+        { "input": "5", "output": "1" },
+        { "input": "10", "output": "2" }
+      ],
+      "hints": [
+        "提示 1：因为 a 和 b 都是正整数，a*a + b*b 一定严格大于 b*b，所以只要 c * c == s，自然保证 c > b！",
+        "提示 2：千万别忘了检查 `c <= n`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 → 1 和 10 → 2",
+        "测试 n = 1000 在 0.1 秒内瞬间出结果（如果是三层循环 10^9 次就会卡很久！）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B3845 勾股数 & B3836 百鸡问题",
+        "url": "https://www.luogu.com.cn/problem/B3845"
+      },
+      "referenceCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int cnt = 0;\n    for (int a = 1; a <= n; a++) {\n        for (int b = a; b <= n; b++) {\n            int s = a * a + b * b;\n            int c = (int)sqrt(s);\n            if (c <= n && c * c == s) {\n                cnt++;\n            }\n        }\n    }\n    cout << cnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

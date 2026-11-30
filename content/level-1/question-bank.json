@@ -1,0 +1,450 @@
+{
+  "level": 1,
+  "title": "GESP C++ 一级静态扩展题库",
+  "description": "配合 mock-exam-01.json 与 mock-exam-02.json 共同组成 L1 全量动态组卷题池，支持一键生成全真均衡随机卷与薄弱点定向突击卷。",
+  "singleChoice": [
+    {
+      "id": "l1-bk-sc01",
+      "score": 2,
+      "kpIds": ["L1-K01-HW"],
+      "stem": "下列计算机部件中，主要用于**长期保存文件**且断电后数据不会丢失的是？",
+      "options": ["A. 固态硬盘（SSD）", "B. 内存条（RAM）", "C. CPU 寄存器", "D. 键盘"],
+      "answer": "A",
+      "explanation": "固态硬盘属于外存储器，断电后文件依然保存；内存和寄存器断电数据丢失。"
+    },
+    {
+      "id": "l1-bk-sc02",
+      "score": 2,
+      "kpIds": ["L1-K01-OS"],
+      "stem": "小明在电脑上打开了 Windows 系统，又打开了小熊猫 C++ 和浏览器。这三者中属于操作系统的是？",
+      "options": ["A. 小熊猫 C++", "B. 浏览器", "C. Windows", "D. 三者都是"],
+      "answer": "C",
+      "explanation": "Windows 是操作系统，小熊猫 C++ 和浏览器都是运行在操作系统上的应用软件。"
+    },
+    {
+      "id": "l1-bk-sc03",
+      "score": 2,
+      "kpIds": ["L1-K01-HIST"],
+      "stem": "计算机发展的第一代电子计算机（如 ENIAC）所采用的核心电子元器件是？",
+      "options": ["A. 电子管", "B. 晶体管", "C. 超大规模集成电路", "D. 量子芯片"],
+      "answer": "A",
+      "explanation": "第一代电子计算机采用电子管，第二代晶体管，第三代中小规模集成电路，第四代大规模和超大规模集成电路。"
+    },
+    {
+      "id": "l1-bk-sc04",
+      "score": 2,
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "在编写 C++ 代码时，如果编译器报错 `expected ';' before 'cout'`，最应该优先检查哪里？",
+      "options": [
+        "A. 报错行号的上一行末尾是否漏写英文分号 ;",
+        "B. 电脑是否连上 Wi-Fi",
+        "C. 鼠标是否没电",
+        "D. 代码是否没有写注释"
+      ],
+      "answer": "A",
+      "explanation": "上一行漏写分号时，编译器往往在读到下一行的 cout 时才发现语法断裂并报错。"
+    },
+    {
+      "id": "l1-bk-sc05",
+      "score": 2,
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "C++ 源代码经过编译后，在 Windows 操作系统下通常会生成哪种后缀的可执行程序？",
+      "options": ["A. .docx", "B. .exe", "C. .mp3", "D. .png"],
+      "answer": "B",
+      "explanation": "Windows 环境下编译链接 C++ 源代码后生成 .exe 可执行文件。"
+    },
+    {
+      "id": "l1-bk-sc06",
+      "score": 2,
+      "kpIds": ["L1-K03-SEQ", "L1-K04-IO-CPP"],
+      "stem": "执行以下代码并输入 `3 7`，屏幕输出是？\n```cpp\nint a, b;\ncin >> a >> b;\ncout << b << a;\n```",
+      "options": ["A. 3 7", "B. 7 3", "C. 73", "D. 37"],
+      "answer": "C",
+      "explanation": "注意 cout << b << a 中间没有输出空格，7 和 3 会直接连在一起输出为 73！"
+    },
+    {
+      "id": "l1-bk-sc07",
+      "score": 2,
+      "kpIds": ["L1-K04-IO-C"],
+      "stem": "执行 `printf(\"%.1lf\", 3.14);` 后，屏幕上输出的内容是？",
+      "options": ["A. 3.1", "B. 3.14", "C. 3.2", "D. 3"],
+      "answer": "A",
+      "explanation": "%.1lf 表示保留 1 位小数输出，3.14 四舍五入保留 1 位小数为 3.1。"
+    },
+    {
+      "id": "l1-bk-sc08",
+      "score": 2,
+      "kpIds": ["L1-K04-IF", "L1-K03-BRANCH"],
+      "stem": "运行以下代码，输出结果是？\n```cpp\nint a = 5, b = 10;\nif (a > b)\n    a = a + 1;\n    b = b + 1;\ncout << a << \" \" << b;\n```",
+      "options": ["A. 5 10", "B. 5 11", "C. 6 11", "D. 6 10"],
+      "answer": "B",
+      "explanation": "if 没写花括号时只控制紧跟的第一条语句 a = a + 1;。b = b + 1; 不受 if 控制一定会执行，所以输出 5 11！"
+    },
+    {
+      "id": "l1-bk-sc09",
+      "score": 2,
+      "kpIds": ["L1-K04-SWITCH"],
+      "stem": "执行以下代码后，屏幕输出是？\n```cpp\nchar c = 'B';\nswitch (c) {\n    case 'A': cout << 1; break;\n    case 'B': cout << 2;\n    case 'C': cout << 3; break;\n    default: cout << 4;\n}\n```",
+      "options": ["A. 2", "B. 23", "C. 234", "D. 123"],
+      "answer": "B",
+      "explanation": "命中 case 'B' 输出 2，因缺少 break 穿透至 case 'C' 输出 3，随后遇到 break 跳出，共输出 23。"
+    },
+    {
+      "id": "l1-bk-sc10",
+      "score": 2,
+      "kpIds": ["L1-K04-FOR", "L1-K03-LOOP"],
+      "stem": "下面 `for` 循环一共输出了多少个星号 `*`？\n```cpp\nfor (int i = 10; i >= 2; i -= 2) {\n    cout << \"*\";\n}\n```",
+      "options": ["A. 4", "B. 5", "C. 6", "D. 8"],
+      "answer": "B",
+      "explanation": "i 依次取 10, 8, 6, 4, 2，共 5 个值，因此输出 5 个星号。"
+    },
+    {
+      "id": "l1-bk-sc11",
+      "score": 2,
+      "kpIds": ["L1-K04-WHILE"],
+      "stem": "执行以下代码后，屏幕上输出的 `cnt` 是？\n```cpp\nint x = 16, cnt = 0;\nwhile (x > 1) {\n    x /= 2;\n    cnt++;\n}\ncout << cnt;\n```",
+      "options": ["A. 3", "B. 4", "C. 5", "D. 8"],
+      "answer": "B",
+      "explanation": "x 依次变为 8 → 4 → 2 → 1（此时 1 > 1 为假结束），共执行 4 次。"
+    },
+    {
+      "id": "l1-bk-sc12",
+      "score": 2,
+      "kpIds": ["L1-K04-CTRL"],
+      "stem": "执行以下代码后，`s` 的输出值是？\n```cpp\nint s = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    s += i;\n}\ncout << s;\n```",
+      "options": ["A. 6", "B. 9", "C. 15", "D. 1"],
+      "answer": "B",
+      "explanation": "continue 跳过 2 和 4，仅累加 1 + 3 + 5 = 9。"
+    },
+    {
+      "id": "l1-bk-sc13",
+      "score": 2,
+      "kpIds": ["L1-K05-IDENT"],
+      "stem": "下列哪组标识符**全部都是合法的** C++ 变量名？",
+      "options": [
+        "A. a1, _b2, Score",
+        "B. 1a, _b2, Score",
+        "C. a1, for, Score",
+        "D. a1, my name, _b2"
+      ],
+      "answer": "A",
+      "explanation": "B 含数字开头的 1a，C 含关键字 for，D 含空格；只有 A 全部合法。"
+    },
+    {
+      "id": "l1-bk-sc14",
+      "score": 2,
+      "kpIds": ["L1-K05-VAR"],
+      "stem": "如果写 `const int N = 50; N = 60;`，在编译时会发生什么？",
+      "options": ["A. N 成功变成 60", "B. 编译报错（常量不能被重新赋值）", "C. N 变成 110", "D. 没有任何提示"],
+      "answer": "B",
+      "explanation": "const 修饰的常量在初始化后禁止修改，试图给它重新赋值会导致编译报错。"
+    },
+    {
+      "id": "l1-bk-sc15",
+      "score": 2,
+      "kpIds": ["L1-K06-ARITH"],
+      "stem": "表达式 `100 % 7 + 100 / 7` 的计算结果是？",
+      "options": ["A. 14", "B. 16", "C. 17", "D. 15"],
+      "answer": "B",
+      "explanation": "100 / 7 = 14（余 2），所以 100 % 7 = 2，2 + 14 = 16。"
+    },
+    {
+      "id": "l1-bk-sc16",
+      "score": 2,
+      "kpIds": ["L1-K06-LOGIC", "L1-K06-REL"],
+      "stem": "下列 C++ 表达式中，用来判断整数 `y` 是**闰年**且完全正确的是？",
+      "options": [
+        "A. y % 4 == 0",
+        "B. (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0)",
+        "C. y % 4 == 0 && y % 100 == 0",
+        "D. y % 4 == 0 || y % 400 == 0"
+      ],
+      "answer": "B",
+      "explanation": "闰年口诀：四年一闰且百年不闰，或者四百年再闰，对应 B 选项。"
+    },
+    {
+      "id": "l1-bk-sc17",
+      "score": 2,
+      "kpIds": ["L1-K06-INC"],
+      "stem": "执行 `int x = 10; int y = --x;` 后，`x` 和 `y` 分别是？",
+      "options": ["A. 9 10", "B. 10 9", "C. 9 9", "D. 10 10"],
+      "answer": "C",
+      "explanation": "前置自减 --x 先把 x 减 1 变成 9，再把 9 赋给 y，因此两者均为 9。"
+    },
+    {
+      "id": "l1-bk-sc18",
+      "score": 2,
+      "kpIds": ["L1-K06-TERNARY"],
+      "stem": "执行 `int m = (4 < 3) ? 100 : (5 > 2 ? 7 : 8);` 后，`m` 等于？",
+      "options": ["A. 100", "B. 7", "C. 8", "D. 0"],
+      "answer": "B",
+      "explanation": "4 < 3 为假走冒号后面，再计算 5 > 2 为真取 7。"
+    },
+    {
+      "id": "l1-bk-sc19",
+      "score": 2,
+      "kpIds": ["L1-K07-CHAR"],
+      "stem": "关于 `char` 类型变量，下面哪一条赋值语句会引发编译错误？",
+      "options": [
+        "A. char c = '0';",
+        "B. char c = ' ';",
+        "C. char c = \"A\";",
+        "D. char c = '+';"
+      ],
+      "answer": "C",
+      "explanation": "\"A\" 是字符串字面量，不能直接赋值给只能存单字符的 char 变量，应使用单引号 'A'。"
+    },
+    {
+      "id": "l1-bk-sc20",
+      "score": 2,
+      "kpIds": ["L1-K07-INT", "L1-K07-FLOAT"],
+      "stem": "下列哪种数据类型最适合精确存放圆周率 `3.1415926535`？",
+      "options": ["A. int", "B. long long", "C. double", "D. bool"],
+      "answer": "C",
+      "explanation": "double 可精确保存约 15~16 位有效数字，最适合存放高精度实数。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l1-bk-tf01",
+      "score": 2,
+      "kpIds": ["L1-K01-HW"],
+      "stem": "投影仪和音箱都是计算机的输出设备。",
+      "answer": true,
+      "explanation": "正确！两者分别把计算机的图像和声音输出给人类。"
+    },
+    {
+      "id": "l1-bk-tf02",
+      "score": 2,
+      "kpIds": ["L1-K01-OS"],
+      "stem": "一台电脑如果完全没有安装任何操作系统，只装了 Dev-C++，依然可以正常开机写代码。",
+      "answer": false,
+      "explanation": "错误！操作系统是管理软硬件的最底层系统软件，应用软件必须在操作系统之上才能运行。"
+    },
+    {
+      "id": "l1-bk-tf03",
+      "score": 2,
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "在 C++ 中，语句末尾的英文分号 `;` 不能被中文输入法的全角分号 `；` 替代。",
+      "answer": true,
+      "explanation": "正确！C++ 语法符号必须是英文半角符号。"
+    },
+    {
+      "id": "l1-bk-tf04",
+      "score": 2,
+      "kpIds": ["L1-K03-SEQ"],
+      "stem": "顺序结构、分支结构和循环结构是结构化程序设计的三种基本控制结构。",
+      "answer": true,
+      "explanation": "正确！任意复杂程序都可以由顺序、分支、循环三种基本结构组合而成。"
+    },
+    {
+      "id": "l1-bk-tf05",
+      "score": 2,
+      "kpIds": ["L1-K04-IO-CPP"],
+      "stem": "在 C++ 中，使用 `cin >> a >> b;` 读入两个整数时，输入数据之间既可以用空格隔开，也可以用回车换行隔开。",
+      "answer": true,
+      "explanation": "正确！cin 会自动跳过空白字符（包括空格、制表符和换行符）。"
+    },
+    {
+      "id": "l1-bk-tf06",
+      "score": 2,
+      "kpIds": ["L1-K04-FOR"],
+      "stem": "`for (int i = 1; i <= 0; i++)` 的循环体最少也会执行 1 次。",
+      "answer": false,
+      "explanation": "错误！for 循环是先判断条件，1 <= 0 一开始就为假，因此循环体执行 0 次。"
+    },
+    {
+      "id": "l1-bk-tf07",
+      "score": 2,
+      "kpIds": ["L1-K04-CTRL"],
+      "stem": "在循环体中使用 `continue;` 语句可以跳过本轮循环剩下的代码，直接开始下一轮循环。",
+      "answer": true,
+      "explanation": "正确！这是 continue 的核心作用。"
+    },
+    {
+      "id": "l1-bk-tf08",
+      "score": 2,
+      "kpIds": ["L1-K05-IDENT"],
+      "stem": "在 C++ 中，`myScore` 和 `myscore` 被编译器视为同一个变量名。",
+      "answer": false,
+      "explanation": "错误！C++ 严格区分大小写，两者是两个不同的变量。"
+    },
+    {
+      "id": "l1-bk-tf09",
+      "score": 2,
+      "kpIds": ["L1-K05-COMMENT"],
+      "stem": "单行注释 `//` 后面的文字直到本行结束都不会参与程序运行。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l1-bk-tf10",
+      "score": 2,
+      "kpIds": ["L1-K06-ARITH"],
+      "stem": "在 C++ 中，`5 / 2` 和 `5.0 / 2` 的计算结果完全相同，都是 `2.5`。",
+      "answer": false,
+      "explanation": "错误！5 / 2 是整数除法，结果为 2；5.0 / 2 才是 2.5。"
+    },
+    {
+      "id": "l1-bk-tf11",
+      "score": 2,
+      "kpIds": ["L1-K06-LOGIC"],
+      "stem": "逻辑运算符 `&&` 要求左右两边条件同时为真，整个表达式结果才为真。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l1-bk-tf12",
+      "score": 2,
+      "kpIds": ["L1-K06-TERNARY"],
+      "stem": "三目运算符 `a > b ? a : b` 可以用来求出 `a` 和 `b` 中较大的那个数。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l1-bk-tf13",
+      "score": 2,
+      "kpIds": ["L1-K07-INT"],
+      "stem": "在 C++ 中，`long long` 类型可以存放的整数范围比 `int` 类型大得多。",
+      "answer": true,
+      "explanation": "正确！int 约 ±2.1×10^9，long long 约 ±9.2×10^18。"
+    },
+    {
+      "id": "l1-bk-tf14",
+      "score": 2,
+      "kpIds": ["L1-K07-FLOAT"],
+      "stem": "如果一个变量需要保存小数，在 `float` 和 `double` 中通常推荐优先选用 `double` 以获得更高精度。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l1-bk-tf15",
+      "score": 2,
+      "kpIds": ["L1-K04-ASSIGN"],
+      "stem": "在 C++ 中，语句 `a = a + 5;` 在语法上是合法的，表示将变量 `a` 原来的值增加 5 再存回 `a`。",
+      "answer": true,
+      "explanation": "正确！= 在 C++ 中是赋值操作而不是数学等式。"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l1-bk-code01",
+      "score": 25,
+      "kpIds": ["L1-K03-SEQ", "L1-K03-BRANCH", "L1-K04-IF", "L1-K06-ARITH", "L1-K07-INT"],
+      "title": "星际超市满减大比拼",
+      "description": "星际超市推出两种优惠券，顾客每次结账只能**二选一**：\n- **A 券**：原价总金额 $P$ 直接减免 $x$ 元（若减完小于 0 则按 0 元算）；\n- **B 券**：如果原价总金额 $P$ 满 $100$ 元（含 100 元），打 8 折（即只付 `P * 8 / 10` 元，题目保证 $P$ 是 10 的倍数）；如果不满 100 元则按原价付。\n\n输入两个整数 $P$ 和 $x$（$10 \\le P \\le 10^5$ 且 $P$ 为 10 的倍数，$1 \\le x \\le 10^4$），请你帮星仔算出**最少需要支付多少钱**。",
+      "constraintsHint": "分别算出用 A 券的价格 costA（注意不能小于 0！）和用 B 券的价格 costB，再输出两者较小值！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int P = 0, x = 0;\n    cin >> P >> x;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "原价 P（10 的倍数）与 A 券立减额 x；B 券满 100 打 8 折",
+        "T": "输出两种方案中更便宜的实付金额",
+        "A": "costA = (P > x) ? (P - x) : 0; costB = (P >= 100) ? (P * 8 / 10) : P; 输出较小者",
+        "R": "测 120 20（A=100, B=96 → 96）；测 50 80（A=0, B=50 → 0）"
+      },
+      "samples": [
+        { "input": "120 20", "output": "96" },
+        { "input": "50 80", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：千万别忘了 A 券的兜底条件：如果 `costA < 0`，要把 `costA` 置为 `0`！",
+        "提示 2：因为题目保证 P 是 10 的倍数，`P * 8 / 10` 全程整除无精度误差。",
+        "提示 3：最后用三目运算符 `(costA < costB) ? costA : costB` 输出较小值。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 120 20 → 96 与 50 80 → 0（负数归零边界）",
+        "已测满 100 临界点 100 15 → 80"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：只算对了一种优惠券或比较逻辑反了" },
+        { "points": 20, "label": "20 分：基本正确，但漏掉了 A 券减成负数需归 0 或 100 临界点" },
+        { "points": 25, "label": "25 分：所有样例、负数归零与 100 边界均完美通过！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3863 [GESP202309 一级] 买文具",
+        "url": "https://www.luogu.com.cn/problem/B3863"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int P = 0, x = 0;\n    cin >> P >> x;\n    int costA = P - x;\n    if (costA < 0) costA = 0;\n    int costB = (P >= 100) ? (P * 8 / 10) : P;\n    cout << ((costA < costB) ? costA : costB) << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-bk-code02",
+      "score": 25,
+      "kpIds": ["L1-K03-LOOP", "L1-K04-FOR", "L1-K04-CTRL", "L1-K06-ARITH", "L1-K07-INT"],
+      "title": "能量水晶阶梯积累",
+      "description": "星仔每天采集能量水晶：第 1 天采集 $a$ 颗，以后每天比前一天多采集 $d$ 颗（即第 2 天 $a + d$ 颗，第 3 天 $a + 2d$ 颗……）。\n请你用循环算一算：最少需要**多少天**，星仔累计采集到的水晶总数能够**达到或超过**目标数量 $T$？\n\n**输入格式**：一行包含 3 个正整数 $a, d, T$（$1 \\le a, d \\le 1000$，$1 \\le T \\le 10^9$）。\n**输出格式**：输出一个整数，表示所需的最少天数。",
+      "constraintsHint": "循环累加直到 total >= T 停止！注意 T 最大为 10^9，累加器 total 建议使用 long long！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a = 0, d = 0, T = 0;\n    cin >> a >> d >> T;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "首日产量 a、每日增量 d、目标总量 T（最高 10^9）",
+        "T": "输出总产量首次 >= T 时的天数 days",
+        "A": "while (total < T) { days++; total += cur; cur += d; }",
+        "R": "测 10 5 30（第1天10→总10；第2天15→总25；第3天20→总45>=30 → 3 天）；测 10 5 5（第1天即达标 → 1 天）"
+      },
+      "samples": [
+        { "input": "10 5 30", "output": "3" },
+        { "input": "10 5 5", "output": "1" }
+      ],
+      "hints": [
+        "提示 1：准备三个变量：`int days = 0; long long total = 0, cur = a;`。",
+        "提示 2：用 `while (total < T)`，每轮 `days++; total += cur; cur += d;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 10 5 30 → 3 和 10 5 5 → 1",
+        "已测试刚好相等边界 10 5 25 → 2",
+        "使用了 long long 防止 total 溢出"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：循环逻辑混乱或没有每日递增 cur += d" },
+        { "points": 20, "label": "20 分：基本正确，但把 while (total < T) 写成了 <= 导致刚好相等时多算 1 天" },
+        { "points": 25, "label": "25 分：全部样例、刚好相等临界与 10^9 大数据均通过！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3839 [GESP202306 一级] 累计相加",
+        "url": "https://www.luogu.com.cn/problem/B3839"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a = 0, d = 0, T = 0;\n    cin >> a >> d >> T;\n    int days = 0;\n    long long total = 0;\n    long long cur = a;\n    while (total < T) {\n        days++;\n        total += cur;\n        cur += d;\n    }\n    cout << days << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-bk-code03",
+      "score": 25,
+      "kpIds": ["L1-K03-LOOP", "L1-K04-FOR", "L1-K04-IF", "L1-K06-REL", "L1-K07-INT"],
+      "title": "机甲战力极差分析",
+      "description": "机械萌芽岛检阅了 $n$ 台机甲（$1 \\le n \\le 10^4$），每台机甲有一个整数战力值 $p_i$（$0 \\le p_i \\le 10^6$）。\n请你编写程序，找出所有机甲中的**最高战力**和**最低战力**，输出最高战力减去最低战力的**差值（极差）**。\n\n**输入格式**：第一行正整数 $n$，第二行 $n$ 个整数（空格隔开）。\n**输出格式**：输出一个整数，表示最高战力与最低战力之差。",
+      "constraintsHint": "最值擂台打擂法：初始化 maxVal = -1、minVal = 10000000（或先读入第一个数同时赋给 maxVal 和 minVal！），然后循环更新！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 台机甲的整数战力值（0 <= p_i <= 10^6）",
+        "T": "输出 maxVal - minVal",
+        "A": "先读第 1 个数作为 maxVal 和 minVal 的初值；循环读其余 n-1 个数不断打擂更新",
+        "R": "测 5 / 10 85 32 90 15 → 80；测 1 / 50 → 0（仅 1 台机甲边界！）"
+      },
+      "samples": [
+        { "input": "5\n10 85 32 90 15", "output": "80" },
+        { "input": "1\n50", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：千万不要把 `minVal` 初始化成 `0`！因为如果所有战力都大于 0，最小值就会一直错停在 0！",
+        "提示 2：最稳妥的做法是先读入第一个数 `first`，让 `int maxVal = first, minVal = first;`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 1（80）和单元素样例 2（0）",
+        "确认没有把 minVal 错误初始化为 0"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：只求对了最大值，最小值因初始化为 0 出错" },
+        { "points": 20, "label": "20 分：大部分数据正确，但 n = 1 边界处理有误" },
+        { "points": 25, "label": "25 分：所有样例、全 0、全相等及 n = 1 边界均完美通过！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B4063 [GESP202412 一级] 奇数和偶数",
+        "url": "https://www.luogu.com.cn/problem/B4063"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int first = 0;\n    cin >> first;\n    int maxVal = first, minVal = first;\n    for (int i = 2; i <= n; i++) {\n        int x = 0;\n        cin >> x;\n        if (x > maxVal) maxVal = x;\n        if (x < minVal) minVal = x;\n    }\n    cout << maxVal - minVal << endl;\n    return 0;\n}"
+    }
+  ]
+}

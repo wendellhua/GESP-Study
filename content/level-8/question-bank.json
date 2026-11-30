@@ -1,0 +1,566 @@
+{
+  "level": 8,
+  "title": "GESP 八级扩展题库",
+  "description": "用于均衡组卷和薄弱点组卷，题干不与固定卷重复。",
+  "singleChoice": [
+    {
+      "id": "l8-bk-sc01",
+      "score": 2,
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "4×5 的分步选择有多少种？",
+      "options": [
+        "A. 9",
+        "B. 20",
+        "C. 45",
+        "D. 1"
+      ],
+      "answer": "B",
+      "explanation": "4×5=20。"
+    },
+    {
+      "id": "l8-bk-sc02",
+      "score": 2,
+      "kpIds": [
+        "L8-K02-PERM"
+      ],
+      "stem": "3! 等于？",
+      "options": [
+        "A. 3",
+        "B. 9",
+        "C. 6",
+        "D. 27"
+      ],
+      "answer": "C",
+      "explanation": "6。"
+    },
+    {
+      "id": "l8-bk-sc03",
+      "score": 2,
+      "kpIds": [
+        "L8-K03-PASCAL"
+      ],
+      "stem": "C(4,1) 等于？",
+      "options": [
+        "A. 1",
+        "B. 4",
+        "C. 6",
+        "D. 24"
+      ],
+      "answer": "B",
+      "explanation": "四个元素各选一个。"
+    },
+    {
+      "id": "l8-bk-sc04",
+      "score": 2,
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "2^3 mod 5 等于？",
+      "options": [
+        "A. 3",
+        "B. 8",
+        "C. 1",
+        "D. 2"
+      ],
+      "answer": "A",
+      "explanation": "8 mod 5=3。"
+    },
+    {
+      "id": "l8-bk-sc05",
+      "score": 2,
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "链上 4 的第 1 个祖先是？",
+      "options": [
+        "A. 4",
+        "B. 2",
+        "C. 3",
+        "D. 1"
+      ],
+      "answer": "C",
+      "explanation": "父亲是 3。"
+    },
+    {
+      "id": "l8-bk-sc06",
+      "score": 2,
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "点 (0,0)、(2,0)、(0,2) 的面积是？",
+      "options": [
+        "A. 4",
+        "B. 2",
+        "C. 8",
+        "D. 1"
+      ],
+      "answer": "B",
+      "explanation": "2×2/2=2。"
+    },
+    {
+      "id": "l8-bk-sc07",
+      "score": 2,
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "三点共线时转向输出？",
+      "options": [
+        "A. LEFT",
+        "B. RIGHT",
+        "C. COLLINEAR",
+        "D. AREA"
+      ],
+      "answer": "C",
+      "explanation": "叉积为 0。"
+    },
+    {
+      "id": "l8-bk-sc08",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "Kruskal 跳过同一集合的边是为了？",
+      "options": [
+        "A. 防止成环",
+        "B. 增加负环",
+        "C. 排序点",
+        "D. 计算面积"
+      ],
+      "answer": "A",
+      "explanation": "同一集合已连通。"
+    },
+    {
+      "id": "l8-bk-sc09",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "Prim 起点的初始距离记为？",
+      "options": [
+        "A. 第一条边权",
+        "B. 0",
+        "C. 无穷",
+        "D. n"
+      ],
+      "answer": "B",
+      "explanation": "起点已在连通块中。"
+    },
+    {
+      "id": "l8-bk-sc10",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "直达 10、中转 1+2，最短是？",
+      "options": [
+        "A. 10",
+        "B. 12",
+        "C. 3",
+        "D. 1"
+      ],
+      "answer": "C",
+      "explanation": "选择中转。"
+    },
+    {
+      "id": "l8-bk-sc11",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "Floyd 适合？",
+      "options": [
+        "A. 点数较小的全源最短路",
+        "B. 只能单源且必须负环",
+        "C. 排序字符串",
+        "D. 计算阶乘"
+      ],
+      "answer": "A",
+      "explanation": "三重循环是 O(n^3)。"
+    },
+    {
+      "id": "l8-bk-sc12",
+      "score": 2,
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "n=10000000 更应追求？",
+      "options": [
+        "A. 立方",
+        "B. 平方",
+        "C. 线性或 n log n",
+        "D. 指数"
+      ],
+      "answer": "C",
+      "explanation": "平方已远超预算。"
+    },
+    {
+      "id": "l8-bk-sc13",
+      "score": 2,
+      "kpIds": [
+        "L8-K08-OPTIMIZATION"
+      ],
+      "stem": "1 到 5 的公式和是？",
+      "options": [
+        "A. 10",
+        "B. 15",
+        "C. 25",
+        "D. 5"
+      ],
+      "answer": "B",
+      "explanation": "5×6/2=15。"
+    },
+    {
+      "id": "l8-bk-sc14",
+      "score": 2,
+      "kpIds": [
+        "L8-K08-OPTIMIZATION"
+      ],
+      "stem": "区间和应减去哪个前缀？",
+      "options": [
+        "A. prefix[l]",
+        "B. prefix[r]",
+        "C. prefix[l-1]",
+        "D. prefix[0] 以外的随机项"
+      ],
+      "answer": "C",
+      "explanation": "这样才能包含第 l 项。"
+    },
+    {
+      "id": "l8-bk-sc15",
+      "score": 2,
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "鸽巢原理关注的是？",
+      "options": [
+        "A. 最坏情况下某个容器至少有多少",
+        "B. 图形面积",
+        "C. 负边",
+        "D. 快速幂"
+      ],
+      "answer": "A",
+      "explanation": "它给出必然性而不是具体编号。"
+    },
+    {
+      "id": "l8-bk-sc16",
+      "score": 2,
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "快速幂指数为 0 时结果是？",
+      "options": [
+        "A. 0",
+        "B. 底数",
+        "C. 1",
+        "D. 模数"
+      ],
+      "answer": "C",
+      "explanation": "任何非零数的 0 次幂为 1。"
+    },
+    {
+      "id": "l8-bk-sc17",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "生成树算法结束后 used 应等于？",
+      "options": [
+        "A. n",
+        "B. n-1",
+        "C. m",
+        "D. 0"
+      ],
+      "answer": "B",
+      "explanation": "否则没有连通全部点。"
+    },
+    {
+      "id": "l8-bk-sc18",
+      "score": 2,
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "自测至少应包含？",
+      "options": [
+        "A. 只有公开样例",
+        "B. 极小、重复和断开等边界",
+        "C. 随机音乐",
+        "D. 编辑器主题"
+      ],
+      "answer": "B",
+      "explanation": "CSP 没有实时分数。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l8-bk-tf01",
+      "score": 2,
+      "kpIds": [
+        "L8-K01-COUNT"
+      ],
+      "stem": "互斥分类使用加法原理。",
+      "answer": true,
+      "explanation": "只完成其中一类。"
+    },
+    {
+      "id": "l8-bk-tf02",
+      "score": 2,
+      "kpIds": [
+        "L8-K02-PERM"
+      ],
+      "stem": "组合数 C(n,k) 等于 n!。",
+      "answer": false,
+      "explanation": "还要除掉重复顺序。"
+    },
+    {
+      "id": "l8-bk-tf03",
+      "score": 2,
+      "kpIds": [
+        "L8-K03-PASCAL"
+      ],
+      "stem": "组合递推可以用 long long 降低溢出风险。",
+      "answer": true,
+      "explanation": "中间值可能很大。"
+    },
+    {
+      "id": "l8-bk-tf04",
+      "score": 2,
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "stem": "up 表必须按幂次从小到大填写。",
+      "answer": true,
+      "explanation": "大幂次依赖小幂次。"
+    },
+    {
+      "id": "l8-bk-tf05",
+      "score": 2,
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "面积可以直接输出带符号叉积。",
+      "answer": false,
+      "explanation": "面积应为非负。"
+    },
+    {
+      "id": "l8-bk-tf06",
+      "score": 2,
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "整数坐标应优先用整数叉积。",
+      "answer": true,
+      "explanation": "避免浮点误差。"
+    },
+    {
+      "id": "l8-bk-tf07",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "Kruskal 与 Prim 在连通图上的最优权值相同。",
+      "answer": true,
+      "explanation": "过程可以不同。"
+    },
+    {
+      "id": "l8-bk-tf08",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "Dijkstra 的过期队列记录应跳过。",
+      "answer": true,
+      "explanation": "比较弹出值与当前 dist。"
+    },
+    {
+      "id": "l8-bk-tf09",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "Floyd 可以不判断无穷直接相加。",
+      "answer": false,
+      "explanation": "可能溢出。"
+    },
+    {
+      "id": "l8-bk-tf10",
+      "score": 2,
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "数据范围是选题算法的第一依据。",
+      "answer": true,
+      "explanation": "先预算再编码。"
+    },
+    {
+      "id": "l8-bk-tf11",
+      "score": 2,
+      "kpIds": [
+        "L8-K08-OPTIMIZATION"
+      ],
+      "stem": "高斯求和可以替代逐个数循环。",
+      "answer": true,
+      "explanation": "公式是 O(1)。"
+    },
+    {
+      "id": "l8-bk-tf12",
+      "score": 2,
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "输出 MAYBE 表示仅凭边数还不能证明连通。",
+      "answer": true,
+      "explanation": "边可能分布不均。"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l8-bk-code01",
+      "score": 25,
+      "kpIds": [
+        "L8-K03-PASCAL"
+      ],
+      "title": "组合数",
+      "description": "输出 C(n,k)。",
+      "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "读入规模与数据",
+        "T": "输出题目要求",
+        "A": "使用对应模型",
+        "R": "核对样例和边界"
+      },
+      "samples": [
+        {
+          "input": "6 2",
+          "output": "15"
+        }
+      ],
+      "hints": [
+        "提示：先用手算样例，再对照代码。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "边界已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "未完成"
+        },
+        {
+          "points": 10,
+          "label": "部分逻辑正确"
+        },
+        {
+          "points": 20,
+          "label": "模型正确但边界不足"
+        },
+        {
+          "points": 25,
+          "label": "完全正确"
+        }
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, k = 0;\n    cin >> n >> k;\n    long long c[35][35] = {};\n    for (int i = 0; i <= n; i++) {\n        c[i][0] = c[i][i] = 1;\n        for (int j = 1; j < i; j++) c[i][j] = c[i - 1][j - 1] + c[i - 1][j];\n    }\n    cout << c[n][k] << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l8-bk-code02",
+      "score": 25,
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "title": "Prim 生成树",
+      "description": "输出 Prim 权值或不连通 NO。",
+      "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "读入规模与数据",
+        "T": "输出题目要求",
+        "A": "使用对应模型",
+        "R": "核对样例和边界"
+      },
+      "samples": [
+        {
+          "input": "3 3\n1 2 1\n2 3 2\n1 3 10",
+          "output": "3"
+        }
+      ],
+      "hints": [
+        "提示：先用手算样例，再对照代码。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "边界已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "未完成"
+        },
+        {
+          "points": 10,
+          "label": "部分逻辑正确"
+        },
+        {
+          "points": 20,
+          "label": "模型正确但边界不足"
+        },
+        {
+          "points": 25,
+          "label": "完全正确"
+        }
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main(){int n,m;cin>>n>>m;const long long INF=1000000000000000000LL;long long weight[105][105],dist[105];bool used[105]={};for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)weight[i][j]=INF;for(int i=0;i<m;i++){int u,v,w;cin>>u>>v>>w;weight[u][v]=weight[v][u]=min(weight[u][v],(long long)w);}for(int i=1;i<=n;i++)dist[i]=INF;dist[1]=0;long long answer=0;for(int iter=0;iter<n;iter++){int u=-1;for(int i=1;i<=n;i++)if(!used[i]&&(u==-1||dist[i]<dist[u]))u=i;if(dist[u]==INF){cout<<\"NO\\n\";return 0;}used[u]=true;answer+=dist[u];for(int v=1;v<=n;v++)if(!used[v]&&weight[u][v]<dist[v])dist[v]=weight[u][v];}cout<<answer<<endl;return 0;}"
+    },
+    {
+      "id": "l8-bk-code03",
+      "score": 25,
+      "kpIds": [
+        "L8-K04-DOUBLING"
+      ],
+      "title": "第 k 个祖先",
+      "description": "输出链上第 k 祖。",
+      "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "读入规模与数据",
+        "T": "输出题目要求",
+        "A": "使用对应模型",
+        "R": "核对样例和边界"
+      },
+      "samples": [
+        {
+          "input": "5 5 3",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：先用手算样例，再对照代码。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "边界已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "未完成"
+        },
+        {
+          "points": 10,
+          "label": "部分逻辑正确"
+        },
+        {
+          "points": 20,
+          "label": "模型正确但边界不足"
+        },
+        {
+          "points": 25,
+          "label": "完全正确"
+        }
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0, x = 0, k = 0;\n    cin >> n >> x >> k;\n    int up[20][1005] = {};\n    for (int i = 1; i <= n; i++) up[0][i] = i - 1;\n    for (int j = 1; j < 20; j++) for (int i = 1; i <= n; i++) up[j][i] = up[j - 1][up[j - 1][i]];\n    for (int j = 0; j < 20; j++) if ((k >> j) & 1) x = up[j][x];\n    cout << x << endl;\n    return 0;\n}"
+    }
+  ]
+}

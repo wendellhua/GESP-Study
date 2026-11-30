@@ -1,0 +1,117 @@
+{
+  "lessonId": "l1-08-for-loop-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l1-08-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-FOR"],
+      "stem": "下面 `for` 循环的循环体一共会执行多少次？\n```cpp\nfor (int i = 2; i <= 12; i += 2) {\n    cout << i;\n}\n```",
+      "options": ["A. 5", "B. 6", "C. 7", "D. 12"],
+      "answer": "B",
+      "explanation": "i 的取值依次为 2, 4, 6, 8, 10, 12（下一次变为 14 > 12 退出），共执行 6 次。"
+    },
+    {
+      "id": "l1-08-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-FOR", "L1-K03-LOOP"],
+      "stem": "执行下面这段代码后，屏幕上输出的 `s` 是？\n```cpp\nint s = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 1) s += i;\n}\ncout << s;\n```",
+      "options": ["A. 6", "B. 9", "C. 15", "D. 5"],
+      "answer": "B",
+      "explanation": "1 到 5 中的奇数（i % 2 == 1）是 1、3、5，累加结果 s = 1 + 3 + 5 = 9。"
+    },
+    {
+      "id": "l1-08-q3",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-FOR"],
+      "stem": "执行以下代码后，屏幕上最终输出的 `i` 的值是？\n```cpp\nint i = 0;\nfor (i = 1; i <= 4; i++) {\n}\ncout << i;\n```",
+      "options": ["A. 3", "B. 4", "C. 5", "D. 0"],
+      "answer": "C",
+      "explanation": "当 i = 4 时仍满足 i <= 4，执行完空循环体后执行 i++ 使 i 变为 5，此时 5 <= 4 为假退出循环，所以最终输出 5。"
+    },
+    {
+      "id": "l1-08-q4",
+      "type": "trueFalse",
+      "kpIds": ["L1-K04-FOR"],
+      "stem": "如果写成 `for (int i = 1; i <= 5; i++); { cout << \"Hi\"; }`，因为多了分号，`Hi` 只会被输出 1 次而不是 5 次。",
+      "answer": true,
+      "explanation": "正确！小括号后面的分号成了循环体，循环空转 5 次结束后才执行一次后面花括号里的 cout。"
+    },
+    {
+      "id": "l1-08-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K04-FOR", "L1-K06-INC"],
+      "stem": "如果想用 `for` 循环从 10 倒数输出到 1，补全步长更新：`for (int i = 10; i >= 1; ____)`",
+      "answer": "i--",
+      "explanation": "倒数递减每次减 1，步长更新写 i--（或 --i / i -= 1）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-08-code-1",
+      "tier": "required",
+      "title": "星舰能源质检统计",
+      "kpIds": ["L1-K03-LOOP", "L1-K04-FOR"],
+      "description": "今天一共送检了 $n$ 块能量块（$1 \\le n \\le 10^5$）。\n第一行输入正整数 $n$，第二行输入 $n$ 个整数（每个数在 $0 \\sim 100$ 之间），代表每块能量块的质检得分。\n请你统计并输出两个数（空格隔开）：① 得分**恰好等于 100 分**的完美能量块数量；② 所有 $n$ 块能量块的**总得分**。",
+      "constraintsHint": "循环读入经典模型：在 for 循环里每次 cin >> x 读一个数立刻处理，不需要提前开数组！总分最大可达 10^7，用 long long 更稳妥。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int perfectCnt = 0;\n    long long totalScore = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = 0;\n        cin >> x;\n        // 在这里统计 perfectCnt 和 totalScore\n    }\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数 n 和接下来的 n 个 0~100 整数得分",
+        "T": "一行输出：满分块数 与 全部块总得分（空格隔开）",
+        "A": "循环 n 次，每次读入 x，totalScore += x，若 x == 100 则 perfectCnt++",
+        "R": "测样例 4 / 100 85 100 90 → 2 375；再测全非满分如 2 / 60 70 → 0 130"
+      },
+      "samples": [
+        { "input": "4\n100 85 100 90", "output": "2 375" },
+        { "input": "2\n60 70", "output": "0 130" }
+      ],
+      "hints": [
+        "提示 1：每次循环只需定义一个临时变量 `int x; cin >> x;` 读入当前这一块的分数。",
+        "提示 2：判断完美块用双等号 `if (x == 100) perfectCnt++;`，不管是不是满分都要 `totalScore += x;`。",
+        "提示 3：循环结束后用 `cout << perfectCnt << \" \" << totalScore << endl;` 输出。"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 1（2 375）和样例 2（0 130）",
+        "确认把 cout 写在了 for 循环大括号的外面",
+        "确认 perfectCnt 和 totalScore 都已初始化为 0"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B4063 [GESP202412 一级] 奇数和偶数",
+        "url": "https://www.luogu.com.cn/problem/B4063"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int perfectCnt = 0;\n    long long totalScore = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = 0;\n        cin >> x;\n        totalScore += x;\n        if (x == 100) {\n            perfectCnt++;\n        }\n    }\n    cout << perfectCnt << \" \" << totalScore << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-08-code-2",
+      "tier": "challenge",
+      "title": "真题挑战：寻找正整数的全部因数",
+      "kpIds": ["L1-K04-FOR", "L1-K06-ARITH"],
+      "description": "输入一个正整数 $a$（$1 \\le a \\le 1000$），请你从小到大依次输出 $a$ 的所有正因数，每个因数占一行（提示：如果 `a % i == 0`，则 `i` 是 `a` 的因数）。",
+      "constraintsHint": "完美对标 2024 年 3 月 GESP 一级官方真题！用 for (int i = 1; i <= a; i++) 逐个检查整除即可。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0;\n    cin >> a;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数 a（1 <= a <= 1000）",
+        "T": "从小到大每行输出一个因数",
+        "A": "for (int i = 1; i <= a; i++) 若 a % i == 0 则 cout << i << endl",
+        "R": "输入 6 应依次输出 1, 2, 3, 6；输入 1 应输出 1"
+      },
+      "samples": [
+        { "input": "6", "output": "1\n2\n3\n6" }
+      ],
+      "hints": [
+        "提示 1：因数从 1 开始到 a 结束，循环条件千万别漏掉等于号 `i <= a`（a 本身也是自己的因数！）。",
+        "提示 2：千万别从 i = 0 开始，否则 `a % 0` 会除以零崩溃！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 6（输出 1 2 3 6）和 1（输出 1）",
+        "确认循环起点是 i = 1 而不是 i = 0"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B3953 [GESP202403 一级] 找因数（还可刷 B4035 美丽数字）",
+        "url": "https://www.luogu.com.cn/problem/B3953"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0;\n    cin >> a;\n    for (int i = 1; i <= a; i++) {\n        if (a % i == 0) {\n            cout << i << endl;\n        }\n    }\n    return 0;\n}"
+    }
+  ]
+}

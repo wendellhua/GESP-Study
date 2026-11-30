@@ -1,0 +1,406 @@
+{
+  "level": 5,
+  "title": "GESP C++ 五级静态扩展题库",
+  "description": "配合 L5 两套固定 180 分钟全真模拟卷聚合为 48 单选 · 32 判断 · 7 编程的大题池，支持一键生成全真均衡随机卷与薄弱点突击卷。",
+  "singleChoice": [
+    {
+      "id": "l5-bk-sc01",
+      "score": 2,
+      "kpIds": ["L5-K01-THEORY"],
+      "stem": "已知 `gcd(a, b) = 8` 且 `a * b = 768`，那么 `lcm(a, b)` 等于？",
+      "options": ["A. 48", "B. 96", "C. 192", "D. 6144"],
+      "answer": "B",
+      "explanation": "lcm(a, b) = (a * b) / gcd(a, b) = 768 / 8 = 96。"
+    },
+    {
+      "id": "l5-bk-sc02",
+      "score": 2,
+      "kpIds": ["L5-K01-FACTOR"],
+      "stem": "正整数 `100`（$= 2^2 \\times 5^2$）的正约数总个数是？",
+      "options": ["A. 4", "B. 6", "C. 9", "D. 10"],
+      "answer": "C",
+      "explanation": "(2 + 1) × (2 + 1) = 9 个（1, 2, 4, 5, 10, 20, 25, 50, 100）。"
+    },
+    {
+      "id": "l5-bk-sc03",
+      "score": 2,
+      "kpIds": ["L5-K01-SIEVE"],
+      "stem": "在欧拉线性筛法筛 `1 ~ 30` 时，合数 `24`（$= 2^3 \\times 3$）是由哪一个最小质因数筛掉的？",
+      "options": ["A. 2（i = 12, p = 2）", "B. 3（i = 8, p = 3）", "C. 4（i = 6, p = 4）", "D. 6"],
+      "answer": "A",
+      "explanation": "24 的最小质因数是 2，所以在 i = 12, p = 2 时被唯一标记。"
+    },
+    {
+      "id": "l5-bk-sc04",
+      "score": 2,
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "对于 $n = 10^6$，$\\log_2 n$ 的值最接近下面哪个整数？",
+      "options": ["A. 10", "B. 20", "C. 30", "D. 1000"],
+      "answer": "B",
+      "explanation": "2^20 = 1,048,576 ≈ 10^6。"
+    },
+    {
+      "id": "l5-bk-sc05",
+      "score": 2,
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "一个算法先用 $O(n \\log n)$ 进行排序，再进行 $n$ 次 $O(\\log n)$ 的二分查找，它的总时间复杂度是？",
+      "options": ["A. O(n)", "B. O(n log n)", "C. O(n^2)", "D. O(log n)"],
+      "answer": "B",
+      "explanation": "O(n log n) + n * O(log n) = 2 * O(n log n) = O(n log n)。"
+    },
+    {
+      "id": "l5-bk-sc06",
+      "score": 2,
+      "kpIds": ["L5-K03-BIGINT-AS"],
+      "stem": "在数组模拟高精度加法里，两个 200 位正整数相加，结果数组长度**最多**可能是多少位？",
+      "options": ["A. 200 位", "B. 201 位", "C. 400 位", "D. 202 位"],
+      "answer": "B",
+      "explanation": "两个 n 位十进制数相加最多向最高位进 1，长度最多 n + 1 = 201 位。"
+    },
+    {
+      "id": "l5-bk-sc07",
+      "score": 2,
+      "kpIds": ["L5-K03-BIGINT-MD"],
+      "stem": "计算超大数 `99999999999999999999 * 0` 后，高精度乘法必须执行去前导零循环 `while (lc > 1 && C[lc - 1] == 0) lc--;`，它的最终输出是？",
+      "options": ["A. 空字符串", "B. 0", "C. 00000000000000000000", "D. 报错"],
+      "answer": "B",
+      "explanation": "lc > 1 保证至少留下个位 0，优雅输出单个 0。"
+    },
+    {
+      "id": "l5-bk-sc08",
+      "score": 2,
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "一条单链表依次存有节点 `10 -> 20 -> 30 -> 40`。经过三指针原地反转后，新的头节点和尾节点的值分别是？",
+      "options": ["A. 10 和 40", "B. 40 和 10", "C. 30 和 20", "D. 40 和 30"],
+      "answer": "B",
+      "explanation": "反转后变为 40 -> 30 -> 20 -> 10。"
+    },
+    {
+      "id": "l5-bk-sc09",
+      "score": 2,
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "在约瑟夫环（$n = 5, m = 2$，编号 1~5 围成圆圈每次数到 2 出列）中，**最后唯一留下来**的是几号？",
+      "options": ["A. 1 号", "B. 2 号", "C. 3 号", "D. 5 号"],
+      "answer": "C",
+      "explanation": "依次出列顺序：2 → 4 → 1 → 5，最后剩下 3 号！"
+    },
+    {
+      "id": "l5-bk-sc10",
+      "score": 2,
+      "kpIds": ["L5-K05-BSEARCH"],
+      "stem": "在有序数组 `{1, 3, 5, 7, 9, 11, 13}`（下标 0~6）中执行闭区间二分查找 `9`，第 1 次比较的元素 `a[mid]` 是？",
+      "options": ["A. 5", "B. 7", "C. 9", "D. 11"],
+      "answer": "B",
+      "explanation": "l = 0, r = 6，mid = (0 + 6) / 2 = 3，a[3] = 7。"
+    },
+    {
+      "id": "l5-bk-sc11",
+      "score": 2,
+      "kpIds": ["L5-K05-BANSWER"],
+      "stem": "下列问题特征中，最强烈暗示应该尝试使用**二分答案**算法的是？",
+      "options": [
+        "A. 要求输出所有排列方案",
+        "B. 要求“最小化最大值”或“最大化最小值”，且答案验证具有单调性",
+        "C. 要求打印一个 X 字矩阵",
+        "D. 要求统计字母出现频次"
+      ],
+      "answer": "B",
+      "explanation": "“最大值最小”和“最小值最大”是二分答案最经典的标志性信号！"
+    },
+    {
+      "id": "l5-bk-sc12",
+      "score": 2,
+      "kpIds": ["L5-K06-RECURSION"],
+      "stem": "递归函数 `int g(int n) { if (n == 0) return 0; return (n % 10) + g(n / 10); }` 计算的功能是？",
+      "options": [
+        "A. 求 n 的阶乘",
+        "B. 求非负整数 n 的各位数字之和",
+        "C. 把 n 反转",
+        "D. 陷入死循环"
+      ],
+      "answer": "B",
+      "explanation": "每次剥出个位 n % 10 加上其余数位之和 g(n / 10)，正是求各位数字之和！"
+    },
+    {
+      "id": "l5-bk-sc13",
+      "score": 2,
+      "kpIds": ["L5-K06-RECURSION"],
+      "stem": "如果一个递归函数被调用 100 万层（例如递归求 `1 + 2 + ... + 1000000`），最可能遇到什么运行时错误？",
+      "options": ["A. 栈溢出（Stack Overflow / RE）", "B. 编译器报错", "C. 硬盘写满", "D. 精度丢失"],
+      "answer": "A",
+      "explanation": "系统默认调用栈空间通常仅几 MB，百万层深度递归极易爆栈，应改写为循环迭代！"
+    },
+    {
+      "id": "l5-bk-sc14",
+      "score": 2,
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "归并排序把长度为 `8` 的数组递归划分到每个子段长度为 `1`，划分树一共经历了多少层对半拆分？",
+      "options": ["A. 2 层", "B. 3 层", "C. 4 层", "D. 8 层"],
+      "answer": "B",
+      "explanation": "8 → 4 → 2 → 1，经历 log2(8) = 3 层拆分。"
+    },
+    {
+      "id": "l5-bk-sc15",
+      "score": 2,
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "已知冒泡、选择、插入、归并、快速这 5 种排序算法，其中**平均时间复杂度为 $O(n \\log n)$** 的是？",
+      "options": [
+        "A. 冒泡排序 和 插入排序",
+        "B. 归并排序 和 快速排序",
+        "C. 选择排序 和 快速排序",
+        "D. 插入排序 和 归并排序"
+      ],
+      "answer": "B",
+      "explanation": "归并和快排均为分治排序，平均时间复杂度 O(n log n)；冒泡/选择/插入均为 O(n^2)。"
+    },
+    {
+      "id": "l5-bk-sc16",
+      "score": 2,
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "有 5 根长度不同的木条要两两合并成 1 根（每次合并花费两根长度之和），为了总花费最小，每次应该贪心挑选？",
+      "options": [
+        "A. 当前最长的两根合并",
+        "B. 当前最短的两根合并",
+        "C. 最长和最短的合并",
+        "D. 按输入顺序依次合并"
+      ],
+      "answer": "B",
+      "explanation": "经典的合并果子贪心（也是六级哈夫曼树的核心！）：每次挑最小两堆合并，让最轻的被重复累加次数最多、最重的最少！"
+    },
+    {
+      "id": "l5-bk-sc17",
+      "score": 2,
+      "kpIds": ["L5-K01-THEORY"],
+      "stem": "若 `a ≡ 3 (mod 7)` 且 `b ≡ 5 (mod 7)`，那么 `(a * b) % 7` 一定等于？",
+      "options": ["A. 1", "B. 2", "C. 3", "D. 6"],
+      "answer": "A",
+      "explanation": "(3 * 5) % 7 = 15 % 7 = 1。"
+    },
+    {
+      "id": "l5-bk-sc18",
+      "score": 2,
+      "kpIds": ["L5-K05-BSEARCH"],
+      "stem": "在 `n` 个元素的有序数组中执行二分查找，若目标元素不存在，算法结束时会？",
+      "options": [
+        "A. 陷入死循环",
+        "B. 正常退出循环（满足 l > r）并返回未找到标记",
+        "C. 自动把目标插入数组",
+        "D. 返回数组最后一个元素"
+      ],
+      "answer": "B",
+      "explanation": "标准闭区间二分当 l > r 时自然终止。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l5-bk-tf01",
+      "score": 2,
+      "kpIds": ["L5-K01-THEORY"],
+      "stem": "欧几里得算法 `gcd(a, b)` 即使在初始传入 `a < b` 时也能正确求出最大公约数，第一步取余会自动把两数交换过来。",
+      "answer": true,
+      "explanation": "正确！例如 gcd(12, 18) 第一步变成 gcd(18, 12 % 18) = gcd(18, 12)。"
+    },
+    {
+      "id": "l5-bk-tf02",
+      "score": 2,
+      "kpIds": ["L5-K01-FACTOR"],
+      "stem": "正整数 `1` 是所有正整数的约数，同时也是最小的素数。",
+      "answer": false,
+      "explanation": "错误！1 不是素数，2 才是最小的素数。"
+    },
+    {
+      "id": "l5-bk-tf03",
+      "score": 2,
+      "kpIds": ["L5-K01-SIEVE"],
+      "stem": "欧拉线性筛法在筛出 `1 ~ n` 所有素数的同时，还可以顺便把所有素数按从小到大的顺序存进一个数组里。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf04",
+      "score": 2,
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "从时间复杂度渐近增长看，当 $n$ 足够大时，$O(n \\log n)$ 一定优于 $O(n^2)$。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf05",
+      "score": 2,
+      "kpIds": ["L5-K03-BIGINT-AS"],
+      "stem": "用 C++ 数组模拟高精度加法时，必须开 `long long` 类型的数组才能存下十进制的每一位数字 `0 ~ 9`。",
+      "answer": false,
+      "explanation": "错误！每一位只是 0~9 的一位数字，普通 int 数组绰绰有余。"
+    },
+    {
+      "id": "l5-bk-tf06",
+      "score": 2,
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "给单链表增加一个“虚拟头节点（哨兵节点）”可以统一删除头节点和删除中间节点的逻辑，减少边界特判。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf07",
+      "score": 2,
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "双向链表中，头节点的 `prev` 指针和尾节点的 `next` 指针在非循环双链表里通常都指向 `nullptr`。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf08",
+      "score": 2,
+      "kpIds": ["L5-K05-BANSWER"],
+      "stem": "二分答案算法只能用于整数答案，绝对不能用于求解实数（小数）答案。",
+      "answer": false,
+      "explanation": "错误！只要具有单调性，实数也可以用固定迭代次数（如 100 次）或精度 eps 进行实数二分！"
+    },
+    {
+      "id": "l5-bk-tf09",
+      "score": 2,
+      "kpIds": ["L5-K06-RECURSION"],
+      "stem": "在存在大量重叠子问题的递归中，加入记忆化数组可以显著降低时间复杂度。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf10",
+      "score": 2,
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "归并排序和快速排序都利用了分治思想，但归并排序的最坏时间性能更稳定（永远 $O(n \\log n)$）。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf11",
+      "score": 2,
+      "kpIds": ["L5-K08-GREEDY"],
+      "stem": "双人救生艇问题（每船限载 2 人且限重 W）中，把体重排序后每次尝试让当前最轻的人和当前最重的人配对，能保证使用最少的船数。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l5-bk-tf12",
+      "score": 2,
+      "kpIds": ["L5-K02-COMPLEXITY"],
+      "stem": "自 GESP 五级起，官方线下认证的考试时长由 120 分钟升级为 180 分钟。",
+      "answer": true,
+      "explanation": "正确！1–4 级 120 分钟，5–8 级 180 分钟。"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l5-bk-code01",
+      "score": 25,
+      "kpIds": ["L5-K01-THEORY", "L5-K01-FACTOR"],
+      "title": "数论挑战：满足 GCD=G 且 LCM=L 的正整数对个数",
+      "description": "输入两个正整数 $G$ 和 $L$（$1 \\le G, L \\le 10^9$），请你计算有多少对有序正整数 $(a, b)$ 满足：\n1. $\\gcd(a, b) = G$；\n2. $\\text{lcm}(a, b) = L$！",
+      "constraintsHint": "超美数论转化！若 L % G != 0 直接输出 0！否则令 K = L / G，设 a = G*x, b = G*y，问题瞬间等价于：求有多少对互质正整数 (x, y) 满足 x * y = K！（只需试除法求出 K 有多少个不同的质因数个数 m，答案恰好就是 2^m —— 因为每个质因数的整坨幂次要么全给 x、要么全给 y！）",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long G = 0, L = 0;\n    cin >> G >> L;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "最大公约数 G 与最小公倍数 L（均 <= 10^9）",
+        "T": "输出满足 gcd(a,b)=G 且 lcm(a,b)=L 的有序正整数对 (a,b) 总数",
+        "A": "若 L % G != 0 输出 0；否则 K = L / G，试除法统计 K 的不同质因数个数 m，输出 1LL << m！",
+        "R": "测 G=3, L=60 → K=20=2^2*5（2 种不同质因数 → 2^2 = 4 对：(3,60),(60,3),(12,15),(15,12)！）"
+      },
+      "samples": [
+        { "input": "3 60", "output": "4" },
+        { "input": "4 10", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：因为 `gcd(x, y) == 1`，所以 `K` 的每一种质因数幂次 $p^e$ 绝不能拆开分给 `x` 和 `y`，必须整块选给 `x` 或选给 `y`（2 种选择），共有 $m$ 种不同质因数，所以答案必为 $2^m$！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 60 → 4 和不整除边界 4 10 → 0",
+        "已测 G == L（如 5 5 → K=1，0 种质因数 → 2^0 = 1 对 (5, 5)！）"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：忘记特判 L % G != 0 输出 0" },
+        { "points": 20, "label": "20 分：枚举约数对但循环边界错漏，或质因数分解漏了末尾 K > 1" },
+        { "points": 25, "label": "25 分：唯一分解 O(√K) 秒杀，所有样例与边界满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B4070 [GESP202412 五级] 奇妙数字",
+        "url": "https://www.luogu.com.cn/problem/B4070"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long G = 0, L = 0;\n    cin >> G >> L;\n    if (L % G != 0) {\n        cout << 0 << endl;\n        return 0;\n    }\n    long long K = L / G;\n    int primeKinds = 0;\n    for (long long p = 2; p <= K / p; p++) {\n        if (K % p == 0) {\n            primeKinds++;\n            while (K % p == 0) K /= p;\n        }\n    }\n    if (K > 1) primeKinds++;\n    cout << (1LL << primeKinds) << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l5-bk-code02",
+      "score": 25,
+      "kpIds": ["L5-K05-BSEARCH", "L5-K07-DIVIDE"],
+      "title": "有序数组查找差值恰好为 C 的数对个数",
+      "description": "输入整数 $n$（$1 \\le n \\le 10^5$）、正整数 $C$（$1 \\le C \\le 10^9$）及 $n$ 个整数 $a_0, \\dots, a_{n-1}$。\n请你统计一共有多少对下标 $(i, j)$ 满足 **`a[i] - a[j] == C`**（即对每个 `a[j]`，统计数组里有多少个元素恰好等于 `a[j] + C`！）。",
+      "constraintsHint": "先 O(n log n) 升序排序，然后对每个 a[j]，用二分查找 `upper_bound(a, a+n, a[j]+C) - lower_bound(a, a+n, a[j]+C)` 直接算出数组中等于 `a[j] + C` 的元素个数并累加（结果开 long long！）！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN];\n\nint main() {\n    int n = 0;\n    long long C = 0;\n    cin >> n >> C;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个整数与目标差值 C（n <= 10^5）",
+        "T": "输出满足 a[i] - a[j] == C 的有序下标对总数（long long）",
+        "A": "sort(a, a + n)；对每个 a[j]，二分统计等于 a[j] + C 的频次（upper_bound - lower_bound）累加",
+        "R": "测 4 1 / 1 1 2 3 → (2,1),(2,1),(3,2) 共 3 对！"
+      },
+      "samples": [
+        { "input": "4 1\n1 1 2 3", "output": "3" }
+      ],
+      "hints": [
+        "提示 1：因为 $C \\ge 1$，所以 `a[j] + C` 绝不会等于 `a[j]` 自己，完全不用担心自己减自己！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 1 / 1 1 2 3 → 3",
+        "使用 long long 防止最多 2.5×10^9 对溢出"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：两层暴力枚举，n = 10^5 时超时" },
+        { "points": 20, "label": "20 分：排序 + 二分正确，但总计数用了 int 溢出" },
+        { "points": 25, "label": "25 分：排序 + 二分 O(n log n) 且 long long 防溢出，满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3929 [GESP202312 五级] 小杨的幸运数",
+        "url": "https://www.luogu.com.cn/problem/B3929"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN];\n\nint main() {\n    int n = 0;\n    long long C = 0;\n    cin >> n >> C;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    sort(a, a + n);\n    long long ans = 0;\n    for (int i = 0; i < n; i++) {\n        long long target = a[i] + C;\n        long long cnt = upper_bound(a, a + n, target) - lower_bound(a, a + n, target);\n        ans += cnt;\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l5-bk-code03",
+      "score": 25,
+      "kpIds": ["L5-K08-GREEDY"],
+      "title": "星舰多场讲座时间表（区间最大不重叠数）",
+      "description": "星际学院今天安排了 $n$ 场讲座（$1 \\le n \\le 10^5$），第 $i$ 场讲座的开始时间是 $s_i$、结束时间是 $e_i$（$0 \\le s_i < e_i \\le 10^9$）。如果前一场结束时间 $\\le$ 后一场开始时间，即可无缝衔接参加。\n请你用**按结束时间升序排序贪心**，算出星仔最多能完整参加多少场讲座！",
+      "constraintsHint": "标准结构体按结束时间 e_i 升序 sort，维护 lastEnd = -1，遇到 s_i >= lastEnd 就参加并更新 lastEnd = e_i！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nstruct Talk { int s, e; };\nconst int MAXN = 100005;\nTalk a[MAXN];\n\nbool cmpTalk(const Talk &x, const Talk &y) {\n    if (x.e != y.e) return x.e < y.e;\n    return x.s < y.s;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个闭开区间 [s_i, e_i]（n <= 10^5）",
+        "T": "输出最多可参加的互不重叠讲座场次",
+        "A": "按 e 升序排序；lastEnd = -1；遇到 a[i].s >= lastEnd 则 ans++ 且 lastEnd = a[i].e",
+        "R": "测 4 / (1,4), (2,3), (3,5), (5,8) → 选 (2,3),(3,5),(5,8) 共 3 场！"
+      },
+      "samples": [
+        { "input": "4\n1 4\n2 3\n3 5\n5 8", "output": "3" }
+      ],
+      "hints": [
+        "提示 1：因为 $s_i$ 最小可以是 `0`，所以初始 `lastEnd` 设为 `-1` 最安全！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 / (1,4) (2,3) (3,5) (5,8) → 3",
+        "确认无缝衔接边界 s_i == lastEnd 能正常参加"
+      ],
+      "rubric": [
+        { "points": 0, "label": "0 分：未完成或无法编译" },
+        { "points": 10, "label": "10 分：错误按开始时间或时长排序" },
+        { "points": 20, "label": "20 分：结束时间排序正确，但条件写成严格 > 漏掉无缝衔接" },
+        { "points": 25, "label": "25 分：所有样例与 10^5 数据均满分！" }
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "同类真题加练：洛谷 B3872 [GESP202309 五级] 巧夺大奖",
+        "url": "https://www.luogu.com.cn/problem/B3872"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nstruct Talk { int s, e; };\nconst int MAXN = 100005;\nTalk a[MAXN];\n\nbool cmpTalk(const Talk &x, const Talk &y) {\n    if (x.e != y.e) return x.e < y.e;\n    return x.s < y.s;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i].s >> a[i].e;\n    sort(a, a + n, cmpTalk);\n    int ans = 0, lastEnd = -1;\n    for (int i = 0; i < n; i++) {\n        if (a[i].s >= lastEnd) {\n            ans++;\n            lastEnd = a[i].e;\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    }
+  ]
+}

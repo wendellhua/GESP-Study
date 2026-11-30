@@ -1,0 +1,77 @@
+{
+  "lessonId": "l4-02-function-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l4-02-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "关于自定义函数的声明与定义，下列说法**错误**的是？",
+      "options": [
+        "A. 如果不需要函数返回任何数值，返回类型可以写为 void",
+        "B. 函数定义写在 main() 后面时，需要在 main() 之前提前给出函数声明",
+        "C. 函数定义括号里列出的参数叫实参，调用时传进去的数据叫形参",
+        "D. 一个自定义函数可以被 main() 或其他函数重复调用多次"
+      ],
+      "answer": "C",
+      "explanation": "说反啦！定义时的参数叫形参（形式参数），调用时传入的真实数据叫实参（实际参数）。"
+    },
+    {
+      "id": "l4-02-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "阅读下面代码，`main()` 输出的结果是？\n```cpp\nint f(int a, int b) {\n    return a * 2 + b;\n}\nint main() {\n    cout << f(3, f(1, 2));\n}\n```",
+      "options": ["A. 8", "B. 10", "C. 11", "D. 12"],
+      "answer": "B",
+      "explanation": "先算内层 f(1, 2) = 1*2 + 2 = 4；再算外层 f(3, 4) = 3*2 + 4 = 10。"
+    },
+    {
+      "id": "l4-02-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "一个返回类型为 `int` 的函数在执行过程中一旦遇到 `return` 语句，就会立刻结束当前函数的执行并把结果交回调用者。",
+      "answer": true,
+      "explanation": "正确！return 之后同一函数体内的剩余代码不会被执行。"
+    },
+    {
+      "id": "l4-02-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "定义一个只打印星星、**不返回任何结果**的函数时，返回类型关键字应写为 `____`（填写 4 个小写字母）",
+      "answer": "void",
+      "explanation": "void 表示空返回类型，函数内可省略 return 或直接写 return;。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-02-code-1",
+      "tier": "required",
+      "title": "模块化封装：区间内回文素数猎手",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "description": "请你分别编写两个独立的辅助函数 `bool isPrime(int x)` 和 `bool isPal(int x)`（判断正整数 `x` 十进制是否是回文数），再在 `main()` 函数中读入区间 $[A, B]$（$2 \\le A \\le B \\le 10^5$），统计并输出区间内**既是素数又是回文数**的整数个数！",
+      "constraintsHint": "把判素数和判回文分别封装成独立函数，main() 里只需一行 `if (isPrime(x) && isPal(x)) cnt++;`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int x) {\n    // 补全素数判定\n}\n\nbool isPal(int x) {\n    // 补全整数回文判定\n}\n\nint main() {\n    int A = 0, B = 0;\n    cin >> A >> B;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "区间 [A, B]（2 <= A <= B <= 10^5）",
+        "T": "统计同时满足 isPrime(x) 和 isPal(x) 的个数",
+        "A": "封装 isPrime(x) 与 isPal(x)，主函数循环调用并累加",
+        "R": "测 2 150（2,3,5,7,11,101,131 → 共 7 个！）"
+      },
+      "samples": [
+        { "input": "2 150", "output": "7" }
+      ],
+      "hints": [
+        "提示 1：在 `isPal(int x)` 里用 `int t = x, rev = 0; while (t > 0) { rev = rev * 10 + t % 10; t /= 10; } return rev == x;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 2 150 → 7",
+        "代码清晰拆分出了 isPrime 和 isPal 两个独立函数"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3939 [GESP样题 四级] 绝对素数",
+        "url": "https://www.luogu.com.cn/problem/B3939"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nbool isPrime(int x) {\n    if (x < 2) return false;\n    for (int d = 2; d * d <= x; d++) {\n        if (x % d == 0) return false;\n    }\n    return true;\n}\n\nbool isPal(int x) {\n    int t = x, rev = 0;\n    while (t > 0) {\n        rev = rev * 10 + t % 10;\n        t /= 10;\n    }\n    return rev == x;\n}\n\nint main() {\n    int A = 0, B = 0;\n    cin >> A >> B;\n    int cnt = 0;\n    for (int x = A; x <= B; x++) {\n        if (isPrime(x) && isPal(x)) cnt++;\n    }\n    cout << cnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

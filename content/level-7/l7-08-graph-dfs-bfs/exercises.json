@@ -1,0 +1,111 @@
+{
+  "lessonId": "l7-08-graph-dfs-bfs",
+  "objectiveQuestions": [
+    {
+      "id": "l7-08-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "无权图中求最少边数，应优先使用？",
+      "options": [
+        "A. DFS 的第一条路径",
+        "B. BFS",
+        "C. 排序",
+        "D. 哈希"
+      ],
+      "answer": "B",
+      "explanation": "BFS 按边数逐层扩展。"
+    },
+    {
+      "id": "l7-08-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "图遍历标记访问的正确时机是？",
+      "options": [
+        "A. 入队或开始访问时",
+        "B. 程序结束后",
+        "C. 永不标记",
+        "D. 只标记终点"
+      ],
+      "answer": "A",
+      "explanation": "提前标记才能阻止环和重复入队。"
+    },
+    {
+      "id": "l7-08-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "只要图是连通的，DFS 第一次走到终点的路径一定最短。",
+      "answer": false,
+      "explanation": "DFS 不按层扩展，可能绕远。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4 4\\n1 2\\n2 4\\n1 3\\n3 4",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：1 到 4 可以经过 2，也可以经过 3，都是两段。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 2",
+        "断开终点时输出 -1"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-08-code-1",
+      "title": "一号站到终点的最少航段",
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "description": "输入 n、m 和 m 条无向边。输出 1 到 n 的最少边数；不可达输出 -1。",
+      "constraintsHint": "dist 初始为 -1，入队时更新距离。",
+      "templateCode": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "无权无向图",
+        "T": "1 到 n 的最少边数",
+        "A": "BFS",
+        "R": "样例输出 2"
+      },
+      "sample": {
+        "input": "4 4\\n1 2\\n2 4\\n1 3\\n3 4",
+        "output": "2"
+      },
+      "checks": [
+        "样例输出 2",
+        "断开终点时输出 -1"
+      ],
+      "referenceCode": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    vector<vector<int> > g(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    vector<int> dist(n + 1, -1);\n    queue<int> q;\n    dist[1] = 0;\n    q.push(1);\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        for (int v : g[u]) if (dist[v] == -1) {\n            dist[v] = dist[u] + 1;\n            q.push(v);\n        }\n    }\n    cout << dist[n] << endl;\n    return 0;\n}",
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "网格 BFS：P1443 马的遍历",
+        "url": "https://www.luogu.com.cn/problem/P1443"
+      }
+    }
+  ]
+}

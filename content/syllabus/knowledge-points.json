@@ -1,0 +1,1058 @@
+{
+  "schemaVersion": 1,
+  "standard": "CCF GESP C++ 1-8 级认证标准（C++11，含 2026 修订）",
+  "blocks": [
+    {
+      "blockId": "L1-K01",
+      "level": 1,
+      "name": "计算机基础知识",
+      "shortName": "计算机基础"
+    },
+    {
+      "blockId": "L1-K02",
+      "level": 1,
+      "name": "集成开发环境",
+      "shortName": "IDE 与编译"
+    },
+    {
+      "blockId": "L1-K03",
+      "level": 1,
+      "name": "结构化程序设计",
+      "shortName": "三大结构"
+    },
+    {
+      "blockId": "L1-K04",
+      "level": 1,
+      "name": "程序的基本语句",
+      "shortName": "基本语句"
+    },
+    {
+      "blockId": "L1-K05",
+      "level": 1,
+      "name": "程序的基本概念",
+      "shortName": "基础概念"
+    },
+    {
+      "blockId": "L1-K06",
+      "level": 1,
+      "name": "基本运算",
+      "shortName": "基本运算"
+    },
+    {
+      "blockId": "L1-K07",
+      "level": 1,
+      "name": "基本数据类型",
+      "shortName": "数据类型"
+    },
+    {
+      "blockId": "L2-K01",
+      "level": 2,
+      "name": "计算机存储与网络",
+      "shortName": "存储网络"
+    },
+    {
+      "blockId": "L2-K02",
+      "level": 2,
+      "name": "程序设计语言",
+      "shortName": "语言分类"
+    },
+    {
+      "blockId": "L2-K03",
+      "level": 2,
+      "name": "流程图",
+      "shortName": "流程图"
+    },
+    {
+      "blockId": "L2-K04",
+      "level": 2,
+      "name": "ASCII 编码",
+      "shortName": "ASCII"
+    },
+    {
+      "blockId": "L2-K05",
+      "level": 2,
+      "name": "数据类型转换",
+      "shortName": "类型转换"
+    },
+    {
+      "blockId": "L2-K06",
+      "level": 2,
+      "name": "多层分支结构",
+      "shortName": "多层分支"
+    },
+    {
+      "blockId": "L2-K07",
+      "level": 2,
+      "name": "多层循环语句",
+      "shortName": "多层循环"
+    },
+    {
+      "blockId": "L2-K08",
+      "level": 2,
+      "name": "常用数学函数",
+      "shortName": "数学函数"
+    },
+    {
+      "blockId": "L3-K01",
+      "level": 3,
+      "name": "数据编码（原反补码）",
+      "shortName": "数据编码"
+    },
+    {
+      "blockId": "L3-K02",
+      "level": 3,
+      "name": "进制转换",
+      "shortName": "进制转换"
+    },
+    {
+      "blockId": "L3-K03",
+      "level": 3,
+      "name": "位运算",
+      "shortName": "位运算"
+    },
+    {
+      "blockId": "L3-K04",
+      "level": 3,
+      "name": "算法与描述（枚举/模拟）",
+      "shortName": "枚举模拟"
+    },
+    {
+      "blockId": "L3-K05",
+      "level": 3,
+      "name": "一维数组（不含 VLA）",
+      "shortName": "一维数组"
+    },
+    {
+      "blockId": "L3-K06",
+      "level": 3,
+      "name": "字符串及其函数",
+      "shortName": "字符串"
+    },
+    {
+      "blockId": "L4-K01",
+      "level": 4,
+      "name": "指针基础",
+      "shortName": "指针"
+    },
+    {
+      "blockId": "L4-K02",
+      "level": 4,
+      "name": "二维及多维数组（不含 VLA）",
+      "shortName": "多维数组"
+    },
+    {
+      "blockId": "L4-K03",
+      "level": 4,
+      "name": "结构体",
+      "shortName": "结构体"
+    },
+    {
+      "blockId": "L4-K04",
+      "level": 4,
+      "name": "函数与作用域",
+      "shortName": "函数"
+    },
+    {
+      "blockId": "L4-K05",
+      "level": 4,
+      "name": "递推算法",
+      "shortName": "递推"
+    },
+    {
+      "blockId": "L4-K06",
+      "level": 4,
+      "name": "基础排序与复杂度",
+      "shortName": "基础排序"
+    },
+    {
+      "blockId": "L4-K07",
+      "level": 4,
+      "name": "文件操作",
+      "shortName": "文件读写"
+    },
+    {
+      "blockId": "L4-K08",
+      "level": 4,
+      "name": "异常处理",
+      "shortName": "异常处理"
+    },
+    {
+      "blockId": "L5-K01",
+      "level": 5,
+      "name": "初等数论与筛法",
+      "shortName": "初等数论"
+    },
+    {
+      "blockId": "L5-K02",
+      "level": 5,
+      "name": "复杂度估算（含对数）",
+      "shortName": "复杂度"
+    },
+    {
+      "blockId": "L5-K03",
+      "level": 5,
+      "name": "C++ 高精度运算",
+      "shortName": "高精度"
+    },
+    {
+      "blockId": "L5-K04",
+      "level": 5,
+      "name": "链表",
+      "shortName": "链表"
+    },
+    {
+      "blockId": "L5-K05",
+      "level": 5,
+      "name": "二分查找与二分答案",
+      "shortName": "二分算法"
+    },
+    {
+      "blockId": "L5-K06",
+      "level": 5,
+      "name": "递归算法与优化",
+      "shortName": "递归"
+    },
+    {
+      "blockId": "L5-K07",
+      "level": 5,
+      "name": "分治算法（归并/快排）",
+      "shortName": "分治排序"
+    },
+    {
+      "blockId": "L5-K08",
+      "level": 5,
+      "name": "贪心算法",
+      "shortName": "贪心"
+    },
+    {
+      "blockId": "L6-K01",
+      "level": 6,
+      "name": "树与二叉树",
+      "shortName": "树"
+    },
+    {
+      "blockId": "L6-K02",
+      "level": 6,
+      "name": "哈夫曼与格雷编码",
+      "shortName": "编码"
+    },
+    {
+      "blockId": "L6-K03",
+      "level": 6,
+      "name": "搜索算法（DFS/BFS）",
+      "shortName": "搜索算法"
+    },
+    {
+      "blockId": "L6-K04",
+      "level": 6,
+      "name": "简单动态规划与背包",
+      "shortName": "简单 DP"
+    },
+    {
+      "blockId": "L6-K05",
+      "level": 6,
+      "name": "面向对象与类",
+      "shortName": "面向对象"
+    },
+    {
+      "blockId": "L6-K06",
+      "level": 6,
+      "name": "栈和队列",
+      "shortName": "栈和队列"
+    },
+    {
+      "blockId": "L7-K01",
+      "level": 7,
+      "name": "高阶数学库函数",
+      "shortName": "数学库"
+    },
+    {
+      "blockId": "L7-K02",
+      "level": 7,
+      "name": "复杂动态规划与优化",
+      "shortName": "复杂 DP"
+    },
+    {
+      "blockId": "L7-K03",
+      "level": 7,
+      "name": "图的定义及遍历",
+      "shortName": "图遍历"
+    },
+    {
+      "blockId": "L7-K04",
+      "level": 7,
+      "name": "图论算法（泛洪）",
+      "shortName": "泛洪算法"
+    },
+    {
+      "blockId": "L7-K05",
+      "level": 7,
+      "name": "哈希表",
+      "shortName": "哈希表"
+    },
+    {
+      "blockId": "L8-K01",
+      "level": 8,
+      "name": "计数原理",
+      "shortName": "计数原理"
+    },
+    {
+      "blockId": "L8-K02",
+      "level": 8,
+      "name": "排列与组合",
+      "shortName": "排列组合"
+    },
+    {
+      "blockId": "L8-K03",
+      "level": 8,
+      "name": "杨辉三角",
+      "shortName": "杨辉三角"
+    },
+    {
+      "blockId": "L8-K04",
+      "level": 8,
+      "name": "倍增法",
+      "shortName": "倍增法"
+    },
+    {
+      "blockId": "L8-K05",
+      "level": 8,
+      "name": "代数与平面几何",
+      "shortName": "代数几何"
+    },
+    {
+      "blockId": "L8-K06",
+      "level": 8,
+      "name": "图论综合（MST/最短路）",
+      "shortName": "图论综合"
+    },
+    {
+      "blockId": "L8-K07",
+      "level": 8,
+      "name": "时空效率综合分析",
+      "shortName": "效率分析"
+    },
+    {
+      "blockId": "L8-K08",
+      "level": 8,
+      "name": "算法优化",
+      "shortName": "算法优化"
+    }
+  ],
+  "points": [
+    {
+      "id": "L1-K01-HW",
+      "level": 1,
+      "blockId": "L1-K01",
+      "name": "计算机硬件组成（CPU、内存、I/O）",
+      "lessonId": "l1-01-computer-and-seq"
+    },
+    {
+      "id": "L1-K01-OS",
+      "level": 1,
+      "blockId": "L1-K01",
+      "name": "操作系统概念（Windows/Linux）",
+      "lessonId": "l1-01-computer-and-seq"
+    },
+    {
+      "id": "L1-K01-HIST",
+      "level": 1,
+      "blockId": "L1-K01",
+      "name": "计算机发展历程与现代应用",
+      "lessonId": "l1-01-computer-and-seq"
+    },
+    {
+      "id": "L1-K02-IDE",
+      "level": 1,
+      "blockId": "L1-K02",
+      "name": "IDE 使用与编译/解释/调试概念",
+      "lessonId": "p01-devcpp-setup"
+    },
+    {
+      "id": "L1-K03-SEQ",
+      "level": 1,
+      "blockId": "L1-K03",
+      "name": "顺序结构程序设计",
+      "lessonId": "l1-01-computer-and-seq"
+    },
+    {
+      "id": "L1-K03-BRANCH",
+      "level": 1,
+      "blockId": "L1-K03",
+      "name": "分支结构程序设计",
+      "lessonId": "l1-06-branch-if-logic"
+    },
+    {
+      "id": "L1-K03-LOOP",
+      "level": 1,
+      "blockId": "L1-K03",
+      "name": "循环结构程序设计",
+      "lessonId": "l1-08-for-loop-basics"
+    },
+    {
+      "id": "L1-K04-IO-CPP",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "cin 与 cout 输入输出语句",
+      "lessonId": "l1-01-computer-and-seq"
+    },
+    {
+      "id": "L1-K04-IO-C",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "scanf 与 printf 格式化输入输出",
+      "lessonId": "l1-05-scanf-and-printf"
+    },
+    {
+      "id": "L1-K04-ASSIGN",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "赋值语句与复合语句 {}",
+      "lessonId": "l1-02-vars-and-integers"
+    },
+    {
+      "id": "L1-K04-IF",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "if / if-else / else if 分支语句",
+      "lessonId": "l1-06-branch-if-logic"
+    },
+    {
+      "id": "L1-K04-SWITCH",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "switch 语句与穿透现象",
+      "lessonId": "l1-07-switch-and-ternary"
+    },
+    {
+      "id": "L1-K04-FOR",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "for 循环语句",
+      "lessonId": "l1-08-for-loop-basics"
+    },
+    {
+      "id": "L1-K04-WHILE",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "while 与 do-while 循环语句",
+      "lessonId": "l1-09-while-and-dowhile"
+    },
+    {
+      "id": "L1-K04-CTRL",
+      "level": 1,
+      "blockId": "L1-K04",
+      "name": "break 与 continue 控制语句",
+      "lessonId": "l1-10-break-continue-debug"
+    },
+    {
+      "id": "L1-K05-IDENT",
+      "level": 1,
+      "blockId": "L1-K05",
+      "name": "标识符与关键字命名规则",
+      "lessonId": "l1-02-vars-and-integers"
+    },
+    {
+      "id": "L1-K05-VAR",
+      "level": 1,
+      "blockId": "L1-K05",
+      "name": "常量、变量定义、初始化与表达式",
+      "lessonId": "l1-02-vars-and-integers"
+    },
+    {
+      "id": "L1-K05-COMMENT",
+      "level": 1,
+      "blockId": "L1-K05",
+      "name": "程序注释与调试概念",
+      "lessonId": "p02-keyboard-and-bugs"
+    },
+    {
+      "id": "L1-K06-ARITH",
+      "level": 1,
+      "blockId": "L1-K06",
+      "name": "算术运算、整除与求余",
+      "lessonId": "l1-03-arithmetic-and-mod"
+    },
+    {
+      "id": "L1-K06-INC",
+      "level": 1,
+      "blockId": "L1-K06",
+      "name": "自增 ++ / 自减 -- 与复合赋值",
+      "lessonId": "l1-03-arithmetic-and-mod"
+    },
+    {
+      "id": "L1-K06-REL",
+      "level": 1,
+      "blockId": "L1-K06",
+      "name": "关系运算（> >= < <= == !=）",
+      "lessonId": "l1-06-branch-if-logic"
+    },
+    {
+      "id": "L1-K06-LOGIC",
+      "level": 1,
+      "blockId": "L1-K06",
+      "name": "逻辑运算（&& || !）",
+      "lessonId": "l1-06-branch-if-logic"
+    },
+    {
+      "id": "L1-K06-TERNARY",
+      "level": 1,
+      "blockId": "L1-K06",
+      "name": "三目运算（?:）",
+      "lessonId": "l1-07-switch-and-ternary"
+    },
+    {
+      "id": "L1-K07-INT",
+      "level": 1,
+      "blockId": "L1-K07",
+      "name": "整数型（int、long long）",
+      "lessonId": "l1-02-vars-and-integers"
+    },
+    {
+      "id": "L1-K07-FLOAT",
+      "level": 1,
+      "blockId": "L1-K07",
+      "name": "实数型（float、double）",
+      "lessonId": "l1-04-float-char-bool"
+    },
+    {
+      "id": "L1-K07-CHAR",
+      "level": 1,
+      "blockId": "L1-K07",
+      "name": "字符型（char）",
+      "lessonId": "l1-04-float-char-bool"
+    },
+    {
+      "id": "L1-K07-BOOL",
+      "level": 1,
+      "blockId": "L1-K07",
+      "name": "布尔型（bool）",
+      "lessonId": "l1-04-float-char-bool"
+    },
+    {
+      "id": "L2-K01-MEM",
+      "level": 2,
+      "blockId": "L2-K01",
+      "name": "存储器分类（RAM、ROM、Cache）",
+      "lessonId": "l2-01-memory-and-languages"
+    },
+    {
+      "id": "L2-K01-NET-TYPE",
+      "level": 2,
+      "blockId": "L2-K01",
+      "name": "网络分类（LAN、MAN、WAN）",
+      "lessonId": "l2-02-network-and-ip"
+    },
+    {
+      "id": "L2-K01-NET-LAYER",
+      "level": 2,
+      "blockId": "L2-K01",
+      "name": "TCP/IP 四层与 OSI 七层模型及协议",
+      "lessonId": "l2-02-network-and-ip"
+    },
+    {
+      "id": "L2-K01-IP",
+      "level": 2,
+      "blockId": "L2-K01",
+      "name": "IPv4 地址与子网划分入门",
+      "lessonId": "l2-02-network-and-ip"
+    },
+    {
+      "id": "L2-K02-LANG",
+      "level": 2,
+      "blockId": "L2-K02",
+      "name": "机器语言、汇编语言与高级语言分类",
+      "lessonId": "l2-01-memory-and-languages"
+    },
+    {
+      "id": "L2-K03-FLOW",
+      "level": 2,
+      "blockId": "L2-K03",
+      "name": "流程图符号、绘制与三大结构描述",
+      "lessonId": "l2-03-flowchart-blueprint"
+    },
+    {
+      "id": "L2-K04-ASCII",
+      "level": 2,
+      "blockId": "L2-K04",
+      "name": "ASCII 编码原理与字符/数值互转",
+      "lessonId": "l2-04-ascii-cipher"
+    },
+    {
+      "id": "L2-K05-IMPLICIT",
+      "level": 2,
+      "blockId": "L2-K05",
+      "name": "隐式类型转换与自动精度提升",
+      "lessonId": "l2-05-type-casting"
+    },
+    {
+      "id": "L2-K05-EXPLICIT",
+      "level": 2,
+      "blockId": "L2-K05",
+      "name": "强制类型转换",
+      "lessonId": "l2-05-type-casting"
+    },
+    {
+      "id": "L2-K06-NEST-IF",
+      "level": 2,
+      "blockId": "L2-K06",
+      "name": "多层分支嵌套与悬空 else 配对",
+      "lessonId": "l2-07-nested-branches"
+    },
+    {
+      "id": "L2-K07-NEST-LOOP",
+      "level": 2,
+      "blockId": "L2-K07",
+      "name": "多层循环嵌套执行轨迹与轮次",
+      "lessonId": "l2-09-nested-loops-clock"
+    },
+    {
+      "id": "L2-K07-PATTERN",
+      "level": 2,
+      "blockId": "L2-K07",
+      "name": "规律图形与字符矩阵打印（X/H/日/N）",
+      "lessonId": "l2-10-matrix-patterns"
+    },
+    {
+      "id": "L2-K07-ENUM",
+      "level": 2,
+      "blockId": "L2-K07",
+      "name": "多重循环枚举、素数与自幂数",
+      "lessonId": "l2-11-nested-enum-basics"
+    },
+    {
+      "id": "L2-K08-ABS-SQRT",
+      "level": 2,
+      "blockId": "L2-K08",
+      "name": "数学函数 abs() / fabs() 与 sqrt()",
+      "lessonId": "l2-06-math-toolbox"
+    },
+    {
+      "id": "L2-K08-MAX-MIN",
+      "level": 2,
+      "blockId": "L2-K08",
+      "name": "最值函数 max() 与 min()",
+      "lessonId": "l2-06-math-toolbox"
+    },
+    {
+      "id": "L2-K08-RAND",
+      "level": 2,
+      "blockId": "L2-K08",
+      "name": "随机数函数 rand() / srand()",
+      "lessonId": "l2-06-math-toolbox"
+    },
+    {
+      "id": "L3-K01-ENCODE",
+      "level": 3,
+      "blockId": "L3-K01",
+      "name": "数据编码（原码、反码、补码）",
+      "lessonId": "l3-03-signed-encoding"
+    },
+    {
+      "id": "L3-K02-BASE",
+      "level": 3,
+      "blockId": "L3-K02",
+      "name": "二/八/十/十六进制转换",
+      "lessonId": "l3-02-base-conversion"
+    },
+    {
+      "id": "L3-K03-BITWISE",
+      "level": 3,
+      "blockId": "L3-K03",
+      "name": "位运算（& | ~ ^ << >>）",
+      "lessonId": "l3-04-bitwise-ops"
+    },
+    {
+      "id": "L3-K04-DESC",
+      "level": 3,
+      "blockId": "L3-K04",
+      "name": "算法描述（自然语言/流程图/伪代码）",
+      "lessonId": "l3-11-algo-description"
+    },
+    {
+      "id": "L3-K04-ENUM",
+      "level": 3,
+      "blockId": "L3-K04",
+      "name": "枚举算法及其优化",
+      "lessonId": "l3-12-enum-algorithm"
+    },
+    {
+      "id": "L3-K04-SIM",
+      "level": 3,
+      "blockId": "L3-K04",
+      "name": "模拟算法与状态追踪",
+      "lessonId": "l3-13-sim-algorithm-1"
+    },
+    {
+      "id": "L3-K05-ARR-BASIC",
+      "level": 3,
+      "blockId": "L3-K05",
+      "name": "一维数组定长声明（不含 VLA）与防越界",
+      "lessonId": "l3-05-array-basics"
+    },
+    {
+      "id": "L3-K05-ARR-APP",
+      "level": 3,
+      "blockId": "L3-K05",
+      "name": "一维数组应用（桶计数/统计/前缀和启蒙）",
+      "lessonId": "l3-06-array-bucket-stats"
+    },
+    {
+      "id": "L3-K06-STR-BASIC",
+      "level": 3,
+      "blockId": "L3-K06",
+      "name": "string 基础、getline 与大小写转换",
+      "lessonId": "l3-08-string-basics"
+    },
+    {
+      "id": "L3-K06-STR-FUNC",
+      "level": 3,
+      "blockId": "L3-K06",
+      "name": "字符串搜索/截取/分割/替换等函数",
+      "lessonId": "l3-09-string-functions"
+    },
+    {
+      "id": "L4-K01-PTR",
+      "level": 4,
+      "blockId": "L4-K01",
+      "name": "指针类型定义、取址 &、赋值与解引用 *",
+      "lessonId": "l4-04-pointer-intro"
+    },
+    {
+      "id": "L4-K02-ARR2D",
+      "level": 4,
+      "blockId": "L4-K02",
+      "name": "二维及多维定长数组（不含 VLA）与矩阵遍历",
+      "lessonId": "l4-05-array2d-basics"
+    },
+    {
+      "id": "L4-K03-STRUCT",
+      "level": 4,
+      "blockId": "L4-K03",
+      "name": "结构体定义、数组/指针/嵌套、作参及 const",
+      "lessonId": "l4-07-struct-basics"
+    },
+    {
+      "id": "L4-K04-FUNC-BASIC",
+      "level": 4,
+      "blockId": "L4-K04",
+      "name": "函数声明/定义/调用（不含 Lambda）与作用域",
+      "lessonId": "l4-02-function-basics"
+    },
+    {
+      "id": "L4-K04-FUNC-PASS",
+      "level": 4,
+      "blockId": "L4-K04",
+      "name": "参数传递方式（值传递、引用传递、指针传递）",
+      "lessonId": "l4-03-scope-and-pass"
+    },
+    {
+      "id": "L4-K05-RECURRENCE",
+      "level": 4,
+      "blockId": "L4-K05",
+      "name": "递推算法思想与一维/二维递推式推导",
+      "lessonId": "l4-09-recurrence-1d"
+    },
+    {
+      "id": "L4-K06-SORT-ALGO",
+      "level": 4,
+      "blockId": "L4-K06",
+      "name": "内/外排序、冒泡/插入/选择排序原理与实现",
+      "lessonId": "l4-11-sort-bubble-select"
+    },
+    {
+      "id": "L4-K06-COMPLEXITY",
+      "level": 4,
+      "blockId": "L4-K06",
+      "name": "排序稳定性与多项式/指数时空复杂度估算",
+      "lessonId": "l4-13-complexity-basics"
+    },
+    {
+      "id": "L4-K07-FILE",
+      "level": 4,
+      "blockId": "L4-K07",
+      "name": "文件重定向 freopen 与文件读写操作",
+      "lessonId": "l4-14-file-io"
+    },
+    {
+      "id": "L4-K08-EXCEPT",
+      "level": 4,
+      "blockId": "L4-K08",
+      "name": "C++ 异常处理机制（try/catch/throw）",
+      "lessonId": "l4-15-exception-handling"
+    },
+    {
+      "id": "L5-K01-THEORY",
+      "level": 5,
+      "blockId": "L5-K01",
+      "name": "素数/约数/同余模运算与欧几里得算法（GCD/LCM）",
+      "lessonId": "l5-04-gcd-lcm-euclid"
+    },
+    {
+      "id": "L5-K01-FACTOR",
+      "level": 5,
+      "blockId": "L5-K01",
+      "name": "唯一分解定理与质因数分解",
+      "lessonId": "l5-05-prime-factorization"
+    },
+    {
+      "id": "L5-K01-SIEVE",
+      "level": 5,
+      "blockId": "L5-K01",
+      "name": "埃氏筛法与欧拉线性筛法",
+      "lessonId": "l5-06-sieve-eratosthenes"
+    },
+    {
+      "id": "L5-K02-COMPLEXITY",
+      "level": 5,
+      "blockId": "L5-K02",
+      "name": "算法复杂度估算（多项式、指数与对数）",
+      "lessonId": "l5-02-math-log-scale"
+    },
+    {
+      "id": "L5-K03-BIGINT-AS",
+      "level": 5,
+      "blockId": "L5-K03",
+      "name": "C++ 数组模拟高精度加法与减法",
+      "lessonId": "l5-08-bigint-add-sub"
+    },
+    {
+      "id": "L5-K03-BIGINT-MD",
+      "level": 5,
+      "blockId": "L5-K03",
+      "name": "C++ 数组模拟高精度乘法与除法",
+      "lessonId": "l5-09-bigint-mul-div"
+    },
+    {
+      "id": "L5-K04-LIST",
+      "level": 5,
+      "blockId": "L5-K04",
+      "name": "单链表、双链表、循环链表操作与反转",
+      "lessonId": "l5-10-linked-list-single"
+    },
+    {
+      "id": "L5-K05-BSEARCH",
+      "level": 5,
+      "blockId": "L5-K05",
+      "name": "有序数组二分查找算法",
+      "lessonId": "l5-15-binary-search"
+    },
+    {
+      "id": "L5-K05-BANSWER",
+      "level": 5,
+      "blockId": "L5-K05",
+      "name": "二分答案算法（二分枚举法）",
+      "lessonId": "l5-16-binary-answer"
+    },
+    {
+      "id": "L5-K06-RECURSION",
+      "level": 5,
+      "blockId": "L5-K06",
+      "name": "递归算法、时空复杂度与记忆化优化",
+      "lessonId": "l5-12-recursion-and-memo"
+    },
+    {
+      "id": "L5-K07-DIVIDE",
+      "level": 5,
+      "blockId": "L5-K07",
+      "name": "分治算法（归并排序与快速排序）",
+      "lessonId": "l5-13-divide-merge-sort"
+    },
+    {
+      "id": "L5-K08-GREEDY",
+      "level": 5,
+      "blockId": "L5-K08",
+      "name": "贪心算法与最优子结构",
+      "lessonId": "l5-17-greedy-classic"
+    },
+    {
+      "id": "L6-K01-TREE-BASIC",
+      "level": 6,
+      "blockId": "L6-K01",
+      "name": "树的基本概念、二叉树构造与前/中/后/层序遍历",
+      "lessonId": "l6-05-tree-and-traversals"
+    },
+    {
+      "id": "L6-K01-TREE-TYPES",
+      "level": 6,
+      "blockId": "L6-K01",
+      "name": "完全二叉树、二叉排序树（BST）与哈夫曼树",
+      "lessonId": "l6-06-special-trees"
+    },
+    {
+      "id": "L6-K02-CODING",
+      "level": 6,
+      "blockId": "L6-K02",
+      "name": "哈夫曼编码与格雷编码",
+      "lessonId": "l6-07-huffman-and-gray"
+    },
+    {
+      "id": "L6-K03-DFS",
+      "level": 6,
+      "blockId": "L6-K03",
+      "name": "深度优先搜索（DFS）、回溯与二叉树搜索",
+      "lessonId": "l6-08-dfs-backtracking"
+    },
+    {
+      "id": "L6-K03-BFS",
+      "level": 6,
+      "blockId": "L6-K03",
+      "name": "广度优先搜索（BFS）与最短步数",
+      "lessonId": "l6-09-bfs-shortest-path"
+    },
+    {
+      "id": "L6-K04-DP-LINEAR",
+      "level": 6,
+      "blockId": "L6-K04",
+      "name": "动态规划思想与一维线性 DP",
+      "lessonId": "l6-11-dp-linear-1d"
+    },
+    {
+      "id": "L6-K04-DP-KNAPSACK",
+      "level": 6,
+      "blockId": "L6-K04",
+      "name": "简单背包问题（0-1 背包与完全背包）",
+      "lessonId": "l6-12-dp-knapsack-01"
+    },
+    {
+      "id": "L6-K05-OOP",
+      "level": 6,
+      "blockId": "L6-K05",
+      "name": "面向对象思想、类创建及封装/继承/多态",
+      "lessonId": "l6-14-oop-class-basics"
+    },
+    {
+      "id": "L6-K06-STACK-QUEUE",
+      "level": 6,
+      "blockId": "L6-K06",
+      "name": "栈、队列与循环队列",
+      "lessonId": "l6-03-stack-basics"
+    },
+    {
+      "id": "L7-K01-MATH-LIB",
+      "level": 7,
+      "blockId": "L7-K01",
+      "name": "高阶数学库函数（sin/cos/log/log2/log10/exp 与浮点精度）",
+      "lessonId": "l7-01-math-functions"
+    },
+    {
+      "id": "L7-K02-DP-2D",
+      "level": 7,
+      "blockId": "L7-K02",
+      "name": "二维动态规划（棋盘/路径）与滚动数组空间压缩优化",
+      "lessonId": "l7-03-dp-2d-grid"
+    },
+    {
+      "id": "L7-K02-DP-LIS-LCS",
+      "level": 7,
+      "blockId": "L7-K02",
+      "name": "最长上升子序列（LIS）与最长公共子序列（LCS）",
+      "lessonId": "l7-04-dp-lis-lcs"
+    },
+    {
+      "id": "L7-K02-DP-INTERVAL",
+      "level": 7,
+      "blockId": "L7-K02",
+      "name": "区间动态规划（石子合并模型与按长度枚举）",
+      "lessonId": "l7-05-dp-interval"
+    },
+    {
+      "id": "L7-K03-GRAPH-BASIC",
+      "level": 7,
+      "blockId": "L7-K03",
+      "name": "图的概念（有向/无向/度/连通）与存储（邻接矩阵/邻接表）",
+      "lessonId": "l7-07-graph-storage"
+    },
+    {
+      "id": "L7-K03-GRAPH-TRAV",
+      "level": 7,
+      "blockId": "L7-K03",
+      "name": "图的 DFS 与 BFS 遍历及无权图最短路",
+      "lessonId": "l7-08-graph-dfs-bfs"
+    },
+    {
+      "id": "L7-K04-FLOOD-FILL",
+      "level": 7,
+      "blockId": "L7-K04",
+      "name": "图的泛洪算法（Flood Fill 染色、外圈倒灌与多源 BFS）",
+      "lessonId": "l7-09-flood-fill"
+    },
+    {
+      "id": "L7-K05-HASH-BASIC",
+      "level": 7,
+      "blockId": "L7-K05",
+      "name": "哈希表概念、哈希函数与冲突解决（开放定址/拉链法）",
+      "lessonId": "l7-11-hash-theory"
+    },
+    {
+      "id": "L7-K05-HASH-APP",
+      "level": 7,
+      "blockId": "L7-K05",
+      "name": "unordered_map/set 与多项式字符串哈希应用",
+      "lessonId": "l7-12-hash-stl"
+    },
+    {
+      "id": "L8-K01-COUNT",
+      "level": 8,
+      "blockId": "L8-K01",
+      "name": "加法原理、乘法原理、分类计数与鸽巢原理",
+      "lessonId": "l8-01-math-counting"
+    },
+    {
+      "id": "L8-K02-PERM",
+      "level": 8,
+      "blockId": "L8-K02",
+      "name": "排列、组合、阶乘与模意义下计数",
+      "lessonId": "l8-05-permutation-counting"
+    },
+    {
+      "id": "L8-K03-PASCAL",
+      "level": 8,
+      "blockId": "L8-K03",
+      "name": "杨辉三角、二项式系数与组合递推",
+      "lessonId": "l8-04-pascal-combination"
+    },
+    {
+      "id": "L8-K04-DOUBLING",
+      "level": 8,
+      "blockId": "L8-K04",
+      "name": "倍增预处理、快速跳跃与树上祖先查询",
+      "lessonId": "l8-06-doubling-basics"
+    },
+    {
+      "id": "L8-K05-GEOMETRY",
+      "level": 8,
+      "blockId": "L8-K05",
+      "name": "坐标几何、向量、距离、斜率与面积",
+      "lessonId": "l8-08-geometry-vector"
+    },
+    {
+      "id": "L8-K06-MST",
+      "level": 8,
+      "blockId": "L8-K06",
+      "name": "Kruskal、Prim 与最小生成树",
+      "lessonId": "l8-10-mst-kruskal"
+    },
+    {
+      "id": "L8-K06-SHORTEST",
+      "level": 8,
+      "blockId": "L8-K06",
+      "name": "Dijkstra、Floyd 与带权最短路",
+      "lessonId": "l8-12-shortest-dijkstra"
+    },
+    {
+      "id": "L8-K07-COMPLEXITY",
+      "level": 8,
+      "blockId": "L8-K07",
+      "name": "时空复杂度、数据范围与算法选型",
+      "lessonId": "l8-14-complexity-selection"
+    },
+    {
+      "id": "L8-K08-OPTIMIZATION",
+      "level": 8,
+      "blockId": "L8-K08",
+      "name": "前缀和、堆、剪枝与常数优化",
+      "lessonId": "l8-15-optimization-toolkit"
+    }
+  ]
+}

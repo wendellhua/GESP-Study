@@ -1,0 +1,69 @@
+{
+  "lessonId": "l6-10-tree-search-practice",
+  "objectiveQuestions": [
+    {
+      "id": "l6-10-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-TYPES", "L6-K03-DFS"],
+      "stem": "向一棵初始为空的二叉排序树（BST）中，按顺序依次插入 `5, 3, 8, 1, 4`，请问数字 `4` 最终会成为哪个节点的哪一侧孩子？",
+      "options": [
+        "A. 3 的左孩子",
+        "B. 3 的右孩子",
+        "C. 5 的右孩子",
+        "D. 8 的左孩子"
+      ],
+      "answer": "B",
+      "explanation": "根 5 → 3 < 5 挂左 → 8 > 5 挂右 → 1 < 5 且 1 < 3 挂 3 的左 → 4 < 5 且 4 > 3 挂 3 的右孩子！"
+    },
+    {
+      "id": "l6-10-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-TYPES"],
+      "stem": "如果把已经从小到大排好序的序列 `1, 2, 3, ..., n` 依次插入一棵普通二叉排序树（BST），那么查找一个元素的最坏时间复杂度会退化为？",
+      "options": ["A. O(1)", "B. O(log n)", "C. O(n)", "D. O(n^2)"],
+      "answer": "C",
+      "explanation": "有序插入会导致每个新节点全都挂在右儿子上，整棵树退化成一条长度为 n 的单链，最坏查找 O(n)。"
+    },
+    {
+      "id": "l6-10-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K03-DFS"],
+      "stem": "在一棵有根树中，从任意节点出发沿着父节点指针一直向上走，最终一定会到达根节点。",
+      "answer": true,
+      "explanation": "正确！树连通且无环，每个非根节点都有唯一父节点，向上必达唯一根。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-10-code-1",
+      "tier": "required",
+      "title": "手写二叉排序树（BST）建树、查找与中序升序输出",
+      "kpIds": ["L6-K01-TREE-TYPES", "L6-K03-DFS"],
+      "description": "输入 $n$（$1 \\le n \\le 1000$）个互不相同的整数，请你按输入顺序依次将它们插入一棵初始为空的**二叉排序树（BST）**。\n然后输入一个待查整数 `target`：\n- 第一行输出这棵 BST 的**中序遍历结果**（空格隔开，验证它果然从小到大有序！）；\n- 第二行输出 `Found` 或 `Not Found` 表示 `target` 是否存在于这棵 BST 中！",
+      "constraintsHint": "用静态节点数组 `val[MAXN], lson[MAXN], rson[MAXN]` 建 BST（根为节点 1）！insert 递归左小右大，search 同样左小右大！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint val[MAXN], lson[MAXN], rson[MAXN], tot = 0;\n\nint insertBST(int u, int x) {\n    if (u == 0) { val[++tot] = x; return tot; }\n    if (x < val[u]) lson[u] = insertBST(lson[u], x);\n    else rson[u] = insertBST(rson[u], x);\n    return u;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个互异整数建 BST + 查找值 target",
+        "T": "第 1 行输出 BST 中序遍历，第 2 行输出 Found / Not Found",
+        "A": "循环 root = insertBST(root, x)；中序遍历 inorder(root)；递归 searchBST(root, target)",
+        "R": "测 5 / 5 3 8 1 4 / target=4 → 1 3 4 5 8 与 Found"
+      },
+      "samples": [
+        { "input": "5\n5 3 8 1 4\n4", "output": "1 3 4 5 8\nFound" }
+      ],
+      "hints": [
+        "提示 1：searchBST：`if (u == 0) return false; if (val[u] == x) return true; return x < val[u] ? searchBST(lson[u], x) : searchBST(rson[u], x);`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 3 8 1 4 / 4 → 1 3 4 5 8 与 Found",
+        "已测试不存在的值（如 7 → Not Found）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 P10109 [GESP202312 六级] 工作沟通",
+        "url": "https://www.luogu.com.cn/problem/P10109"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint val[MAXN], lson[MAXN], rson[MAXN], tot = 0;\nbool firstOut = true;\n\nint insertBST(int u, int x) {\n    if (u == 0) { val[++tot] = x; return tot; }\n    if (x < val[u]) lson[u] = insertBST(lson[u], x);\n    else rson[u] = insertBST(rson[u], x);\n    return u;\n}\n\nvoid inorder(int u) {\n    if (u == 0) return;\n    inorder(lson[u]);\n    if (!firstOut) cout << \" \";\n    cout << val[u];\n    firstOut = false;\n    inorder(rson[u]);\n}\n\nbool searchBST(int u, int x) {\n    if (u == 0) return false;\n    if (val[u] == x) return true;\n    return x < val[u] ? searchBST(lson[u], x) : searchBST(rson[u], x);\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int root = 0;\n    for (int i = 0; i < n; i++) {\n        int x = 0; cin >> x;\n        root = insertBST(root, x);\n    }\n    int target = 0; cin >> target;\n    inorder(root); cout << endl;\n    cout << (searchBST(root, target) ? \"Found\" : \"Not Found\") << endl;\n    return 0;\n}"
+    }
+  ]
+}

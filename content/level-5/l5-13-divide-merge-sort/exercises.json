@@ -1,0 +1,65 @@
+{
+  "lessonId": "l5-13-divide-merge-sort",
+  "objectiveQuestions": [
+    {
+      "id": "l5-13-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K07-DIVIDE", "L5-K02-COMPLEXITY"],
+      "stem": "关于标准**归并排序**的算法性质，下列描述**完全正确**的是？",
+      "options": [
+        "A. 最坏时间 O(n^2)，空间 O(1)，不稳定",
+        "B. 最坏时间 O(n log n)，空间 O(n)，稳定",
+        "C. 最坏时间 O(n log n)，空间 O(1)，稳定",
+        "D. 最坏时间 O(n log n)，空间 O(n)，不稳定"
+      ],
+      "answer": "B",
+      "explanation": "归并排序最好/平均/最坏时间均稳定为 O(n log n)，需 O(n) 辅助数组，且为稳定排序。"
+    },
+    {
+      "id": "l5-13-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "归并排序合并两个已升序排好的子数组 `{2, 5, 8}` 和 `{3, 4, 9}` 时，发现左指针指向 `5`、右指针指向 `3`（`5 > 3`），此时右边的 `3` 与左边未合并的元素一共构成了多少个逆序对？",
+      "options": ["A. 1 个", "B. 2 个", "C. 3 个", "D. 0 个"],
+      "answer": "B",
+      "explanation": "左边当前未合并的是 {5, 8}（共 2 个元素），都严格大于 3，因此构成 (5, 3) 和 (8, 3) 共 2 个逆序对！"
+    },
+    {
+      "id": "l5-13-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K07-DIVIDE"],
+      "stem": "归并排序是“分治算法（Divide and Conquer）”思想的经典代表。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-13-code-1",
+      "tier": "required",
+      "title": "归并排序实战：十万级数组逆序对闪电统计",
+      "kpIds": ["L5-K07-DIVIDE", "L5-K02-COMPLEXITY"],
+      "description": "输入整数 $n$（$1 \\le n \\le 10^5$）与 $n$ 个整数 $a_0, \\dots, a_{n-1}$。\n请你手写归并排序统计所有满足 $i < j$ 且 $a_i > a_j$ 的**逆序对总个数**（用冒泡排序在 $n = 10^5$ 时必超时，必须使用 $O(n \\log n)$ 归并排序且用 `long long` 累加！）。",
+      "constraintsHint": "标准归并排序在 else 分支加上 `invCnt += (mid - i + 1);`，最终输出 `invCnt`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], tmp[MAXN];\nlong long invCnt = 0;\n\nvoid mergeSort(int l, int r) {\n    // 补全归并排序与逆序对统计\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    mergeSort(0, n - 1);\n    cout << invCnt << endl;\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "长度为 n (<= 10^5) 的整数数组",
+        "T": "输出逆序对总个数（long long）",
+        "A": "归并排序分治合并，if (a[i] <= a[j]) 取左，else 取右并 invCnt += (mid - i + 1)",
+        "R": "测 6 / 5 4 2 6 3 1 → 11 对；测全相等 4 / 3 3 3 3 → 0 对（验证 <= 未把相等算成逆序！）"
+      },
+      "samples": [
+        { "input": "6\n5 4 2 6 3 1", "output": "11" },
+        { "input": "4\n3 3 3 3", "output": "0" }
+      ],
+      "hints": [
+        "提示 1：千万确认左边分支是 `a[i] <= a[j]`（含等号！），相等数字绝不算逆序对！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 4 2 6 3 1 → 11 和全相等 3 3 3 3 → 0",
+        "invCnt 开成了 long long"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN], tmp[MAXN];\nlong long invCnt = 0;\n\nvoid mergeSort(int l, int r) {\n    if (l >= r) return;\n    int mid = l + (r - l) / 2;\n    mergeSort(l, mid);\n    mergeSort(mid + 1, r);\n    int i = l, j = mid + 1, k = l;\n    while (i <= mid && j <= r) {\n        if (a[i] <= a[j]) tmp[k++] = a[i++];\n        else { tmp[k++] = a[j++]; invCnt += (mid - i + 1); }\n    }\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= r) tmp[k++] = a[j++];\n    for (int p = l; p <= r; p++) a[p] = tmp[p];\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    mergeSort(0, n - 1);\n    cout << invCnt << endl;\n    return 0;\n}"
+    }
+  ]
+}

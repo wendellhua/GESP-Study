@@ -1,0 +1,455 @@
+{
+  "examId": "l7-mock-02",
+  "level": 7,
+  "title": "GESP C++ 七级全真模拟卷（第二套）",
+  "subtitle": "题干、答案和编程样例均按知识块单独设计。跨级报考为 90 分；七级 80 分、八级 60 分是 CSP 免一轮的另一条规则。",
+  "durationMinutes": 180,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l7-m2-sc01",
+        "score": 2,
+        "kpIds": [
+          "L7-K01-MATH-LIB"
+        ],
+        "stem": "sin(90°) 最接近？",
+        "options": [
+          "A. 0",
+          "B. 0.5",
+          "C. 1",
+          "D. 90"
+        ],
+        "answer": "C",
+        "explanation": "90 度是 π/2。"
+      },
+      {
+        "id": "l7-m2-sc02",
+        "score": 2,
+        "kpIds": [
+          "L7-K01-MATH-LIB"
+        ],
+        "stem": "log10(1000) 等于？",
+        "options": [
+          "A. 2",
+          "B. 3",
+          "C. 10",
+          "D. 100"
+        ],
+        "answer": "B",
+        "explanation": "10^3=1000。"
+      },
+      {
+        "id": "l7-m2-sc03",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-2D"
+        ],
+        "stem": "3×3 空棋盘向右或向下的路线数是？",
+        "options": [
+          "A. 6",
+          "B. 3",
+          "C. 9",
+          "D. 4"
+        ],
+        "answer": "A",
+        "explanation": "C(4,2)=6。"
+      },
+      {
+        "id": "l7-m2-sc04",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "1、7、3、5 的 LIS 是？",
+        "options": [
+          "A. 2",
+          "B. 4",
+          "C. 3",
+          "D. 1"
+        ],
+        "answer": "C",
+        "explanation": "1、3、5。"
+      },
+      {
+        "id": "l7-m2-sc05",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "ABCBDAB 与 BDCABA 的 LCS 长度是？",
+        "options": [
+          "A. 4",
+          "B. 5",
+          "C. 3",
+          "D. 7"
+        ],
+        "answer": "A",
+        "explanation": "例如 BCBA。"
+      },
+      {
+        "id": "l7-m2-sc06",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-INTERVAL"
+        ],
+        "stem": "求最小区间代价时，未知状态应初始化为？",
+        "options": [
+          "A. 0",
+          "B. 极大值",
+          "C. -1",
+          "D. 1"
+        ],
+        "answer": "B",
+        "explanation": "0 会被 min 误选。"
+      },
+      {
+        "id": "l7-m2-sc07",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-BASIC"
+        ],
+        "stem": "链状 4 点 3 边的端点度数是？",
+        "options": [
+          "A. 0",
+          "B. 2",
+          "C. 3",
+          "D. 1"
+        ],
+        "answer": "D",
+        "explanation": "端点只连一条边。"
+      },
+      {
+        "id": "l7-m2-sc08",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "stem": "图 DFS 不标记访问的后果是？",
+        "options": [
+          "A. 更快",
+          "B. 可能沿环死循环",
+          "C. 自动最短",
+          "D. 没有影响"
+        ],
+        "answer": "B",
+        "explanation": "图可以回到旧顶点。"
+      },
+      {
+        "id": "l7-m2-sc09",
+        "score": 2,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "stem": "样例左上、中间、右下三块陆地的岛屿数是？",
+        "options": [
+          "A. 1",
+          "B. 2",
+          "C. 3",
+          "D. 8"
+        ],
+        "answer": "C",
+        "explanation": "三块互不相连。"
+      },
+      {
+        "id": "l7-m2-sc10",
+        "score": 2,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "stem": "同时蔓延时空地距离取？",
+        "options": [
+          "A. 最远火源",
+          "B. 最近火源",
+          "C. 火源数量",
+          "D. 行列和"
+        ],
+        "answer": "B",
+        "explanation": "第一次到达即最近。"
+      },
+      {
+        "id": "l7-m2-sc11",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-BASIC"
+        ],
+        "stem": "拉链法在冲突后要做什么？",
+        "options": [
+          "A. 丢弃新键",
+          "B. 只比较桶号",
+          "C. 继续比较原始键",
+          "D. 清空哈希"
+        ],
+        "answer": "C",
+        "explanation": "桶号相同不代表键相同。"
+      },
+      {
+        "id": "l7-m2-sc12",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-APP"
+        ],
+        "stem": "apple 插入两次后次数是？",
+        "options": [
+          "A. 0",
+          "B. 1",
+          "C. 2",
+          "D. 3"
+        ],
+        "answer": "C",
+        "explanation": "每次加一。"
+      },
+      {
+        "id": "l7-m2-sc13",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-APP"
+        ],
+        "stem": "小写字母异位词计数数组长度是？",
+        "options": [
+          "A. 2",
+          "B. 10",
+          "C. 26",
+          "D. 100"
+        ],
+        "answer": "C",
+        "explanation": "26 个字母。"
+      },
+      {
+        "id": "l7-m2-sc14",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-BASIC"
+        ],
+        "stem": "稀疏大图优先使用？",
+        "options": [
+          "A. 邻接表",
+          "B. n×n 矩阵",
+          "C. 三维数组",
+          "D. 字符串"
+        ],
+        "answer": "A",
+        "explanation": "只保存真实边。"
+      },
+      {
+        "id": "l7-m2-sc15",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "LIS 的答案应取？",
+        "options": [
+          "A. dp[1]",
+          "B. dp[n]",
+          "C. 所有 dp[i] 的最大值",
+          "D. 数组和"
+        ],
+        "answer": "C",
+        "explanation": "最长结尾不一定在最后。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l7-m2-tf01",
+        "score": 2,
+        "kpIds": [
+          "L7-K01-MATH-LIB"
+        ],
+        "stem": "double 可以无条件用双等号比较。",
+        "answer": false,
+        "explanation": "应使用误差。"
+      },
+      {
+        "id": "l7-m2-tf02",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-2D"
+        ],
+        "stem": "起点是障碍时路线数可以为 1。",
+        "answer": false,
+        "explanation": "起点不可走则答案为 0。"
+      },
+      {
+        "id": "l7-m2-tf03",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "严格上升不能连接相等元素。",
+        "answer": true,
+        "explanation": "条件是小于。"
+      },
+      {
+        "id": "l7-m2-tf04",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-INTERVAL"
+        ],
+        "stem": "区间和可以用前缀和 O(1) 得到。",
+        "answer": true,
+        "explanation": "sum[r]-sum[l-1]。"
+      },
+      {
+        "id": "l7-m2-tf05",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-BASIC"
+        ],
+        "stem": "无向边在邻接表中通常存两次。",
+        "answer": true,
+        "explanation": "两个方向都要查询。"
+      },
+      {
+        "id": "l7-m2-tf06",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "stem": "DFS 第一次到达终点一定是无权最短路。",
+        "answer": false,
+        "explanation": "最短路使用 BFS。"
+      },
+      {
+        "id": "l7-m2-tf07",
+        "score": 2,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "stem": "多源 BFS 需要为每个源点重启搜索。",
+        "answer": false,
+        "explanation": "同一队列即可。"
+      },
+      {
+        "id": "l7-m2-tf08",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-BASIC"
+        ],
+        "stem": "负数取模可能得到负下标。",
+        "answer": true,
+        "explanation": "需要修正到非负。"
+      },
+      {
+        "id": "l7-m2-tf09",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-APP"
+        ],
+        "stem": "需要字典序输出所有键时应优先 unordered_map 遍历。",
+        "answer": false,
+        "explanation": "它不保证顺序。"
+      },
+      {
+        "id": "l7-m2-tf10",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "stem": "共同好友可以通过邻居集合查询得到。",
+        "answer": true,
+        "explanation": "遍历一边并查询另一边。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l7-m2-code01",
+        "score": 25,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "title": "岛屿数量",
+        "description": "输出四方向岛屿数。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "4 5\n11000\n11000\n00100\n00011",
+            "output": "3"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring g[105];\nint n = 0, m = 0;\nint dr[4] = {-1, 1, 0, 0};\nint dc[4] = {0, 0, -1, 1};\n\nvoid paint(int r, int c) {\n    if (r < 0 || r >= n || c < 0 || c >= m || g[r][c] != '1') return;\n    g[r][c] = '0';\n    for (int d = 0; d < 4; d++) paint(r + dr[d], c + dc[d]);\n}\n\nint main() {\n    cin >> n >> m;\n    for (int i = 0; i < n; i++) cin >> g[i];\n    int islands = 0;\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) if (g[i][j] == '1') {\n        islands++;\n        paint(i, j);\n    }\n    cout << islands << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l7-m2-code02",
+        "score": 25,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "title": "最少航段",
+        "description": "输出 1 到 n 的最少边数。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "4 4\n1 2\n2 4\n1 3\n3 4",
+            "output": "2"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    vector<vector<int> > g(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u = 0, v = 0;\n        cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    vector<int> dist(n + 1, -1);\n    queue<int> q;\n    dist[1] = 0;\n    q.push(1);\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        for (int v : g[u]) if (dist[v] == -1) {\n            dist[v] = dist[u] + 1;\n            q.push(v);\n        }\n    }\n    cout << dist[n] << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

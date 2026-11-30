@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-08-geometry-vector",
+  "objectiveQuestions": [
+    {
+      "id": "l8-08-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "(0,0)、(1,0)、(1,1) 的转向是？",
+      "options": [
+        "A. 左转",
+        "B. 右转",
+        "C. 共线",
+        "D. 无法判断"
+      ],
+      "answer": "A",
+      "explanation": "叉积为正。"
+    },
+    {
+      "id": "l8-08-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "叉积等于 0 表示三点？",
+      "options": [
+        "A. 共线",
+        "B. 一定构成正三角形",
+        "C. 面积为 2",
+        "D. 距离为 0"
+      ],
+      "answer": "A",
+      "explanation": "没有左右偏转。"
+    },
+    {
+      "id": "l8-08-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "stem": "交换转向判断的点序可能改变叉积符号。",
+      "answer": true,
+      "explanation": "顺序决定向量方向。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "0 0 1 0 1 1",
+          "output": "LEFT"
+        }
+      ],
+      "hints": [
+        "提示：共线样例 0 0 1 1 2 2 输出 COLLINEAR。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 LEFT",
+        "共线样例已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-08-code-1",
+      "title": "航线转向判断",
+      "kpIds": [
+        "L8-K05-GEOMETRY"
+      ],
+      "description": "输入三个整数点，输出 LEFT、RIGHT 或 COLLINEAR。",
+      "constraintsHint": "使用 long long 叉积。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "三个点",
+        "T": "转向",
+        "A": "叉积符号",
+        "R": "输出 LEFT"
+      },
+      "sample": {
+        "input": "0 0 1 0 1 1",
+        "output": "LEFT"
+      },
+      "checks": [
+        "样例输出 LEFT",
+        "共线样例已测试"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long ax, ay, bx, by, cx, cy;\n    cin >> ax >> ay >> bx >> by >> cx >> cy;\n    long long cross = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);\n    if (cross > 0) cout << \"LEFT\\n\";\n    else if (cross < 0) cout << \"RIGHT\\n\";\n    else cout << \"COLLINEAR\\n\";\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "lessonId": "l7-01-math-functions",
+  "objectiveQuestions": [
+    {
+      "id": "l7-01-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "stem": "C++ 中 `sin(60)` 的参数 60 表示什么？",
+      "options": [
+        "A. 60 度",
+        "B. 60 弧度",
+        "C. 60 分钟",
+        "D. 60%"
+      ],
+      "answer": "B",
+      "explanation": "cmath 三角函数使用弧度。60 度应先化为 π/3。"
+    },
+    {
+      "id": "l7-01-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "stem": "`log2(32)` 的值是多少？",
+      "options": [
+        "A. 4",
+        "B. 5",
+        "C. 16",
+        "D. 32"
+      ],
+      "answer": "B",
+      "explanation": "2^5 = 32，所以 log2(32) = 5。"
+    },
+    {
+      "id": "l7-01-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "stem": "两个 double 类型的计算结果可以直接用 `==` 判断是否相等。",
+      "answer": false,
+      "explanation": "浮点运算有误差，应比较绝对差值是否小于允许误差。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "30",
+          "output": "0.500000"
+        }
+      ],
+      "hints": [
+        "提示：30 度是 π/6，sin 正好是 0.5。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 30 度样例",
+        "没有把角度直接传给 sin"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-01-code-1",
+      "title": "摩天轮高度：角度转弧度后求 sin",
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "description": "输入一个角度（0 到 180 的实数）。请把它转换成弧度，输出 sin 的值，保留 6 位小数。",
+      "constraintsHint": "弧度 = 角度 × π / 180。π 用 acos(-1.0) 取得。",
+      "templateCode": "#include <cmath>\n#include <iomanip>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    double degree = 0.0;\n    cin >> degree;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "输入角度",
+        "T": "输出六位小数的 sin 值",
+        "A": "先化弧度再调用 sin",
+        "R": "用 30 度核对 0.500000"
+      },
+      "sample": {
+        "input": "30",
+        "output": "0.500000"
+      },
+      "checks": [
+        "已通过 30 度样例",
+        "没有把角度直接传给 sin"
+      ],
+      "referenceCode": "#include <cmath>\n#include <iomanip>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    double degree = 0.0;\n    cin >> degree;\n    const double pi = acos(-1.0);\n    cout << fixed << setprecision(6) << sin(degree * pi / 180.0) << endl;\n    return 0;\n}",
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "精度与递推对照：P1720 月落乌啼算钱",
+        "url": "https://www.luogu.com.cn/problem/P1720"
+      }
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "examId": "l7-mock-01",
+  "level": 7,
+  "title": "GESP C++ 七级全真模拟卷（第一套）",
+  "subtitle": "题干、答案和编程样例均按知识块单独设计。跨级报考为 90 分；七级 80 分、八级 60 分是 CSP 免一轮的另一条规则。",
+  "durationMinutes": 180,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l7-m1-sc01",
+        "score": 2,
+        "kpIds": [
+          "L7-K01-MATH-LIB"
+        ],
+        "stem": "sin(30°) 的值是？",
+        "options": [
+          "A. 0",
+          "B. 0.5",
+          "C. 1",
+          "D. 30"
+        ],
+        "answer": "B",
+        "explanation": "30 度是 π/6，正弦为 1/2。"
+      },
+      {
+        "id": "l7-m1-sc02",
+        "score": 2,
+        "kpIds": [
+          "L7-K01-MATH-LIB"
+        ],
+        "stem": "log2(32) 等于？",
+        "options": [
+          "A. 4",
+          "B. 8",
+          "C. 5",
+          "D. 16"
+        ],
+        "answer": "C",
+        "explanation": "2^5=32。"
+      },
+      {
+        "id": "l7-m1-sc03",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-2D"
+        ],
+        "stem": "2×3 空棋盘只向右或向下，有几条路线？",
+        "options": [
+          "A. 2",
+          "B. 4",
+          "C. 6",
+          "D. 3"
+        ],
+        "answer": "D",
+        "explanation": "C(3,1)=3。"
+      },
+      {
+        "id": "l7-m1-sc04",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "序列 3、1、2 的 LIS 长度是？",
+        "options": [
+          "A. 2",
+          "B. 3",
+          "C. 1",
+          "D. 0"
+        ],
+        "answer": "A",
+        "explanation": "1、2 长度为 2。"
+      },
+      {
+        "id": "l7-m1-sc05",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "ABC 与 AC 的 LCS 长度是？",
+        "options": [
+          "A. 1",
+          "B. 3",
+          "C. 2",
+          "D. 0"
+        ],
+        "answer": "C",
+        "explanation": "A、C 可以保留。"
+      },
+      {
+        "id": "l7-m1-sc06",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-INTERVAL"
+        ],
+        "stem": "石子 1、3、5、2 的最小合并代价是？",
+        "options": [
+          "A. 11",
+          "B. 22",
+          "C. 28",
+          "D. 9"
+        ],
+        "answer": "B",
+        "explanation": "按最后一刀枚举得到 22。"
+      },
+      {
+        "id": "l7-m1-sc07",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-BASIC"
+        ],
+        "stem": "无向边对度数的影响是？",
+        "options": [
+          "A. 两端都加 1",
+          "B. 只加起点",
+          "C. 全部点加 1",
+          "D. 不加"
+        ],
+        "answer": "A",
+        "explanation": "无向边属于两个端点。"
+      },
+      {
+        "id": "l7-m1-sc08",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "stem": "无权图最少边数应使用？",
+        "options": [
+          "A. 哈希",
+          "B. DFS 第一条路",
+          "C. BFS",
+          "D. 排序"
+        ],
+        "answer": "C",
+        "explanation": "BFS 按层扩展。"
+      },
+      {
+        "id": "l7-m1-sc09",
+        "score": 2,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "stem": "四方向泛洪不包含？",
+        "options": [
+          "A. 上",
+          "B. 对角线",
+          "C. 左",
+          "D. 下"
+        ],
+        "answer": "B",
+        "explanation": "对角线需题目明确八连通。"
+      },
+      {
+        "id": "l7-m1-sc10",
+        "score": 2,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "stem": "多源 BFS 初始队列应包含？",
+        "options": [
+          "A. 一个源点",
+          "B. 所有障碍",
+          "C. 终点",
+          "D. 全部源点"
+        ],
+        "answer": "D",
+        "explanation": "所有源点距离为 0。"
+      },
+      {
+        "id": "l7-m1-sc11",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-BASIC"
+        ],
+        "stem": "7 和 12 对 5 取模落入？",
+        "options": [
+          "A. 不同桶",
+          "B. 2 号桶",
+          "C. 0 号桶",
+          "D. 5 号桶"
+        ],
+        "answer": "B",
+        "explanation": "余数都是 2。"
+      },
+      {
+        "id": "l7-m1-sc12",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-APP"
+        ],
+        "stem": "unordered_map 的遍历顺序？",
+        "options": [
+          "A. 字典序",
+          "B. 插入序",
+          "C. 不保证",
+          "D. 从大到小"
+        ],
+        "answer": "C",
+        "explanation": "哈希容器无序。"
+      },
+      {
+        "id": "l7-m1-sc13",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-APP"
+        ],
+        "stem": "abc 与 cba 的关系是？",
+        "options": [
+          "A. 异位词",
+          "B. 长度不同",
+          "C. 没有公共字母",
+          "D. 互为前缀"
+        ],
+        "answer": "A",
+        "explanation": "字母次数相同。"
+      },
+      {
+        "id": "l7-m1-sc14",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "stem": "图中防止环路的必要措施是？",
+        "options": [
+          "A. 排序",
+          "B. 标记访问",
+          "C. 使用 double",
+          "D. 删除终点"
+        ],
+        "answer": "B",
+        "explanation": "访问标记阻止回到旧点。"
+      },
+      {
+        "id": "l7-m1-sc15",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-2D"
+        ],
+        "stem": "网格障碍格的路线数应是？",
+        "options": [
+          "A. 1",
+          "B. -1",
+          "C. 邻居和",
+          "D. 0"
+        ],
+        "answer": "D",
+        "explanation": "障碍不可达。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l7-m1-tf01",
+        "score": 2,
+        "kpIds": [
+          "L7-K01-MATH-LIB"
+        ],
+        "stem": "cmath 的 sin 直接接收角度。",
+        "answer": false,
+        "explanation": "它接收弧度。"
+      },
+      {
+        "id": "l7-m1-tf02",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "子序列必须连续。",
+        "answer": false,
+        "explanation": "连续的是子串。"
+      },
+      {
+        "id": "l7-m1-tf03",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "stem": "LCS 不等时取上方和左方较大值。",
+        "answer": true,
+        "explanation": "不能斜向加一。"
+      },
+      {
+        "id": "l7-m1-tf04",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-INTERVAL"
+        ],
+        "stem": "区间 DP 应按长度从小到大计算。",
+        "answer": true,
+        "explanation": "长区间依赖短区间。"
+      },
+      {
+        "id": "l7-m1-tf05",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-BASIC"
+        ],
+        "stem": "邻接矩阵适合 10 万点的稀疏图。",
+        "answer": false,
+        "explanation": "稀疏大图用邻接表。"
+      },
+      {
+        "id": "l7-m1-tf06",
+        "score": 2,
+        "kpIds": [
+          "L7-K03-GRAPH-TRAV"
+        ],
+        "stem": "BFS 应在入队时记录距离。",
+        "answer": true,
+        "explanation": "避免重复入队。"
+      },
+      {
+        "id": "l7-m1-tf07",
+        "score": 2,
+        "kpIds": [
+          "L7-K04-FLOOD-FILL"
+        ],
+        "stem": "同一座岛只在首次发现时计数。",
+        "answer": true,
+        "explanation": "随后染色。"
+      },
+      {
+        "id": "l7-m1-tf08",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-BASIC"
+        ],
+        "stem": "哈希冲突说明两个 key 一定相等。",
+        "answer": false,
+        "explanation": "冲突后还要比较原值。"
+      },
+      {
+        "id": "l7-m1-tf09",
+        "score": 2,
+        "kpIds": [
+          "L7-K05-HASH-APP"
+        ],
+        "stem": "不存在的键经 operator[] 访问会得到默认值。",
+        "answer": true,
+        "explanation": "int 默认是 0。"
+      },
+      {
+        "id": "l7-m1-tf10",
+        "score": 2,
+        "kpIds": [
+          "L7-K02-DP-2D"
+        ],
+        "stem": "只能右移或下移时，从上到下从左到右填表满足依赖。",
+        "answer": true,
+        "explanation": "依赖上和左。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l7-m1-code01",
+        "score": 25,
+        "kpIds": [
+          "L7-K02-DP-2D"
+        ],
+        "title": "带障碍路线数",
+        "description": "输入棋盘，输出从左上到右下只向右或向下的路线数。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "3 3\n...\n.#.\n...",
+            "output": "2"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    string g[35];\n    for (int i = 0; i < n; i++) cin >> g[i];\n    long long dp[35][35] = {};\n    if (g[0][0] == '.') dp[0][0] = 1;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (g[i][j] == '#') continue;\n            if (i > 0) dp[i][j] += dp[i - 1][j];\n            if (j > 0) dp[i][j] += dp[i][j - 1];\n        }\n    }\n    cout << dp[n - 1][m - 1] << endl;\n    return 0;\n}"
+      },
+      {
+        "id": "l7-m1-code02",
+        "score": 25,
+        "kpIds": [
+          "L7-K02-DP-LIS-LCS"
+        ],
+        "title": "日志 LCS",
+        "description": "输入两串大写字母，输出 LCS 长度。",
+        "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "读入规模与数据",
+          "T": "输出题目要求",
+          "A": "使用对应模型",
+          "R": "核对样例和边界"
+        },
+        "samples": [
+          {
+            "input": "ABCBDAB BDCABA",
+            "output": "4"
+          }
+        ],
+        "hints": [
+          "提示：先用手算样例，再对照代码。"
+        ],
+        "selfCheckChecklist": [
+          "样例正确",
+          "边界已测试"
+        ],
+        "rubric": [
+          {
+            "points": 0,
+            "label": "未完成"
+          },
+          {
+            "points": 10,
+            "label": "部分逻辑正确"
+          },
+          {
+            "points": 20,
+            "label": "模型正确但边界不足"
+          },
+          {
+            "points": 25,
+            "label": "完全正确"
+          }
+        ],
+        "referenceCode": "#include <algorithm>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    int dp[505][505] = {};\n    for (int i = 1; i <= (int)a.size(); i++) {\n        for (int j = 1; j <= (int)b.size(); j++) {\n            if (a[i - 1] == b[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;\n            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);\n        }\n    }\n    cout << dp[a.size()][b.size()] << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

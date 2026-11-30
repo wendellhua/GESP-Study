@@ -1,0 +1,76 @@
+{
+  "lessonId": "l4-04-pointer-intro",
+  "objectiveQuestions": [
+    {
+      "id": "l4-04-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "执行下面这段代码后，屏幕上输出的 `a` 和 `*p` 分别是？\n```cpp\nint a = 12;\nint *p = &a;\n*p = *p + 8;\ncout << a << \" \" << *p;\n```",
+      "options": ["A. 12 20", "B. 20 20", "C. 12 12", "D. 编译报错"],
+      "answer": "B",
+      "explanation": "p 指向 a，*p 就是变量 a 本身；*p = *p + 8 直接将 a 修改为 20，因此 a 和 *p 均为 20。"
+    },
+    {
+      "id": "l4-04-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "执行以下代码后，`a` 和 `b` 的值分别是？\n```cpp\nint a = 3, b = 7;\nint *p = &a;\np = &b;\n*p = 99;\n```",
+      "options": ["A. 99 和 7", "B. 3 和 99", "C. 99 和 99", "D. 3 和 7"],
+      "answer": "B",
+      "explanation": "p = &b 让指针纸条改指到了变量 b，之后 *p = 99 修改的是 b，a 保持 3 不变！"
+    },
+    {
+      "id": "l4-04-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "声明语句 `int *p, q;` 同时定义了两个 `int*` 类型的指针变量 `p` 和 `q`。",
+      "answer": false,
+      "explanation": "错误！* 只修饰紧跟的 p，q 实际上是普通 int 变量；定义两个指针需写成 int *p, *q;。"
+    },
+    {
+      "id": "l4-04-q4",
+      "type": "singleChoice",
+      "kpIds": ["L4-K01-PTR", "L4-K04-FUNC-PASS"],
+      "stem": "已知函数 `void doubleIt(int *p) { *p *= 2; }` 和 `int num = 6;`，以下哪一种调用方式语法正确且能把 `num` 变成 `12`？",
+      "options": ["A. doubleIt(num);", "B. doubleIt(&num);", "C. doubleIt(*num);", "D. doubleIt(6);"],
+      "answer": "B",
+      "explanation": "形参是指针 int *p，调用时必须使用取地址符 & 传入变量地址 &num。"
+    },
+    {
+      "id": "l4-04-q5",
+      "type": "fillBlank",
+      "kpIds": ["L4-K01-PTR"],
+      "stem": "在标准 C++11 中，用来把暂时不指向任何对象的指针安全初始化为“空指针”的关键字是 `____`（填写 7 个小写字母）",
+      "answer": "nullptr",
+      "explanation": "C++11 引入了类型安全的空指针关键字 nullptr。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-04-code-1",
+      "tier": "required",
+      "title": "指针传参：一次函数同时算出最大值和最小值",
+      "kpIds": ["L4-K01-PTR", "L4-K04-FUNC-PASS"],
+      "description": "普通函数只能 `return` 一个返回值，但通过**指针参数**可以一次“带回”多个结果！\n请你编写函数 `void getMinMax(int a[], int n, int *pMin, int *pMax)`：遍历长度为 $n$（$1 \\le n \\le 1000$）的数组 `a`，把最小值写入 `*pMin`，把最大值写入 `*pMax`，最后在 `main()` 中输出最小值和最大值（空格隔开）。",
+      "constraintsHint": "函数内先初始化 `*pMin = a[0]; *pMax = a[0];`，再循环比较更新！调用时传 `getMinMax(a, n, &mn, &mx);`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nvoid getMinMax(int arr[], int n, int *pMin, int *pMax) {\n    // 用指针把最小值和最大值写回 main()\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int mn = 0, mx = 0;\n    getMinMax(a, n, &mn, &mx);\n    cout << mn << \" \" << mx << endl;\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "长度为 n 的整数数组与两个接收结果的指针 pMin, pMax",
+        "T": "在函数内借助指针带回最小值和最大值并在 main() 输出",
+        "A": "*pMin = arr[0]; *pMax = arr[0]; 循环 i=1..n-1 若 arr[i] < *pMin 更新 *pMin，若 > *pMax 更新 *pMax",
+        "R": "测 5 / 12 -4 30 7 0 → -4 30；测 1 / 99 → 99 99"
+      },
+      "samples": [
+        { "input": "5\n12 -4 30 7 0", "output": "-4 30" }
+      ],
+      "hints": [
+        "提示 1：在函数里给 `*pMin` 赋值时，别漏写星号 `*` 哦！写成 `if (arr[i] < *pMin) *pMin = arr[i];`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 12 -4 30 7 0 → -4 30（含负数！）和单元素 99 → 99 99",
+        "规范使用了指针传参 &mn, &mx 与解引用 *pMin, *pMax"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1005;\nint a[MAXN];\n\nvoid getMinMax(int arr[], int n, int *pMin, int *pMax) {\n    *pMin = arr[0];\n    *pMax = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *pMin) *pMin = arr[i];\n        if (arr[i] > *pMax) *pMax = arr[i];\n    }\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int mn = 0, mx = 0;\n    getMinMax(a, n, &mn, &mx);\n    cout << mn << \" \" << mx << endl;\n    return 0;\n}"
+    }
+  ]
+}

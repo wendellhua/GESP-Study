@@ -1,0 +1,70 @@
+{
+  "lessonId": "l7-01-math-trig-exp-log",
+  "objectiveQuestions": [
+    {
+      "id": "l7-01-q1",
+      "type": "singleChoice",
+      "kpIds": ["L7-K01-MATH-LIB"],
+      "stem": "在 C++ `<cmath>` 头文件中，调用 `log(x)` 函数计算的数学含义是？",
+      "options": [
+        "A. 以 2 为底的对数 $\\log_2 x$",
+        "B. 以 10 为底的常用对数 $\\log_{10} x$",
+        "C. 以自然常数 $e$ 为底的自然对数 $\\ln x$",
+        "D. 计算 $x$ 的平方根"
+      ],
+      "answer": "C",
+      "explanation": "C++ 中 log(x) 是自然对数 ln(x)；以 2 为底是 log2(x)，以 10 为底是 log10(x)！"
+    },
+    {
+      "id": "l7-01-q2",
+      "type": "singleChoice",
+      "kpIds": ["L7-K01-MATH-LIB"],
+      "stem": "在 C++ 中，如果想精确计算 $90^\\circ$ 的正弦值（数学结果 `1.0`），应当如何调用 `sin` 函数？（设 `PI = acos(-1.0)`）",
+      "options": [
+        "A. `sin(90)`",
+        "B. `sin(90 * 180 / PI)`",
+        "C. `sin(90 * PI / 180.0)`",
+        "D. `sin(PI)`"
+      ],
+      "answer": "C",
+      "explanation": "C++ 三角函数接收弧度制参数，90° = 90 * PI / 180 = PI / 2，sin(PI / 2) = 1.0！"
+    },
+    {
+      "id": "l7-01-q3",
+      "type": "trueFalse",
+      "kpIds": ["L7-K01-MATH-LIB"],
+      "stem": "对于任意实数 `x`，C++ 中的 `exp(x)` 计算的是自然常数 $e$ 的 $x$ 次方（$e^x$），与 `log(x)` 互为逆运算。",
+      "answer": true,
+      "explanation": "正确！exp(x) = e^x，且 log(exp(x)) = x。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l7-01-code-1",
+      "tier": "required",
+      "title": "对数神器实战：计算超阶乘 `n!` 的十进制总位数！",
+      "kpIds": ["L7-K01-MATH-LIB"],
+      "description": "输入一个正整数 $n$（$1 \\le n \\le 10^5$），$n! = 1 \\times 2 \\times 3 \\times \\dots \\times n$ 动辄几万位，连 `long long` 都远远装不下！\n但利用对数最神奇的加法法则：**$\\log_{10}(a \\times b) = \\log_{10}(a) + \\log_{10}(b)$**，我们可以直接把 $\\log_{10}(1) + \\log_{10}(2) + \\dots + \\log_{10}(n)$ 全加起来，再向下取整加 `1`，就能 0.01 秒秒算出 `n!` 精确有几位十进制数字！\n请你编程读入 $n$，输出 `n!` 的十进制位数。",
+      "constraintsHint": "循环 `i = 1..n` 累加 `double sum += log10((double)i);`，最终输出 `(long long)floor(sum) + 1`！（注意 `n = 1` 时 `sum = 0`，`floor(0) + 1 = 1` 依然精准！）",
+      "templateCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "正整数 n (<=10^5)，n! 远超 long long 范围",
+        "T": "不算具体阶乘值，直接用 log10 求 n! 的十进制总位数",
+        "A": "利用 log10(n!) = sum(log10(i)) (i=1..n)，最终位数 = floor(sum) + 1",
+        "R": "测 5! = 120 → 3 位；测 10! = 3628800 → 7 位；测 1! = 1 → 1 位"
+      },
+      "samples": [
+        { "input": "5", "output": "3" },
+        { "input": "10", "output": "7" }
+      ],
+      "hints": [
+        "提示 1：对数能把天文数字般的“乘法”瞬间降维成轻轻松松的“加法”，这就是信息学竞赛里 `<cmath>` 对数函数最迷人的应用！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 → 3、10 → 7 与 1 → 1",
+        "已测试 n = 100000 在瞬间输出结果 456574"
+      ],
+      "referenceCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    double sum = 0.0;\n    for (int i = 1; i <= n; i++) {\n        sum += log10((double)i);\n    }\n    long long digits = (long long)floor(sum + 1e-12) + 1;\n    cout << digits << endl;\n    return 0;\n}"
+    }
+  ]
+}

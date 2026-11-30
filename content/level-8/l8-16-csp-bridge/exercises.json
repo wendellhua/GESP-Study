@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-16-csp-bridge",
+  "objectiveQuestions": [
+    {
+      "id": "l8-16-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "3 个点只有 1 条边，连通性是？",
+      "options": [
+        "A. 一定连通",
+        "B. 一定不连通",
+        "C. 一定有环",
+        "D. 无法读入"
+      ],
+      "answer": "B",
+      "explanation": "树至少需要 2 条边。"
+    },
+    {
+      "id": "l8-16-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "CSP 复赛提交后通常？",
+      "options": [
+        "A. 立即显示每个测试点",
+        "B. 没有 GESP 那样的实时分数",
+        "C. 自动改对代码",
+        "D. 只判选择"
+      ],
+      "answer": "B",
+      "explanation": "需要自己构造测试。"
+    },
+    {
+      "id": "l8-16-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "边数不少于 n-1 就一定连通。",
+      "answer": false,
+      "explanation": "边可能集中在一个连通块并形成环。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3 1",
+          "output": "NO"
+        }
+      ],
+      "hints": [
+        "提示：3 2 输出 MAYBE。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 NO",
+        "边数足够时输出 MAYBE"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-16-code-1",
+      "title": "边数不足的快速否决",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "description": "输入 n 和 m。若 m<n-1 输出 NO，否则输出 MAYBE。",
+      "constraintsHint": "不要把 MAYBE 写成 YES。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "点数和边数",
+        "T": "初步连通判断",
+        "A": "与 n-1 比较",
+        "R": "3 1 输出 NO"
+      },
+      "sample": {
+        "input": "3 1",
+        "output": "NO"
+      },
+      "checks": [
+        "样例输出 NO",
+        "边数足够时输出 MAYBE"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\nint main(){int n,m;cin>>n>>m;cout<<(m<n-1?\"NO\":\"MAYBE\")<<endl;return 0;}"
+    }
+  ]
+}

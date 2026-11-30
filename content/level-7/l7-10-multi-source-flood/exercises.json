@@ -1,0 +1,106 @@
+{
+  "lessonId": "l7-10-multi-source-flood",
+  "objectiveQuestions": [
+    {
+      "id": "l7-10-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "多源 BFS 开始时，队列里应该有哪些点？",
+      "options": [
+        "A. 任意一个源点",
+        "B. 全部源点",
+        "C. 全部障碍",
+        "D. 右下角"
+      ],
+      "answer": "B",
+      "explanation": "所有源点距离都是 0 并同时入队。"
+    },
+    {
+      "id": "l7-10-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "同时蔓延时，一个空地的距离是？",
+      "options": [
+        "A. 到最远火源",
+        "B. 到最近火源",
+        "C. 火源总数",
+        "D. 行列之和"
+      ],
+      "answer": "B",
+      "explanation": "第一次被某个火源到达即最近。"
+    },
+    {
+      "id": "l7-10-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "多源 BFS 需要为每个火源单独重启一次完整搜索。",
+      "answer": false,
+      "explanation": "全部源点放入同一队列即可。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "3 4\\nF..#\\n....\\n...F",
+          "output": "3"
+        }
+      ],
+      "hints": [
+        "提示：两处火焰同时出发，最远空地距离为 3。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 3",
+        "墙没有被计入距离"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l7-10-code-1",
+      "title": "火焰同时蔓延的最长时间",
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "description": "网格中 F 是火源，点号是空地，井号是墙。所有火源同时每步向四方向蔓延，输出空地或火源上的最大距离。",
+      "constraintsHint": "所有 F 先以 0 入队，井号不扩展。",
+      "templateCode": "#include <iostream>\n#include <queue>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "多处火源和障碍",
+        "T": "最大最近蔓延时间",
+        "A": "多源 BFS",
+        "R": "样例输出 3"
+      },
+      "sample": {
+        "input": "3 4\\nF..#\\n....\\n...F",
+        "output": "3"
+      },
+      "checks": [
+        "样例输出 3",
+        "墙没有被计入距离"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    string g[105];\n    int dist[105][105];\n    queue<pair<int, int> > q;\n    for (int i = 0; i < n; i++) {\n        cin >> g[i];\n        for (int j = 0; j < m; j++) {\n            dist[i][j] = -1;\n            if (g[i][j] == 'F') {\n                dist[i][j] = 0;\n                q.push(make_pair(i, j));\n            }\n        }\n    }\n    int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};\n    while (!q.empty()) {\n        pair<int, int> cur = q.front();\n        q.pop();\n        for (int d = 0; d < 4; d++) {\n            int r = cur.first + dr[d], c = cur.second + dc[d];\n            if (r < 0 || r >= n || c < 0 || c >= m || g[r][c] == '#' || dist[r][c] != -1) continue;\n            dist[r][c] = dist[cur.first][cur.second] + 1;\n            q.push(make_pair(r, c));\n        }\n    }\n    int answer = 0;\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) if (g[i][j] != '#') answer = max(answer, dist[i][j]);\n    cout << answer << endl;\n    return 0;\n}"
+    }
+  ]
+}

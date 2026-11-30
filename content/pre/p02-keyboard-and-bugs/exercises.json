@@ -1,0 +1,92 @@
+{
+  "lessonId": "p02-keyboard-and-bugs",
+  "objectiveQuestions": [
+    {
+      "id": "p02-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K05-COMMENT"],
+      "stem": "在 C++ 语言中，用来表示**单行注释**的符号是？",
+      "options": ["A. //", "B. \\\\", "C. #", "D. --"],
+      "answer": "A",
+      "explanation": "C++ 使用两个正斜杠 // 表示单行注释，从 // 到本行结尾的内容都会被编译器忽略。"
+    },
+    {
+      "id": "p02-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K05-COMMENT"],
+      "stem": "运行下面这段代码后，屏幕上会输出什么？\n```cpp\ncout << \"A\";\n// cout << \"B\";\ncout << \"C\"; /* cout << \"D\"; */\n```",
+      "options": ["A. ABCD", "B. AC", "C. ACD", "D. AB"],
+      "answer": "B",
+      "explanation": "B 所在行被 // 单行注释跳过，D 被 /* ... */ 多行注释跳过，所以只输出 A 和 C，即 AC。"
+    },
+    {
+      "id": "p02-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K05-COMMENT"],
+      "stem": "在 C++ 程序中写了很多行清晰的注释，会明显拖慢程序运行时的计算速度。",
+      "answer": false,
+      "explanation": "错误！注释在编译阶段就已经被编译器彻底移除，不会进入最终生成的可执行程序，完全不会拖慢运行速度。"
+    },
+    {
+      "id": "p02-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "小熊猫 C++ 编译时底部报错 `stray '\\357' in program`，最常见的原因是？",
+      "options": [
+        "A. 电脑内存坏了",
+        "B. 代码里不小心输入了中文全角标点符号（如中文分号或引号）",
+        "C. 程序注释写得太长了",
+        "D. 忘记关掉音响声音"
+      ],
+      "answer": "B",
+      "explanation": "stray error 几乎都是中文输入法下误敲了全角符号导致的，切换回英文输入法重敲该行标点即可解决。"
+    },
+    {
+      "id": "p02-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K05-COMMENT"],
+      "stem": "C++ 多行注释以 `/*` 开头，必须以哪两个字符作为结尾？（请直接输入 2 个符号）",
+      "answer": "*/",
+      "explanation": "多行注释成对使用：/* 开始，*/ 结束。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "p02-code-1",
+      "tier": "required",
+      "title": "比特狗的电子名片",
+      "kpIds": ["L1-K02-IDE", "L1-K05-COMMENT"],
+      "description": "请你在小熊猫 C++ 中编写程序，打印一张整齐的星舰电子名片（共 3 行），并在代码顶部用 `/* ... */` 写上你的名字，在每行 `cout` 后面加上 `//` 单行注释：\n\n第 1 行：`+------------+`\n第 2 行：`|  BIT DOG!  |`\n第 3 行：`+------------+`",
+      "constraintsHint": "无键盘输入，注意第 1 行和第 3 行中间有 12 个英文减号 `-`，第 2 行两边各有 2 个空格。",
+      "templateCode": "/*\n  在这里写你的多行注释：作者与日期\n*/\n#include <iostream>\nusing namespace std;\n\nint main() {\n    // 请在下面写出 3 行 cout 语句\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "无输入，需要使用 cout、英文标点和两种注释",
+        "T": "在屏幕输出 3 行严格对齐的文字边框名片",
+        "A": "用 3 条 cout 语句逐行打印，顶加 /* */、行尾加 //",
+        "R": "数清楚第 1、3 行的减号数量（12 个）和第 2 行空格，按 F11 核对左右边框是否对齐"
+      },
+      "samples": [
+        {
+          "input": "（本题无输入）",
+          "output": "+------------+\n|  BIT DOG!  |\n+------------+"
+        }
+      ],
+      "hints": [
+        "提示 1：竖线符号 `|` 在键盘回车键上方，需要按住 Shift + \\ 敲出。",
+        "提示 2：第 1 行示例：`cout << \"+------------+\\n\";` 或使用 `<< endl;`。",
+        "提示 3：把 3 行字符串放进英文双引号中逐行输出，确认没有中文标点。"
+      ],
+      "selfCheckChecklist": [
+        "已在本地按 F11 编译成功，没有任何红字报错",
+        "名片左右两边的竖线 | 上下完全对齐",
+        "代码中同时包含了 // 单行注释和 /* */ 多行注释"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战：洛谷 B2025 输出字符菱形（纯 cout 精准对齐）",
+        "url": "https://www.luogu.com.cn/problem/B2025"
+      },
+      "referenceCode": "/*\n  作者：星仔\n  任务：打印比特狗电子名片\n*/\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"+------------+\\n\"; // 顶部边框\n    cout << \"|  BIT DOG!  |\\n\"; // 名片正文\n    cout << \"+------------+\\n\"; // 底部边框\n    return 0;\n}"
+    }
+  ]
+}

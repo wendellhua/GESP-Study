@@ -1,0 +1,116 @@
+{
+  "lessonId": "l1-07-switch-and-ternary",
+  "objectiveQuestions": [
+    {
+      "id": "l1-07-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-SWITCH"],
+      "stem": "执行下面代码后，`ans` 的最终输出值是？\n```cpp\nint k = 2, ans = 1;\nswitch (k) {\n    case 1: ans += 2;\n    case 2: ans += 4;\n    case 3: ans += 8;\n    default: ans += 16;\n}\ncout << ans;\n```",
+      "options": ["A. 5", "B. 13", "C. 29", "D. 31"],
+      "answer": "C",
+      "explanation": "k 为 2，从 case 2 进入，后面完全没有 break，因此一路穿透执行：1 + 4 + 8 + 16 = 29。"
+    },
+    {
+      "id": "l1-07-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K06-TERNARY"],
+      "stem": "已知 `int x = 12, y = 7;`，执行 `int z = (x % y == 0) ? 100 : (x - y);` 后，`z` 的值是？",
+      "options": ["A. 100", "B. 5", "C. 1", "D. 0"],
+      "answer": "B",
+      "explanation": "12 % 7 = 5，不等于 0，条件为假，所以三目运算取冒号后面的 x - y = 12 - 7 = 5。"
+    },
+    {
+      "id": "l1-07-q3",
+      "type": "trueFalse",
+      "kpIds": ["L1-K04-SWITCH"],
+      "stem": "在 C++ 中，`switch (x)` 括号里的表达式 `x` 可以是 `double` 小数类型。",
+      "answer": false,
+      "explanation": "错误！switch 的控制表达式只能是整型（如 int、long long）或字符型（char）/枚举类型，不能是 float 或 double。"
+    },
+    {
+      "id": "l1-07-q4",
+      "type": "singleChoice",
+      "kpIds": ["L1-K06-LOGIC", "L1-K03-BRANCH"],
+      "stem": "下列年份中，**不是**闰年的是？",
+      "options": ["A. 2000", "B. 2024", "C. 2100", "D. 2400"],
+      "answer": "C",
+      "explanation": "2100 能被 100 整除但不能被 400 整除，属于“百年不闰”，因此不是闰年。"
+    },
+    {
+      "id": "l1-07-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K04-SWITCH"],
+      "stem": "在 `switch` 语句中，当所有 `case` 都不匹配时执行的兜底标签关键字是？（请填写 7 个小写字母）",
+      "answer": "default",
+      "explanation": "default 标签用于处理除已列出 case 以外的所有其他情况。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-07-code-1",
+      "tier": "required",
+      "title": "星舰等级奖章发放",
+      "kpIds": ["L1-K04-SWITCH", "L1-K03-BRANCH"],
+      "description": "输入 1 个大写字母 `grade` 表示星仔的演习评级，请使用 `switch` 语句输出对应的星币奖励：\n- `'A'`：输出 `100`\n- `'B'`：输出 `80`\n- `'C'`：输出 `60`\n- `'D'`：输出 `40`\n- 其他任意字符：输出 `Error`",
+      "constraintsHint": "字符型 char 完全可以放进 switch！注意每个 case 的字母必须加单引号且别漏写 break。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade = 'A';\n    cin >> grade;\n    switch (grade) {\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "单个字符 grade",
+        "T": "按 A/B/C/D 输出对应星币，其他字符输出 Error",
+        "A": "switch (grade) 搭配 4 个 case + break 与 1 个 default",
+        "R": "分别测试 A、C、Z（应输出 Error）确认没有发生穿透"
+      },
+      "samples": [
+        { "input": "B", "output": "80" },
+        { "input": "X", "output": "Error" }
+      ],
+      "hints": [
+        "提示 1：字符 case 写法：`case 'A': cout << 100 << endl; break;`。",
+        "提示 2：最后用 `default: cout << \"Error\" << endl; break;` 兜底。"
+      ],
+      "selfCheckChecklist": [
+        "已测试输入 A/B/C/D 输出单个数字且没有多输出下一行（无穿透）",
+        "已测试输入 X 或小写 a，输出 Error"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B3835 [GESP202303 一级] 每月天数",
+        "url": "https://www.luogu.com.cn/problem/B3835"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    char grade = 'A';\n    cin >> grade;\n    switch (grade) {\n        case 'A': cout << 100 << endl; break;\n        case 'B': cout << 80 << endl; break;\n        case 'C': cout << 60 << endl; break;\n        case 'D': cout << 40 << endl; break;\n        default:  cout << \"Error\" << endl; break;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "l1-07-code-2",
+      "tier": "challenge",
+      "title": "迷你四则运算器",
+      "kpIds": ["L1-K04-SWITCH", "L1-K04-IF"],
+      "description": "输入两个整数 $a, b$ 和一个运算字符 `op`（`+`、`-`、`*`、`/` 之一），输出对应的整数计算结果；如果遇到 `/` 且除数 $b = 0$，输出 `Divided by zero!`；如果 `op` 不是这四个符号之一，输出 `Invalid operator!`。",
+      "constraintsHint": "用 switch(op) 处理四种运算符，在 case '/' 中嵌套一个 if (b == 0) 防止除以 0 崩溃！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    char op = '+';\n    cin >> a >> b >> op;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个整数 a, b 和一个字符 op",
+        "T": "输出运算结果或两种错误提示字符串",
+        "A": "switch(op) 分 4 种运算，除法先判断 b == 0，default 报非法符号",
+        "R": "测 10 2 /（得 5）、10 0 /（得 Divided by zero!）和 3 4 %（得 Invalid operator!）"
+      },
+      "samples": [
+        { "input": "12 4 /", "output": "3" },
+        { "input": "5 0 /", "output": "Divided by zero!" }
+      ],
+      "hints": [
+        "提示 1：在 `case '/':` 里面先写 `if (b == 0) cout << \"Divided by zero!\" << endl; else cout << a / b << endl;`。",
+        "提示 2：千万记得每个 case 结尾都写 `break;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过四则运算与除以 0 边界测试",
+        "已测试输入非法符号如 % 或 ?"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B2052 简单计算器",
+        "url": "https://www.luogu.com.cn/problem/B2052"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 0, b = 0;\n    char op = '+';\n    cin >> a >> b >> op;\n    switch (op) {\n        case '+': cout << a + b << endl; break;\n        case '-': cout << a - b << endl; break;\n        case '*': cout << a * b << endl; break;\n        case '/':\n            if (b == 0) cout << \"Divided by zero!\" << endl;\n            else cout << a / b << endl;\n            break;\n        default:\n            cout << \"Invalid operator!\" << endl;\n            break;\n    }\n    return 0;\n}"
+    }
+  ]
+}

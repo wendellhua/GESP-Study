@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-18-l8-mock-exam",
+  "objectiveQuestions": [
+    {
+      "id": "l8-18-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "stem": "八级考试时长是？",
+      "options": [
+        "A. 60 分钟",
+        "B. 120 分钟",
+        "C. 180 分钟",
+        "D. 240 分钟"
+      ],
+      "answer": "C",
+      "explanation": "五到八级为 180 分钟。"
+    },
+    {
+      "id": "l8-18-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K06-MST"
+      ],
+      "stem": "毕业诊断应优先查看？",
+      "options": [
+        "A. 知识块雷达图",
+        "B. 编辑器主题",
+        "C. 文件图标",
+        "D. 随机音乐"
+      ],
+      "answer": "A",
+      "explanation": "雷达图连接错题和课时。"
+    },
+    {
+      "id": "l8-18-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K06-SHORTEST"
+      ],
+      "stem": "两套毕业卷应使用不同题干。",
+      "answer": true,
+      "explanation": "避免只记住第一套答案。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4 9 2",
+          "output": "9"
+        }
+      ],
+      "hints": [
+        "提示：全负数也要正确。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 9",
+        "负数样例已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-18-code-1",
+      "title": "试炼热身最大值",
+      "kpIds": [
+        "L8-K07-COMPLEXITY"
+      ],
+      "description": "输入三个整数，输出最大值。",
+      "constraintsHint": "三个数都要参与比较。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main(){return 0;}",
+      "starBreakdown": {
+        "S": "三个整数",
+        "T": "最大值",
+        "A": "max",
+        "R": "输出 9"
+      },
+      "sample": {
+        "input": "4 9 2",
+        "output": "9"
+      },
+      "checks": [
+        "样例输出 9",
+        "负数样例已测试"
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main(){int a,b,c;cin>>a>>b>>c;cout<<max(a,max(b,c))<<endl;return 0;}"
+    }
+  ]
+}

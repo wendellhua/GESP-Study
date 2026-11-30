@@ -1,0 +1,69 @@
+{
+  "lessonId": "l6-16-stack-queue-tree-combo",
+  "objectiveQuestions": [
+    {
+      "id": "l6-16-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K06-STACK-QUEUE", "L6-K01-TREE-BASIC"],
+      "stem": "中缀表达式 `(3 + 4) * 5 - 6` 对应的**后缀表达式（逆波兰式）**是？",
+      "options": [
+        "A. 3 4 + 5 * 6 -",
+        "B. 3 4 5 * + 6 -",
+        "C. - * + 3 4 5 6",
+        "D. 3 4 + 5 6 - *"
+      ],
+      "answer": "A",
+      "explanation": "先算 3+4 得 3 4 +，再乘 5 得 3 4 + 5 *，最后减 6 得 3 4 + 5 * 6 -！"
+    },
+    {
+      "id": "l6-16-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K06-STACK-QUEUE"],
+      "stem": "后缀表达式 `8 2 / 3 5 + *` 的计算结果是多少？",
+      "options": ["A. 16", "B. 24", "C. 32", "D. 64"],
+      "answer": "C",
+      "explanation": "8 2 / = 4，3 5 + = 8，最后 4 * 8 = 32！"
+    },
+    {
+      "id": "l6-16-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "对于任意一棵合法的四则运算表达式二叉树，对其执行**后序遍历**（左 → 右 → 根）得到的序列正是该算式的后缀表达式。",
+      "answer": true,
+      "explanation": "正确！前序=前缀（波兰式），中序（加括号）=中缀，后序=后缀（逆波兰式）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-16-code-1",
+      "tier": "required",
+      "title": "真题模型实战：切钢条 / 连续得分最大拆解（完全背包思想）",
+      "kpIds": ["L6-K04-DP-KNAPSACK", "L6-K04-DP-LINEAR"],
+      "description": "你有一根长度为 $L$（$1 \\le L \\le 1000$）的能量钢条，以及一张价目表：`p[1], p[2], ..., p[L]`，其中 `p[k]` 表示将一段长度为 `k` 的钢条单独卖掉可赚取的星币（可以切成任意段数，也可以整根不切！）。\n请你用动态规划求出：这根长度为 $L$ 的钢条最多能卖出多少星币？（这就是 `P10721 计算得分` 的核心内核！）",
+      "constraintsHint": "把长度 `1..L` 看成无限可选的物品，容量总长为 `L`！`dp[j] = max(dp[j], dp[j - k] + p[k])`（完全背包正序！）！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nlong long p[1005], dp[1005];\n\nint main() {\n    int L = 0;\n    cin >> L;\n    for (int k = 1; k <= L; k++) cin >> p[k];\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "钢条总长 L (<=1000) 与各段售价 p[1..L]",
+        "T": "输出任意切分方案的最大总收益",
+        "A": "对每种切段长 k=1..L，从 j=k 正序到 L 更新 dp[j] = max(dp[j], dp[j-k] + p[k])，输出 dp[L]",
+        "R": "测 L=4, p=[1, 5, 8, 9] → 切成 2+2 赚 5+5=10 > 整根卖 9！"
+      },
+      "samples": [
+        { "input": "4\n1 5 8 9", "output": "10" }
+      ],
+      "hints": [
+        "提示 1：长度 4 切成 `2 + 2` 收益 `5 + 5 = 10`！这和 P10721 拆分连续 abc 段一模一样！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 / 1 5 8 9 → 10",
+        "已使用 long long 防止大收益溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 P10721 [GESP202406 六级] 计算得分",
+        "url": "https://www.luogu.com.cn/problem/P10721"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nlong long p[1005], dp[1005];\n\nint main() {\n    int L = 0;\n    cin >> L;\n    for (int k = 1; k <= L; k++) cin >> p[k];\n    for (int k = 1; k <= L; k++) {\n        for (int j = k; j <= L; j++) {\n            dp[j] = max(dp[j], dp[j - k] + p[k]);\n        }\n    }\n    cout << dp[L] << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "lessonId": "l3-14-sim-algorithm-2",
+  "objectiveQuestions": [
+    {
+      "id": "l3-14-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K04-SIM", "L3-K04-ENUM"],
+      "stem": "在《小猫分鱼》问题中，如果有 $N = 2$ 只小猫、每次扔掉 $i = 1$ 条鱼，海滩上最初**最少**有多少条鱼？",
+      "options": ["A. 3", "B. 5", "C. 7", "D. 9"],
+      "answer": "C",
+      "explanation": "最后一只猫拿 1 条 → 分鱼前 1×2+1 = 3 条；第一只猫拿走 1 份剩 3 条 → 最初 3×2+1 = 7 条！"
+    },
+    {
+      "id": "l3-14-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K04-SIM"],
+      "stem": "一只猴子每天吃掉剩下桃子的一半再多吃 1 个，第 3 天早上只剩 1 个桃子。用逆向模拟推算，第 1 天早上最初有多少个桃子？",
+      "options": ["A. 4", "B. 10", "C. 12", "D. 16"],
+      "answer": "B",
+      "explanation": "逆推公式 prev = (cur + 1) * 2：第 3 天 1 个 → 第 2 天 (1+1)*2 = 4 个 → 第 1 天 (4+1)*2 = 10 个！"
+    },
+    {
+      "id": "l3-14-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K04-SIM"],
+      "stem": "在《小猫分鱼》逆推过程中，每向前推回上一只小猫时，必须先判断当前剩余鱼数 `cur` 能否被 `N - 1` 整除，才能确保上一只小猫确实平均分成了整数份。",
+      "answer": true,
+      "explanation": "正确！如果不能整除说明当前枚举的 last 不成立，必须提前 break 尝试下一个 last。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-14-code-1",
+      "tier": "required",
+      "title": "经典逆推模拟：猴子吃桃升级版",
+      "kpIds": ["L3-K04-SIM"],
+      "description": "小猴子摘了一堆仙桃，第 1 天吃掉总数的一半再多吃 $k$ 个，第 2 天又吃掉剩下的一半再多吃 $k$ 个……如此吃了 $d - 1$ 天后，到第 $d$ 天早上发现只剩下 $r$ 个桃子。\n输入三个正整数 $d, k, r$（$1 \\le d \\le 30$，$1 \\le k, r \\le 10$），请你用**逆向模拟**算出第 1 天早上最初摘了多少个桃子！",
+      "constraintsHint": "从第 d 天的 r 个倒推 d - 1 次：每次 cur = (cur + k) * 2！注意 d = 30 时 2^30 接近 10^9，请用 long long 防溢出！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int d = 0, k = 0, r = 0;\n    cin >> d >> k >> r;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "总天数 d (<=30)、每日多吃数 k、第 d 天剩余 r",
+        "T": "输出第 1 天最初的桃子总数（long long）",
+        "A": "long long cur = r; 循环 d - 1 次执行 cur = (cur + k) * 2;",
+        "R": "测 d=3, k=1, r=1 → 10；测 d=1, k=2, r=5 → 5（0 次倒推！）"
+      },
+      "samples": [
+        { "input": "3 1 1", "output": "10" },
+        { "input": "1 2 5", "output": "5" }
+      ],
+      "hints": [
+        "提示 1：因为吃了 d - 1 天，所以循环 `for (int i = 1; i < d; i++)` 恰好倒推 d - 1 次！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 1 1 → 10 和边界 1 2 5 → 5",
+        "使用 long long 防止 d = 30 时溢出"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3925 [GESP202312 三级] 小猫分鱼",
+        "url": "https://www.luogu.com.cn/problem/B3925"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int d = 0, k = 0, r = 0;\n    cin >> d >> k >> r;\n    long long cur = r;\n    for (int i = 1; i < d; i++) {\n        cur = (cur + k) * 2;\n    }\n    cout << cur << endl;\n    return 0;\n}"
+    }
+  ]
+}

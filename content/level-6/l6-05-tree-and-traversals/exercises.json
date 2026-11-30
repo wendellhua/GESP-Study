@@ -1,0 +1,69 @@
+{
+  "lessonId": "l6-05-tree-and-traversals",
+  "objectiveQuestions": [
+    {
+      "id": "l6-05-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "已知一棵二叉树的前序遍历为 `ABDECF`，中序遍历为 `DBEAFC`，则该二叉树的**后序遍历**是？",
+      "options": ["A. DEBFCA", "B. DBEFCA", "C. DEBCFA", "D. ABCDEF"],
+      "answer": "A",
+      "explanation": "根 A → 左子树(前 BDE, 中 DBE → 后 DEB) + 右子树(前 CF, 中 FC → 后 FC) → 整体后序 DEBFCA！"
+    },
+    {
+      "id": "l6-05-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "以下哪一组遍历序列**无法**保证唯一还原出一棵二叉树的结构？",
+      "options": [
+        "A. 前序遍历 + 中序遍历",
+        "B. 后序遍历 + 中序遍历",
+        "C. 前序遍历 + 后序遍历",
+        "D. 层序遍历 + 中序遍历"
+      ],
+      "answer": "C",
+      "explanation": "前序+后序无法区分单个子节点究竟是左儿子还是右儿子，必须配合中序遍历才能唯一确定。"
+    },
+    {
+      "id": "l6-05-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "对一棵二叉树执行层序遍历（从上到下、每层从左到右访问），通常可以借助**队列（FIFO）**来实现。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-05-code-1",
+      "tier": "required",
+      "title": "经典递归：已知前序与中序，直接输出后序遍历",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "description": "输入两行长度相同（$1 \\le L \\le 26$，字母互不相同）的字符串：第 1 行是某棵二叉树的**中序遍历**，第 2 行是它的**前序遍历**。\n请你编写递归函数 `void buildPost(string inStr, string preStr)`，直接还原并输出这棵二叉树的**后序遍历**！",
+      "constraintsHint": "前序第 0 个字符 root = preStr[0] 就是根！用 `inStr.find(root)` 找到根在中序的位置 pos，左子树长度恰好就是 pos，递归处理左子树、再递归处理右子树，最后 `cout << root`！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid buildPost(string inStr, string preStr) {\n    if (preStr.empty()) return;\n    \n}\n\nint main() {\n    string inStr, preStr;\n    cin >> inStr >> preStr;\n    buildPost(inStr, preStr);\n    cout << endl;\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "中序串 inStr 与前序串 preStr",
+        "T": "输出唯一对应的后序遍历字符串",
+        "A": "root = preStr[0]; pos = inStr.find(root); 递归左 (in.substr(0,pos), pre.substr(1,pos))；递归右 (in.substr(pos+1), pre.substr(pos+1))；最后输出 root",
+        "R": "测 DBEAFC / ABDECF → 输出 DEBFCA"
+      },
+      "samples": [
+        { "input": "DBEAFC\nABDECF", "output": "DEBFCA" }
+      ],
+      "hints": [
+        "提示 1：因为左子树有 `pos` 个节点，所以前序串里左子树占 `preStr.substr(1, pos)`，右子树正好占剩下的 `preStr.substr(1 + pos)`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 DBEAFC + ABDECF → DEBFCA",
+        "已测单节点 A / A → A"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题挑战：洛谷 P10722 [GESP202406 六级] 二叉树",
+        "url": "https://www.luogu.com.cn/problem/P10722"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nvoid buildPost(string inStr, string preStr) {\n    if (preStr.empty()) return;\n    char root = preStr[0];\n    int pos = (int)inStr.find(root);\n    buildPost(inStr.substr(0, pos), preStr.substr(1, pos));\n    buildPost(inStr.substr(pos + 1), preStr.substr(1 + pos));\n    cout << root;\n}\n\nint main() {\n    string inStr, preStr;\n    cin >> inStr >> preStr;\n    buildPost(inStr, preStr);\n    cout << endl;\n    return 0;\n}"
+    }
+  ]
+}

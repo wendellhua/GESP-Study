@@ -1,0 +1,69 @@
+{
+  "lessonId": "l5-11-linked-list-double-circle",
+  "objectiveQuestions": [
+    {
+      "id": "l5-11-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "在双向链表中，已知某中间节点 `p`（既有非空前驱 `p->prev`，又有非空后继 `p->next`），要将 `p` 从链表中安全摘除，需要执行的两条关键语句是？",
+      "options": [
+        "A. p->prev->next = p->next; p->next->prev = p->prev;",
+        "B. p->prev = p->next; p->next = p->prev;",
+        "C. p->next = p->prev->next; p->prev = p->next->prev;",
+        "D. delete p; p->prev = nullptr;"
+      ],
+      "answer": "A",
+      "explanation": "把前驱的 next 指向后继，再把后继的 prev 指向前驱，即可把 p 完整跳过摘除。"
+    },
+    {
+      "id": "l5-11-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "一个非空循环单链表的头指针为 `head`，尾指针为 `tail`，它区别于普通单链表的最核心特征是？",
+      "options": [
+        "A. tail->next == nullptr",
+        "B. tail->next == head",
+        "C. head->next == nullptr",
+        "D. 每个节点必须有 3 个指针"
+      ],
+      "answer": "B",
+      "explanation": "循环单链表的尾节点指针不为空，而是指回头节点 head 形成闭环。"
+    },
+    {
+      "id": "l5-11-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K04-LIST"],
+      "stem": "相比单链表，双链表因为每个节点多保存了一个指向前驱节点的 `prev` 指针，所以占用稍多一点内存，但换来了双向遍历与 O(1) 删除已知节点自身的便利。",
+      "answer": true,
+      "explanation": "正确！这是典型的“空间换时间/便利性”设计思想。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-11-code-1",
+      "tier": "required",
+      "title": "双向静态链表：任意同学插队与退队模拟",
+      "kpIds": ["L5-K04-LIST"],
+      "description": "有 $n$ 名同学（编号 `1..n`）最初按 `1, 2, ..., n` 排成一队。\n接下来有 $m$ 次退队操作（$1 \\le m < n \\le 10^5$），每次给出一个还在队里的学号 `x`，让 `x` 号同学立刻**$O(1)$ 退队离开**！\n全部操作完成后，请你用双向静态链表（`pre[i]` 和 `nxt[i]`）从头到尾输出剩下的同学编号（空格隔开）！",
+      "constraintsHint": "设置虚拟头 `0` 和虚拟尾 `n + 1`：初始 `nxt[i] = i + 1, pre[i] = i - 1`！每次删 `x` 只需两行：`nxt[pre[x]] = nxt[x]; pre[nxt[x]] = pre[x];`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint pre[MAXN], nxt[MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "初始 1..n 队列与 m 次指定学号 O(1) 删除操作（n <= 10^5）",
+        "T": "输出剩余队列学号序列",
+        "A": "用 0 做虚拟头、n+1 做虚拟尾建双向静态链表；删 x 执行 nxt[pre[x]] = nxt[x]; pre[nxt[x]] = pre[x];",
+        "R": "测 5 2 / 3 1 → 2 4 5（测试删中间 3 和删队头 1！）"
+      },
+      "samples": [
+        { "input": "5 2\n3 1", "output": "2 4 5" }
+      ],
+      "hints": [
+        "提示 1：因为加了虚拟头 `0` 和虚拟尾 `n + 1`，哪怕删除原本的队头 `1` 或队尾 `n` 也完全不用写任何特殊 `if` 判断！最后从 `cur = nxt[0]` 一直走到 `cur != n + 1` 输出即可！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 5 2 / 3 1 → 2 4 5",
+        "确认总时间为 O(n + m)，十万级操作极速完成"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 100005;\nint pre[MAXN], nxt[MAXN];\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    for (int i = 0; i <= n; i++) nxt[i] = i + 1;\n    for (int i = 1; i <= n + 1; i++) pre[i] = i - 1;\n    while (m--) {\n        int x = 0;\n        cin >> x;\n        nxt[pre[x]] = nxt[x];\n        pre[nxt[x]] = pre[x];\n    }\n    bool first = true;\n    for (int cur = nxt[0]; cur != n + 1; cur = nxt[cur]) {\n        if (!first) cout << \" \";\n        cout << cur;\n        first = false;\n    }\n    cout << endl;\n    return 0;\n}"
+    }
+  ]
+}

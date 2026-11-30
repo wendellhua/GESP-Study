@@ -1,0 +1,64 @@
+{
+  "lessonId": "l5-16-binary-answer",
+  "objectiveQuestions": [
+    {
+      "id": "l5-16-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K05-BANSWER"],
+      "stem": "使用“二分答案”算法求解问题时，该问题必须满足的最核心数学前提是？",
+      "options": [
+        "A. 答案的可行性（`check(mid)` 的真假）随 `mid` 变化具有单调性",
+        "B. 输入数组长度必须小于 100",
+        "C. 输入数据必须全部是素数",
+        "D. 答案一定等于输入数组里的某一个元素"
+      ],
+      "answer": "A",
+      "explanation": "二分答案的唯一核心前提就是可行性判定 check(mid) 具有单调性（呈现出一段全真、一段全假的分界）。"
+    },
+    {
+      "id": "l5-16-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K05-BANSWER", "L5-K02-COMPLEXITY"],
+      "stem": "在“激光锯砍树”二分答案算法中，森林有 `n` 棵树、最高树高为 `H`，单次 `check(mid)` 耗时 $O(n)$，则整个算法的总时间复杂度为？",
+      "options": ["A. O(n)", "B. O(log H)", "C. O(n log H)", "D. O(n * H)"],
+      "answer": "C",
+      "explanation": "二分总共执行 O(log H) 轮，每轮调用 O(n) 的 check 函数，总时间复杂度为 O(n log H)。"
+    },
+    {
+      "id": "l5-16-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K05-BANSWER"],
+      "stem": "如果我们要通过二分答案求**最小的可行值**（即小了不行、大了都行），当 `check(mid)` 返回 `true` 时，应该记录 `ans = mid;` 并向左缩小上界 `r = mid - 1;`。",
+      "answer": true,
+      "explanation": "正确！可行后继续往左边试有没有更小的可行值。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-16-code-1",
+      "tier": "required",
+      "title": "二分答案实战：星际激光绳索等长切割",
+      "kpIds": ["L5-K05-BANSWER"],
+      "description": "仓库里有 $n$ 根整数长度的能量光缆 $L_1, L_2, \\dots, L_n$（$1 \\le n \\le 10^5$，$1 \\le L_i \\le 10^8$）。\n现在需要从这些光缆里切出至少 $K$ 条**长度完全相同的整数段**（每段长度至少为 `1`，不能拼接两根剩余的短缆）。\n请你用**二分答案**求出：切出的每条等长光缆**最长**可以是多少？（如果连长度为 1 都凑不出 $K$ 条，输出 `0`）",
+      "constraintsHint": "check(len)：遍历每根光缆累加 `L[i] / len`，看总数是否 >= K！注意二分下界 l = 1（防止除以 0！），ans 初始为 0！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN];\nint n = 0;\nlong long K = 0;\n\nbool check(long long len) {\n    // 补全长度 len 时能切出多少段\n}\n\nint main() {\n    cin >> n >> K;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 根光缆长度与目标段数 K",
+        "T": "求能切出 >= K 段的最大整数段长（无解输出 0）",
+        "A": "二分区间 [1, maxLen]，check(mid) 累加 a[i] / mid >= K；可行则 ans = mid, l = mid + 1",
+        "R": "测 3 7 / 232 124 456 → 114（232/114=2, 124/114=1, 456/114=4 → 共 7 段！）"
+      },
+      "samples": [
+        { "input": "3 7\n232 124 456", "output": "114" }
+      ],
+      "hints": [
+        "提示 1：千万把二分左边界设为 `l = 1` 而不是 `0`，防止 `a[i] / 0` 除零崩溃！ans 初始化为 `0`，无解时自动输出 `0`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3 7 / 232 124 456 → 114",
+        "已测试凑不够 K 段的无解边界（输出 0 且不除零崩溃）"
+      ],
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nlong long a[MAXN];\nint n = 0;\nlong long K = 0;\n\nbool check(long long len) {\n    long long pieces = 0;\n    for (int i = 0; i < n; i++) {\n        pieces += a[i] / len;\n        if (pieces >= K) return true;\n    }\n    return pieces >= K;\n}\n\nint main() {\n    cin >> n >> K;\n    long long maxL = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n        maxL = max(maxL, a[i]);\n    }\n    long long l = 1, r = maxL, ans = 0;\n    while (l <= r) {\n        long long mid = l + (r - l) / 2;\n        if (check(mid)) { ans = mid; l = mid + 1; }\n        else r = mid - 1;\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    }
+  ]
+}

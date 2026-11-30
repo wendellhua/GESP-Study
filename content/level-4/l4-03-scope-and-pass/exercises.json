@@ -1,0 +1,73 @@
+{
+  "lessonId": "l4-03-scope-and-pass",
+  "objectiveQuestions": [
+    {
+      "id": "l4-03-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K04-FUNC-PASS"],
+      "stem": "运行下面代码后，屏幕上输出的 `x` 和 `y` 分别是？\n```cpp\nvoid add(int a, int &b) {\n    a += 10;\n    b += 10;\n}\nint main() {\n    int x = 5, y = 5;\n    add(x, y);\n    cout << x << \" \" << y;\n}\n```",
+      "options": ["A. 5 5", "B. 15 15", "C. 5 15", "D. 15 5"],
+      "answer": "C",
+      "explanation": "a 是值传递（修改不影响 x，x 仍为 5）；b 是引用传递（修改直接改变 y，y 变为 15）。"
+    },
+    {
+      "id": "l4-03-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K04-FUNC-BASIC"],
+      "stem": "运行下面代码，屏幕输出的两个数字是？\n```cpp\nint n = 10;\nvoid test() {\n    int n = 20;\n    cout << n << \" \";\n}\nint main() {\n    test();\n    cout << n;\n}\n```",
+      "options": ["A. 20 20", "B. 10 10", "C. 20 10", "D. 10 20"],
+      "answer": "C",
+      "explanation": "test() 里的局部变量 n=20 遮蔽了全局 n，且不会改变全局 n；回到 main() 后输出全局 n=10。"
+    },
+    {
+      "id": "l4-03-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K04-FUNC-PASS"],
+      "stem": "当函数形参为引用类型 `void f(int &x)` 时，调用时既可以传变量 `f(a)`，也可以直接传字面常量 `f(10)`。",
+      "answer": false,
+      "explanation": "错误！普通非 const 引用只能绑定到可修改的变量（左值），不能直接绑定临时字面量 10（会编译报错）。"
+    },
+    {
+      "id": "l4-03-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K04-FUNC-PASS"],
+      "stem": "将 `void inc(int x)` 改写为**引用传递**，使函数内 `x++` 能真正改变实参，括号里应写成 `int ____x`（填写 1 个符号）",
+      "answer": "&",
+      "explanation": "形参前加 & 表示引用传递。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-03-code-1",
+      "tier": "required",
+      "title": "真题演练：函数封装攻克《幸运数》(B3850)",
+      "kpIds": ["L4-K04-FUNC-BASIC", "L4-K04-FUNC-PASS"],
+      "description": "挑战 2023 年 6 月 GESP 四级真题《幸运数》！\n给定正整数 $N$（$1 \\le N \\le 20$）及 $N$ 个正整数 $x$（最高 $10^{12}$）。按如下规则变换 $x$ 的每一位（从右往左数，个位是第 1 位、十位是第 2 位……）：\n- **偶数位**（第 2, 4, 6...位）保持不变；\n- **奇数位**（第 1, 3, 5...位）乘以 `7`，如果结果超过 9，就不断把各位数字相加直到变成 1 位数（即 `while (d > 9) d = d / 10 + d % 10;`）！\n\n把变换后的全部数位加起来，若总和能被 **8 整除**，输出 `T`，否则输出 `F`！",
+      "constraintsHint": "把“单个数位变换”写成独立函数 `int transform(int d)`！主循环只需逐位拆分并判断位置奇偶调用 transform(d)！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint transform(int d) {\n    // 把 d 乘以 7 后反复求数位和直到 <= 9\n}\n\nint main() {\n    int N = 0;\n    cin >> N;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "N 个最高 10^12 的正整数（用 long long 读入）",
+        "T": "逐行输出每个数经奇数位变换后总和是否为 8 的倍数（T / F）",
+        "A": "封装 transform(d)；while (x > 0) 维护位序 pos=1,2,...，奇数位加 transform(d)，偶数位加 d；判 sum % 8 == 0",
+        "R": "测 16347（pos1:7→49→13→4; pos2:4; pos3:3→21→3; pos4:6; pos5:1→7 → 和 4+4+3+6+7=24, 24%8==0 → T！）"
+      },
+      "samples": [
+        { "input": "2\n16347\n76344", "output": "T\nF" }
+      ],
+      "hints": [
+        "提示 1：在 `transform(int d)` 里：`d *= 7; while (d > 9) { int s = 0; while (d > 0) { s += d % 10; d /= 10; } d = s; } return d;`。",
+        "提示 2：输入数最大 10^12，一定要用 `long long x;` 读入！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 16347 → T 和 76344 → F",
+        "把变换逻辑干净地封装进了 transform 函数中"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3850 [GESP202306 四级] 幸运数",
+        "url": "https://www.luogu.com.cn/problem/B3850"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint transformDigit(int d) {\n    d *= 7;\n    while (d > 9) {\n        int s = 0;\n        while (d > 0) { s += d % 10; d /= 10; }\n        d = s;\n    }\n    return d;\n}\n\nint main() {\n    int N = 0;\n    cin >> N;\n    while (N--) {\n        long long x = 0;\n        cin >> x;\n        int pos = 1, sum = 0;\n        while (x > 0) {\n            int d = (int)(x % 10);\n            if (pos % 2 == 1) sum += transformDigit(d);\n            else sum += d;\n            x /= 10;\n            pos++;\n        }\n        cout << (sum % 8 == 0 ? 'T' : 'F') << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

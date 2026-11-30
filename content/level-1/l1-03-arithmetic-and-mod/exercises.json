@@ -1,0 +1,118 @@
+{
+  "lessonId": "l1-03-arithmetic-and-mod",
+  "objectiveQuestions": [
+    {
+      "id": "l1-03-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K06-ARITH"],
+      "stem": "在 C++ 中，表达式 `23 / 5 + 23 % 5` 的计算结果是？",
+      "options": ["A. 6", "B. 7", "C. 7.6", "D. 8"],
+      "answer": "B",
+      "explanation": "整数除法 23 / 5 = 4（舍去小数），求余 23 % 5 = 3，两者相加 4 + 3 = 7。"
+    },
+    {
+      "id": "l1-03-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K06-INC"],
+      "stem": "执行以下代码后，`a` 和 `b` 依次输出的是？\n```cpp\nint a = 8;\nint b = a++;\ncout << a << \" \" << b;\n```",
+      "options": ["A. 8 8", "B. 9 9", "C. 9 8", "D. 8 9"],
+      "answer": "C",
+      "explanation": "后置自增 a++ 会先把旧值 8 交给 b，然后再把 a 自己加 1 变成 9，所以最终 a = 9, b = 8。"
+    },
+    {
+      "id": "l1-03-q3",
+      "type": "singleChoice",
+      "kpIds": ["L1-K06-INC", "L1-K05-VAR"],
+      "stem": "执行 `int a = 3; a *= 4 + 2;` 后，变量 `a` 的值是？",
+      "options": ["A. 14", "B. 18", "C. 9", "D. 24"],
+      "answer": "B",
+      "explanation": "复合赋值 *= 会把右边整个表达式当作一个整体，等价于 a = a * (4 + 2) = 3 * 6 = 18。"
+    },
+    {
+      "id": "l1-03-q4",
+      "type": "trueFalse",
+      "kpIds": ["L1-K06-ARITH"],
+      "stem": "在 C++ 中，整数表达式 `9 / 10` 的结果四舍五入后等于 `1`。",
+      "answer": false,
+      "explanation": "错误！C++ 两个整数相除直接舍去小数部分（向零截断），不会四舍五入，所以 9 / 10 = 0。"
+    },
+    {
+      "id": "l1-03-q5",
+      "type": "fillBlank",
+      "kpIds": ["L1-K06-ARITH"],
+      "stem": "已知 `int n = 684;`，想取出 `n` 的十位数字 `8`，请补全表达式：`n / 10 ____ 10`（填写 1 个运算符）",
+      "answer": "%",
+      "explanation": "n / 10 得到 68，再对 10 取余（% 10）就拿到了原来的十位数字 8。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-03-code-1",
+      "tier": "required",
+      "title": "能量块装箱与余料统计",
+      "kpIds": ["L1-K06-ARITH", "L1-K05-VAR"],
+      "description": "星舰仓库共有 $m$ 块能量块，每个标准运输箱最多装 $k$ 块能量块（必须装满整箱才能发车）。\n输入两个正整数 $m$ 和 $k$（$1 \\le m, k \\le 10^5$），第一行输出最多能装满多少箱，第二行输出还剩下多少块能量块。",
+      "constraintsHint": "完美对应整除 / 与取余 %，注意两行输出不要挤在一行！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int m = 0, k = 0;\n    cin >> m >> k;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "两个正整数 m（总块数）和 k（每箱容量）",
+        "T": "第一行输出满箱数，第二行输出剩余块数",
+        "A": "满箱数 = m / k，剩余数 = m % k",
+        "R": "输入 45 13 应输出两行 3 和 6；输入 10 10 应输出 1 和 0"
+      },
+      "samples": [
+        { "input": "45 13", "output": "3\n6" },
+        { "input": "10 10", "output": "1\n0" }
+      ],
+      "hints": [
+        "提示 1：整数除法 m / k 就是最多装满的箱数。",
+        "提示 2：求余运算 m % k 就是剩下的能量块数量。",
+        "提示 3：用 `cout << m / k << endl << m % k << endl;` 分两行输出。"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例 45 13（输出 3 和 6）",
+        "测试了刚好整除的边界 10 10（输出 1 和 0）",
+        "测试了不够装 1 箱的边界 5 13（输出 0 和 5）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 1：洛谷 B3952 [GESP202403 一级] 小杨买书",
+        "url": "https://www.luogu.com.cn/problem/B3952"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int m = 0, k = 0;\n    cin >> m >> k;\n    cout << m / k << endl;\n    cout << m % k << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-03-code-2",
+      "tier": "challenge",
+      "title": "时间秒数拆包器",
+      "kpIds": ["L1-K06-ARITH", "L1-K05-VAR"],
+      "description": "输入一个正整数 $t$（$1 \\le t \\le 86399$），表示一共经过的秒数。请你把它换算成「多少小时、多少分钟、多少秒」，在一行内用空格隔开输出。",
+      "constraintsHint": "1 小时 = 3600 秒，先算小时 h = t / 3600，再用剩余秒数 t % 3600 算分钟和秒！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t = 0;\n    cin >> t;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "总秒数 t（1 <= t <= 86399）",
+        "T": "一行输出 时 分 秒（空格隔开）",
+        "A": "h = t / 3600; rem = t % 3600; m = rem / 60; s = rem % 60;",
+        "R": "输入 3665 应输出 1 1 5；输入 59 应输出 0 0 59"
+      },
+      "samples": [
+        { "input": "3665", "output": "1 1 5" },
+        { "input": "59", "output": "0 0 59" }
+      ],
+      "hints": [
+        "提示 1：小时数 h = t / 3600，拿走整小时后还剩 rem = t % 3600 秒。",
+        "提示 2：再用 rem / 60 算分钟，rem % 60 算最后剩下的秒数。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 3665 → 1 1 5 和 59 → 0 0 59",
+        "测试了 3600 → 1 0 0 边界"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "星辰挑战 2：洛谷 B4034 [GESP202409 一级] 小杨购物",
+        "url": "https://www.luogu.com.cn/problem/B4034"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t = 0;\n    cin >> t;\n    int h = t / 3600;\n    int rem = t % 3600;\n    int m = rem / 60;\n    int s = rem % 60;\n    cout << h << \" \" << m << \" \" << s << endl;\n    return 0;\n}"
+    }
+  ]
+}

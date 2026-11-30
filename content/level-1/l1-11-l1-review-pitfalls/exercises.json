@@ -1,0 +1,134 @@
+{
+  "lessonId": "l1-11-l1-review-pitfalls",
+  "objectiveQuestions": [
+    {
+      "id": "l1-11-q1",
+      "type": "singleChoice",
+      "kpIds": ["L1-K01-HW", "L1-K01-OS"],
+      "stem": "下列关于计算机软硬件的说法，**完全正确**的一项是？",
+      "options": [
+        "A. 扫描仪是输出设备，打印机是输入设备",
+        "B. 内存（RAM）断电后数据会丢失，硬盘断电后数据不丢失",
+        "C. 小熊猫 C++ 和 Dev-C++ 属于操作系统",
+        "D. C++ 代码不需要编译就能直接在 CPU 上运行"
+      ],
+      "answer": "B",
+      "explanation": "内存易失、硬盘持久保存；扫描仪输入/打印机输出；IDE 是应用软件；C++ 是编译型语言。"
+    },
+    {
+      "id": "l1-11-q2",
+      "type": "singleChoice",
+      "kpIds": ["L1-K05-IDENT", "L1-K06-ARITH"],
+      "stem": "执行以下代码后，屏幕输出结果是？\n```cpp\nint a = 7, b = 2;\ndouble c = a / b;\ncout << c << \" \" << a % b;\n```",
+      "options": ["A. 3.5 1", "B. 3 1", "C. 3 0", "D. 4 1"],
+      "answer": "B",
+      "explanation": "整数除法 7 / 2 = 3，赋值给 double 变量 c 后仍为 3；7 % 2 = 1，所以输出 3 1。"
+    },
+    {
+      "id": "l1-11-q3",
+      "type": "singleChoice",
+      "kpIds": ["L1-K04-IF", "L1-K06-LOGIC"],
+      "stem": "判断整数 `x` 满足“大于等于 10 且小于 50”，下列写法完全正确的是？",
+      "options": [
+        "A. 10 <= x < 50",
+        "B. x >= 10 || x < 50",
+        "C. x >= 10 && x < 50",
+        "D. x > 10 && x <= 50"
+      ],
+      "answer": "C",
+      "explanation": "C++ 必须用 && 连接区间左右两端的比较条件，注意端点是否含等号。"
+    },
+    {
+      "id": "l1-11-q4",
+      "type": "trueFalse",
+      "kpIds": ["L1-K04-WHILE", "L1-K04-CTRL"],
+      "stem": "在 `do-while` 循环的结尾 `while (条件)` 后面可以不写分号 `;`，就像普通的 `while` 循环一样。",
+      "answer": false,
+      "explanation": "错误！do { ... } while (条件); 末尾必须写英文分号 ;，否则编译报错。"
+    },
+    {
+      "id": "l1-11-q5",
+      "type": "trueFalse",
+      "kpIds": ["L1-K02-IDE"],
+      "stem": "按 CCF GESP 现行机考规则，C++ 编程题每题最多可提交 32 次，以最后一次提交的成绩作为最终成绩。",
+      "answer": true,
+      "explanation": "正确！因此取得满意满分后不要再随意修改覆盖提交。"
+    },
+    {
+      "id": "l1-11-q6",
+      "type": "singleChoice",
+      "kpIds": ["L1-K07-INT"],
+      "stem": "如果要求 `1 + 2 + 3 + ... + 100000` 的和（结果约 $5 \\times 10^9$），存放总和的累加器变量必须定义为？",
+      "options": ["A. int", "B. long long", "C. char", "D. bool"],
+      "answer": "B",
+      "explanation": "5×10^9 超过了 int 的最大值（约 2.14×10^9），必须使用 long long。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l1-11-code-1",
+      "tier": "required",
+      "title": "限时真题热身 T1：星期推算器",
+      "kpIds": ["L1-K03-SEQ", "L1-K04-IF", "L1-K06-ARITH"],
+      "description": "模拟 2023 年 12 月 GESP 一级 T1！今天是星期 $X$（$1 \\le X \\le 7$，其中 $7$ 代表星期日），还有 $N$ 天（$1 \\le N \\le 364$）就要考试了。\n请你输出考试那天是星期几（用 $1 \\sim 7$ 表示，星期日输出 `7`，**绝不能输出 `0`**！）。",
+      "constraintsHint": "取余周期经典陷阱：(X + N) % 7 遇到星期日会算出 0！别忘了加一句 `if (ans == 0) ans = 7;`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int X = 0, N = 0;\n    cin >> X >> N;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "今天星期 X（1~7）和天数 N（1~364）",
+        "T": "输出考试日是星期几（1~7，周日为 7）",
+        "A": "ans = (X + N) % 7; 如果 ans == 0 则改为 7",
+        "R": "测 1 6 → 7（周日边界！）和 5 3 → 1（跨周边界！）"
+      },
+      "samples": [
+        { "input": "1\n6", "output": "7" },
+        { "input": "5\n3", "output": "1" }
+      ],
+      "hints": [
+        "提示 1：每周 7 天循环一次，所以先算 `int ans = (X + N) % 7;`。",
+        "提示 2：当刚好是星期日时余数是 `0`，加上 `if (ans == 0) ans = 7;` 完美解决！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 6 → 7（确认没有错误输出 0）",
+        "已通过 5 3 → 1 和 7 7 → 7"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题提交：洛谷 B3921 [GESP202312 一级] 小杨的考试",
+        "url": "https://www.luogu.com.cn/problem/B3921"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int X = 0, N = 0;\n    cin >> X >> N;\n    int ans = (X + N) % 7;\n    if (ans == 0) ans = 7;\n    cout << ans << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l1-11-code-2",
+      "tier": "challenge",
+      "title": "限时真题热身 T2：区间幸运数求和",
+      "kpIds": ["L1-K03-LOOP", "L1-K04-FOR", "L1-K06-ARITH", "L1-K06-LOGIC"],
+      "description": "模拟 2023 年 9 月 GESP 一级 T2！给定一个幸运数字 $k$（$1 \\le k \\le 9$）以及区间 $[L, R]$（$1 \\le L \\le R \\le 1000$）。\n如果一个整数是 $k$ 的倍数，**或者**它的个位数字等于 $k$，它就是幸运数。请你求出区间 $[L, R]$ 内所有幸运数的**总和**。",
+      "constraintsHint": "用 for (int i = L; i <= R; i++)，判断条件是逻辑或 `i % k == 0 || i % 10 == k`（注意不能重复累加同一个数，写成一条 if 用 || 连接就天然不重复！）。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int k = 0, L = 0, R = 0;\n    cin >> k >> L >> R;\n    int sum = 0;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "三个整数 k (1~9), L, R (1 <= L <= R <= 1000)",
+        "T": "输出区间 [L, R] 内所有满足“k 的倍数或个位为 k”的数之和",
+        "A": "单条 if (i % k == 0 || i % 10 == k) sum += i; 天然保证不重复累加！",
+        "R": "测 k=7, L=1, R=20（7, 14, 17 → 和 38）；确认既是倍数又个位为 k 的 7 只加了 1 次！"
+      },
+      "samples": [
+        { "input": "7\n1\n20", "output": "38" }
+      ],
+      "hints": [
+        "提示 1：千万不要拆成两个独立的 if（一个判倍数、一个判个位），那样像 7 这种同时满足两个条件的数会被加两次！",
+        "提示 2：用逻辑或合并成一条：`if (i % k == 0 || i % 10 == k) sum += i;`。"
+      ],
+      "selfCheckChecklist": [
+        "已通过 7 / 1 / 20 → 38",
+        "已确认 7 不会被重复加两次"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题提交：洛谷 B3864 [GESP202309 一级] 小明的幸运数",
+        "url": "https://www.luogu.com.cn/problem/B3864"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int k = 0, L = 0, R = 0;\n    cin >> k >> L >> R;\n    int sum = 0;\n    for (int i = L; i <= R; i++) {\n        if (i % k == 0 || i % 10 == k) {\n            sum += i;\n        }\n    }\n    cout << sum << endl;\n    return 0;\n}"
+    }
+  ]
+}

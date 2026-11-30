@@ -1,0 +1,88 @@
+{
+  "lessonId": "l2-02-network-and-ip",
+  "objectiveQuestions": [
+    {
+      "id": "l2-02-q1",
+      "type": "singleChoice",
+      "kpIds": ["L2-K01-NET-TYPE"],
+      "stem": "一所小学计算机教室里把 40 台电脑连在一起组成的内部网络，属于以下哪种网络类型？",
+      "options": ["A. LAN（局域网）", "B. MAN（城域网）", "C. WAN（广域网）", "D. 卫星星际网"],
+      "answer": "A",
+      "explanation": "覆盖单间教室、家庭或校园的小范围网络属于局域网（LAN）。"
+    },
+    {
+      "id": "l2-02-q2",
+      "type": "singleChoice",
+      "kpIds": ["L2-K01-NET-LAYER"],
+      "stem": "在 TCP/IP 网络协议中，负责把我们平时输入的网址（如 `gesp.ccf.org.cn`）翻译成对应 IP 地址的协议是？",
+      "options": ["A. HTTP", "B. DNS", "C. TCP", "D. SMTP"],
+      "answer": "B",
+      "explanation": "DNS（域名系统）就像互联网电话簿，负责将域名解析为 IP 地址；HTTP 用于网页传输，SMTP 用于发邮件。"
+    },
+    {
+      "id": "l2-02-q3",
+      "type": "singleChoice",
+      "kpIds": ["L2-K01-IP"],
+      "stem": "下列选项中，属于**合法 IPv4 地址**的是？",
+      "options": [
+        "A. 192.168.256.1",
+        "B. 10.0.12.255",
+        "C. 172.16.-1.8",
+        "D. 192.168.1"
+      ],
+      "answer": "B",
+      "explanation": "IPv4 必须由 4 段 0~255 的整数用小数点隔开。A 出现 256，C 出现负数，D 只有 3 段，只有 B 合法。"
+    },
+    {
+      "id": "l2-02-q4",
+      "type": "trueFalse",
+      "kpIds": ["L2-K01-NET-LAYER"],
+      "stem": "OSI 参考模型共有 7 层，而互联网实际广泛使用的 TCP/IP 模型通常划分为 4 层。",
+      "answer": true,
+      "explanation": "正确！OSI 七层（物数网传会表应），TCP/IP 四层（网络接口层、网络层、传输层、应用层）。"
+    },
+    {
+      "id": "l2-02-q5",
+      "type": "fillBlank",
+      "kpIds": ["L2-K01-IP"],
+      "stem": "一个标准 IPv4 地址的每一段十进制数字最大不能超过 `____`（请填写 3 位整数）",
+      "answer": "255",
+      "explanation": "每段占 8 位二进制，无符号整数范围是 0 ~ 255（2^8 - 1 = 255）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l2-02-code-1",
+      "tier": "required",
+      "title": "星际每日刷题计划（斐波那契式累加）",
+      "kpIds": ["L2-K01-IP", "L2-K01-NET-LAYER"],
+      "description": "挑战 2023 年 12 月 GESP 二级真题《小杨做题》思路！\n星仔第 1 天做了 $a$ 道题，第 2 天做了 $b$ 道题；从第 3 天开始，每天做的题数等于**前两天做的题数之和**！\n一旦某一天做的题数**大于或等于 $m$**，星仔之后就不再继续做题了。请你算出星仔在前 $N$ 天（如果提前达到 $m$ 则提前结束）**一共做了多少道题**。\n\n**输入格式**：4 行分别输入正整数 $a, b, m, N$（$1 \\le a, b \\le 10$，$a, b < m \\le 10^6$，$3 \\le N \\le 364$）。\n**输出格式**：输出一个整数，表示总做题数。",
+      "constraintsHint": "前两天和为 a + b，从第 3 天循环到第 N 天：算出 today = prev1 + prev2，加进总和 sum，再滚动更新 prev1 = prev2; prev2 = today; 如果 today >= m 立刻 break！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a = 0, b = 0, m = 0;\n    int N = 0;\n    cin >> a >> b >> m >> N;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "首两日题数 a, b，单日上限阈值 m，最多天数 N",
+        "T": "输出总做题数 sum",
+        "A": "sum = a + b; prev1 = a; prev2 = b; for day=3..N: cur = prev1 + prev2; sum += cur; 若 cur >= m 立刻 break; 否则滚动更新",
+        "R": "测 1 / 2 / 10 / 5（第1天1，第2天2，第3天3，第4天5，第5天8 → 总和 19）；测 1 / 2 / 4 / 5（第4天5>=4停下 → 1+2+3+5 = 11）"
+      },
+      "samples": [
+        { "input": "1\n2\n10\n5", "output": "19" },
+        { "input": "1\n2\n4\n5", "output": "11" }
+      ],
+      "hints": [
+        "提示 1：注意题目说“某一天做的题数 >= m，**这一天做完后**后面就不再做”，所以应该先把 `cur` 加进 `sum`，再判断 `if (cur >= m) break;`！",
+        "提示 2：滚动更新两句话顺序别写反：先 `prev1 = prev2;` 再 `prev2 = cur;`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 1 2 10 5 → 19 和 1 2 4 5 → 11",
+        "确认先 sum += cur 再 if (cur >= m) break;"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3923 [GESP202312 二级] 小杨做题",
+        "url": "https://www.luogu.com.cn/problem/B3923"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a = 0, b = 0, m = 0;\n    int N = 0;\n    cin >> a >> b >> m >> N;\n    long long sum = a + b;\n    long long p1 = a, p2 = b;\n    for (int day = 3; day <= N; day++) {\n        long long cur = p1 + p2;\n        sum += cur;\n        if (cur >= m) break;\n        p1 = p2;\n        p2 = cur;\n    }\n    cout << sum << endl;\n    return 0;\n}"
+    }
+  ]
+}

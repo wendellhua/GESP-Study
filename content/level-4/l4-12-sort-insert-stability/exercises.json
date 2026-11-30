@@ -1,0 +1,78 @@
+{
+  "lessonId": "l4-12-sort-insert-stability",
+  "objectiveQuestions": [
+    {
+      "id": "l4-12-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-SORT-ALGO", "L4-K06-COMPLEXITY"],
+      "stem": "在冒泡排序、选择排序、插入排序这三种基础排序算法中，**都属于稳定排序**的是？",
+      "options": [
+        "A. 冒泡排序 和 选择排序",
+        "B. 选择排序 和 插入排序",
+        "C. 冒泡排序 和 插入排序",
+        "D. 三种全部都是稳定排序"
+      ],
+      "answer": "C",
+      "explanation": "口诀“冒插稳，选不稳”：冒泡排序和插入排序是稳定排序，选择排序是不稳定排序。"
+    },
+    {
+      "id": "l4-12-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "对一个**已经完全升序排好**的长度为 `n` 的数组执行标准**插入排序**，其时间复杂度是？",
+      "options": ["A. O(1)", "B. O(n)", "C. O(n^2)", "D. O(2^n)"],
+      "answer": "B",
+      "explanation": "每个新牌 key 只需要和左边相邻的 1 张牌比一次就发现不小于它，内层 while 不执行，总计比较 n - 1 次，为 O(n)！"
+    },
+    {
+      "id": "l4-12-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K06-SORT-ALGO", "L4-K03-STRUCT"],
+      "stem": "如果数组数据存放在 `a[1]` 到 `a[n]` 中，使用 `std::sort` 对这 `n` 个元素升序排序应该写为 `sort(a + 1, a + n + 1);`。",
+      "answer": true,
+      "explanation": "正确！std::sort 接受左闭右开区间 [first, last)，所以结束地址是 a + n + 1。"
+    },
+    {
+      "id": "l4-12-q4",
+      "type": "fillBlank",
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "stem": "升序插入排序中，内层循环将大于 `key` 的元素右移一格，为保证排序稳定性，条件应写为 `while (j >= 0 && a[j] ____ key)`（填写 1 个符号）",
+      "answer": ">",
+      "explanation": "必须用严格大于 >，不能用 >=，否则相等元素也会被挪到后面破坏稳定性。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-12-code-1",
+      "tier": "required",
+      "title": "真题演练：小杨的最长连续做题天数（B3959）",
+      "kpIds": ["L4-K06-SORT-ALGO"],
+      "description": "挑战 2024 年 3 月 CCF GESP 四级真题《做题》(B3959)！\n有 $n$ 套题库（$1 \\le n \\le 10^5$），第 $i$ 套题库包含 $a_i$ 道题（$1 \\le a_i \\le 10^9$）。\n小杨计划第 1 天做 `1` 道题、第 2 天做 `2` 道题……第 $k$ 天做 $k$ 道题！每天必须选**一套尚未用过的题库**，且该题库题目数量 $\\ge k$（一天只能用一套，用完多余题目丢弃）。\n请你算一算：小杨**最多能坚持做多少天**？",
+      "constraintsHint": "先用 std::sort 把所有题库从小到大排序！然后维护当前天数 day = 1，依次扫每套题库：只要 a[i] >= day 就拿它完成第 day 天并让 day++！最后答案是 day - 1！",
+      "templateCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 套题库，第 i 套有 a[i] 题（n <= 10^5，必须 O(n log n) 用 sort！）",
+        "T": "输出最多能连续坚持的天数",
+        "A": "sort(a, a + n) 升序排列；day = 1；遍历 i=0..n-1，若 a[i] >= day 则 day++；输出 day - 1",
+        "R": "测 4 / 3 1 4 1 → 排序 1 1 3 4 → 第1天用1，第2天跳过1用3，第3天用4 → 共 3 天！"
+      },
+      "samples": [
+        { "input": "4\n3 1 4 1", "output": "3" }
+      ],
+      "hints": [
+        "提示 1：因为 n 最高 10^5，冒泡/插入会超时，直接调用 `<algorithm>` 里的 `sort(a, a + n);`！",
+        "提示 2：从小到大挑能满足第 day 天的最小题库，把大题库留给后面更难的天数，绝对最优！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 / 3 1 4 1 → 3",
+        "使用了 std::sort 处理 n <= 10^5 数据规模"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B3959 做题 & B3928 田忌赛马",
+        "url": "https://www.luogu.com.cn/problem/B3959"
+      },
+      "referenceCode": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nconst int MAXN = 100005;\nint a[MAXN];\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> a[i];\n    sort(a, a + n);\n    int day = 1;\n    for (int i = 0; i < n; i++) {\n        if (a[i] >= day) day++;\n    }\n    cout << day - 1 << endl;\n    return 0;\n}"
+    }
+  ]
+}

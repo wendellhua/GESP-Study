@@ -1,0 +1,566 @@
+{
+  "level": 7,
+  "title": "GESP 七级扩展题库",
+  "description": "用于均衡组卷和薄弱点组卷，题干不与固定卷重复。",
+  "singleChoice": [
+    {
+      "id": "l7-bk-sc01",
+      "score": 2,
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "stem": "log2(8) 等于？",
+      "options": [
+        "A. 2",
+        "B. 3",
+        "C. 4",
+        "D. 8"
+      ],
+      "answer": "B",
+      "explanation": "2^3=8。"
+    },
+    {
+      "id": "l7-bk-sc02",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "1×1 空棋盘路线数是？",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 4"
+      ],
+      "answer": "B",
+      "explanation": "起点即终点。"
+    },
+    {
+      "id": "l7-bk-sc03",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "全相等序列的严格 LIS 是？",
+      "options": [
+        "A. 1",
+        "B. 序列长度",
+        "C. 0",
+        "D. 2"
+      ],
+      "answer": "A",
+      "explanation": "严格上升不能连接相等项。"
+    },
+    {
+      "id": "l7-bk-sc04",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-INTERVAL"
+      ],
+      "stem": "两堆石子 4 和 6 的合并代价是？",
+      "options": [
+        "A. 4",
+        "B. 6",
+        "C. 24",
+        "D. 10"
+      ],
+      "answer": "D",
+      "explanation": "代价是两堆之和。"
+    },
+    {
+      "id": "l7-bk-sc05",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "有向边 u→v 会增加谁的出度？",
+      "options": [
+        "A. u",
+        "B. v",
+        "C. 所有点",
+        "D. 无人"
+      ],
+      "answer": "A",
+      "explanation": "出度属于起点。"
+    },
+    {
+      "id": "l7-bk-sc06",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "dist 初始 -1 同时表示？",
+      "options": [
+        "A. 距离为零",
+        "B. 未访问或不可达",
+        "C. 有环",
+        "D. 权值为负"
+      ],
+      "answer": "B",
+      "explanation": "到达后会被改写。"
+    },
+    {
+      "id": "l7-bk-sc07",
+      "score": 2,
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "全是 0 的网格岛屿数是？",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. n",
+        "D. n×m"
+      ],
+      "answer": "A",
+      "explanation": "没有陆地。"
+    },
+    {
+      "id": "l7-bk-sc08",
+      "score": 2,
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "火源格初始距离是？",
+      "options": [
+        "A. 1",
+        "B. 无穷",
+        "C. 0",
+        "D. -2"
+      ],
+      "answer": "C",
+      "explanation": "火源已经燃烧。"
+    },
+    {
+      "id": "l7-bk-sc09",
+      "score": 2,
+      "kpIds": [
+        "L7-K05-HASH-BASIC"
+      ],
+      "stem": "开放定址与拉链法都在解决？",
+      "options": [
+        "A. 冲突",
+        "B. 排序",
+        "C. 负环",
+        "D. 浮点误差"
+      ],
+      "answer": "A",
+      "explanation": "两者都是冲突策略。"
+    },
+    {
+      "id": "l7-bk-sc10",
+      "score": 2,
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "查询从未出现的单词应输出？",
+      "options": [
+        "A. -1",
+        "B. 1",
+        "C. 0",
+        "D. 单词长度"
+      ],
+      "answer": "C",
+      "explanation": "默认次数为 0。"
+    },
+    {
+      "id": "l7-bk-sc11",
+      "score": 2,
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "ab 与 a 是异位词吗？",
+      "options": [
+        "A. 是",
+        "B. 不是",
+        "C. 只有大写时是",
+        "D. 无法判断"
+      ],
+      "answer": "B",
+      "explanation": "长度不同。"
+    },
+    {
+      "id": "l7-bk-sc12",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "1 连 3、2 连 3，共同好友数是？",
+      "options": [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 3"
+      ],
+      "answer": "B",
+      "explanation": "共同好友是 3。"
+    },
+    {
+      "id": "l7-bk-sc13",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "AA 与 AAA 的 LCS 长度是？",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 0"
+      ],
+      "answer": "B",
+      "explanation": "只能按较短串保留两个 A。"
+    },
+    {
+      "id": "l7-bk-sc14",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "邻接矩阵查直接边的时间是？",
+      "options": [
+        "A. O(n)",
+        "B. O(1)",
+        "C. O(n^2)",
+        "D. O(log n)"
+      ],
+      "answer": "B",
+      "explanation": "直接看对应格子。"
+    },
+    {
+      "id": "l7-bk-sc15",
+      "score": 2,
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "stem": "比较浮点相等应使用？",
+      "options": [
+        "A. 双等号",
+        "B. 误差范围",
+        "C. 字符串长度",
+        "D. 哈希桶"
+      ],
+      "answer": "B",
+      "explanation": "浮点有舍入误差。"
+    },
+    {
+      "id": "l7-bk-sc16",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "滚动数组适用于？",
+      "options": [
+        "A. 只依赖上一行的 DP",
+        "B. 任意递归",
+        "C. 图的负环",
+        "D. 浮点三角函数"
+      ],
+      "answer": "A",
+      "explanation": "旧行可以覆盖。"
+    },
+    {
+      "id": "l7-bk-sc17",
+      "score": 2,
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "染色的作用是？",
+      "options": [
+        "A. 让同一连通块不再重复计数",
+        "B. 增加路线",
+        "C. 排序",
+        "D. 取模"
+      ],
+      "answer": "A",
+      "explanation": "标记已处理。"
+    },
+    {
+      "id": "l7-bk-sc18",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "BFS 使用的容器是？",
+      "options": [
+        "A. 栈",
+        "B. 队列",
+        "C. 集合排序",
+        "D. 矩阵对角线"
+      ],
+      "answer": "B",
+      "explanation": "先进先出保证按层。"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "l7-bk-tf01",
+      "score": 2,
+      "kpIds": [
+        "L7-K01-MATH-LIB"
+      ],
+      "stem": "exp 与 log 描述增长和还原增长的互逆关系。",
+      "answer": true,
+      "explanation": "这是 M08 的核心。"
+    },
+    {
+      "id": "l7-bk-tf02",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-2D"
+      ],
+      "stem": "障碍格可以向后传递路线。",
+      "answer": false,
+      "explanation": "障碍路线数为 0。"
+    },
+    {
+      "id": "l7-bk-tf03",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "LIS 的 dp[i] 至少为 1。",
+      "answer": true,
+      "explanation": "单个元素本身是序列。"
+    },
+    {
+      "id": "l7-bk-tf04",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-INTERVAL"
+      ],
+      "stem": "最小代价 DP 可以把未知值设为 0。",
+      "answer": false,
+      "explanation": "0 会被当成更优。"
+    },
+    {
+      "id": "l7-bk-tf05",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "孤立点度数为 0。",
+      "answer": true,
+      "explanation": "没有边相连。"
+    },
+    {
+      "id": "l7-bk-tf06",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-TRAV"
+      ],
+      "stem": "出队后才标记访问可能重复入队。",
+      "answer": true,
+      "explanation": "应提前标记。"
+    },
+    {
+      "id": "l7-bk-tf07",
+      "score": 2,
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "八连通需要题目明确说明。",
+      "answer": true,
+      "explanation": "默认四方向不含对角线。"
+    },
+    {
+      "id": "l7-bk-tf08",
+      "score": 2,
+      "kpIds": [
+        "L7-K05-HASH-BASIC"
+      ],
+      "stem": "拉链法允许一个桶保存多个键。",
+      "answer": true,
+      "explanation": "这是冲突处理。"
+    },
+    {
+      "id": "l7-bk-tf09",
+      "score": 2,
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "stem": "unordered_set 适合快速判断元素是否存在。",
+      "answer": true,
+      "explanation": "平均 O(1) 查询。"
+    },
+    {
+      "id": "l7-bk-tf10",
+      "score": 2,
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "stem": "LCS 可以改变其中一串的字符顺序。",
+      "answer": false,
+      "explanation": "必须保持原顺序。"
+    },
+    {
+      "id": "l7-bk-tf11",
+      "score": 2,
+      "kpIds": [
+        "L7-K03-GRAPH-BASIC"
+      ],
+      "stem": "邻接表遍历某个点时只访问真实邻居。",
+      "answer": true,
+      "explanation": "不会扫描所有顶点。"
+    },
+    {
+      "id": "l7-bk-tf12",
+      "score": 2,
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "stem": "多源 BFS 的源点可以分属不同位置。",
+      "answer": true,
+      "explanation": "它们同时入队。"
+    }
+  ],
+  "coding": [
+    {
+      "id": "l7-bk-code01",
+      "score": 25,
+      "kpIds": [
+        "L7-K05-HASH-APP"
+      ],
+      "title": "单词次数",
+      "description": "输出查询单词次数。",
+      "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "读入规模与数据",
+        "T": "输出题目要求",
+        "A": "使用对应模型",
+        "R": "核对样例和边界"
+      },
+      "samples": [
+        {
+          "input": "3\napple banana apple\napple",
+          "output": "2"
+        }
+      ],
+      "hints": [
+        "提示：先用手算样例，再对照代码。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "边界已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "未完成"
+        },
+        {
+          "points": 10,
+          "label": "部分逻辑正确"
+        },
+        {
+          "points": 20,
+          "label": "模型正确但边界不足"
+        },
+        {
+          "points": 25,
+          "label": "完全正确"
+        }
+      ],
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    unordered_map<string, int> count;\n    for (int i = 0; i < n; i++) {\n        string word;\n        cin >> word;\n        count[word]++;\n    }\n    string query;\n    cin >> query;\n    cout << count[query] << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l7-bk-code02",
+      "score": 25,
+      "kpIds": [
+        "L7-K02-DP-LIS-LCS"
+      ],
+      "title": "LIS 长度",
+      "description": "输出严格 LIS 长度。",
+      "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "读入规模与数据",
+        "T": "输出题目要求",
+        "A": "使用对应模型",
+        "R": "核对样例和边界"
+      },
+      "samples": [
+        {
+          "input": "7\n1 7 3 5 9 4 8",
+          "output": "4"
+        }
+      ],
+      "hints": [
+        "提示：先用手算样例，再对照代码。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "边界已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "未完成"
+        },
+        {
+          "points": 10,
+          "label": "部分逻辑正确"
+        },
+        {
+          "points": 20,
+          "label": "模型正确但边界不足"
+        },
+        {
+          "points": 25,
+          "label": "完全正确"
+        }
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int a[1005] = {}, dp[1005] = {};\n    int ans = 0;\n    for (int i = 1; i <= n; i++) {\n        cin >> a[i];\n        dp[i] = 1;\n        for (int j = 1; j < i; j++) if (a[j] < a[i]) dp[i] = max(dp[i], dp[j] + 1);\n        ans = max(ans, dp[i]);\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    },
+    {
+      "id": "l7-bk-code03",
+      "score": 25,
+      "kpIds": [
+        "L7-K04-FLOOD-FILL"
+      ],
+      "title": "最近火焰最大时间",
+      "description": "输出多源蔓延最大距离。",
+      "constraintsHint": "先写状态或数据结构含义，再按样例和边界实现。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "读入规模与数据",
+        "T": "输出题目要求",
+        "A": "使用对应模型",
+        "R": "核对样例和边界"
+      },
+      "samples": [
+        {
+          "input": "3 4\nF..#\n....\n...F",
+          "output": "3"
+        }
+      ],
+      "hints": [
+        "提示：先用手算样例，再对照代码。"
+      ],
+      "selfCheckChecklist": [
+        "样例正确",
+        "边界已测试"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "未完成"
+        },
+        {
+          "points": 10,
+          "label": "部分逻辑正确"
+        },
+        {
+          "points": 20,
+          "label": "模型正确但边界不足"
+        },
+        {
+          "points": 25,
+          "label": "完全正确"
+        }
+      ],
+      "referenceCode": "#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0, m = 0;\n    cin >> n >> m;\n    string g[105];\n    int dist[105][105];\n    queue<pair<int, int> > q;\n    for (int i = 0; i < n; i++) {\n        cin >> g[i];\n        for (int j = 0; j < m; j++) {\n            dist[i][j] = -1;\n            if (g[i][j] == 'F') {\n                dist[i][j] = 0;\n                q.push(make_pair(i, j));\n            }\n        }\n    }\n    int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};\n    while (!q.empty()) {\n        pair<int, int> cur = q.front();\n        q.pop();\n        for (int d = 0; d < 4; d++) {\n            int r = cur.first + dr[d], c = cur.second + dc[d];\n            if (r < 0 || r >= n || c < 0 || c >= m || g[r][c] == '#' || dist[r][c] != -1) continue;\n            dist[r][c] = dist[cur.first][cur.second] + 1;\n            q.push(make_pair(r, c));\n        }\n    }\n    int answer = 0;\n    for (int i = 0; i < n; i++) for (int j = 0; j < m; j++) if (g[i][j] != '#') answer = max(answer, dist[i][j]);\n    cout << answer << endl;\n    return 0;\n}"
+    }
+  ]
+}

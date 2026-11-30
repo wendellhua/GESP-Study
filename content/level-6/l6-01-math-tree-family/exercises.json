@@ -1,0 +1,59 @@
+{
+  "lessonId": "l6-01-math-tree-family",
+  "objectiveQuestions": [
+    {
+      "id": "l6-01-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "一棵非空二叉树中，已知度为 2 的节点有 `15` 个，度为 1 的节点有 `8` 个，那么这棵二叉树共有多少个**叶子节点**（度为 0）？",
+      "options": ["A. 14", "B. 15", "C. 16", "D. 23"],
+      "answer": "C",
+      "explanation": "直接套用神公式 n0 = n2 + 1 = 15 + 1 = 16（与度为 1 的节点数 n1 无关！）。"
+    },
+    {
+      "id": "l6-01-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "在一棵根节点编号为 `1` 的完全二叉树中，编号为 `13` 的节点的**父节点编号**和**右孩子编号**分别是？",
+      "options": ["A. 6 和 26", "B. 6 和 27", "C. 7 和 27", "D. 6 和 25"],
+      "answer": "B",
+      "explanation": "父节点 = 13 / 2 = 6；左孩子 = 2 * 13 = 26；右孩子 = 2 * 13 + 1 = 27。"
+    },
+    {
+      "id": "l6-01-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "stem": "一棵包含 `50` 个节点的树（连通无环），它所包含的边数一定是 `49` 条。",
+      "answer": true,
+      "explanation": "正确！任意 n 个节点的树恰好有 n - 1 条边。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-01-code-1",
+      "tier": "required",
+      "title": "完全二叉树两节点之间的最短步数",
+      "kpIds": ["L6-K01-TREE-BASIC"],
+      "description": "在一棵无限大的完全二叉树中（根编号为 `1`，父节点为 `i / 2`），输入两个节点编号 $u$ 和 $v$（$1 \\le u, v \\le 10^{18}$）。\n请你计算从节点 $u$ 沿着树枝走到节点 $v$ 最少需要经过多少条边？",
+      "constraintsHint": "和刚才找 LCA 一模一样！只要 u != v，让较大的那个除以 2 往上走一步并让 steps++，相遇时 steps 正是两点间唯一最短距离！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long u = 0, v = 0;\n    cin >> u >> v;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "无限完全二叉树中的两个极大节点编号 u, v (<= 10^18)",
+        "T": "输出 u 到 v 之间的边数距离",
+        "A": "steps = 0; while (u != v) { if (u > v) u /= 2; else v /= 2; steps++; }",
+        "R": "测 4 5（4→2, 5→2 → 共 2 步）；测 7 7 → 0 步"
+      },
+      "samples": [
+        { "input": "4 5", "output": "2" },
+        { "input": "8 3", "output": "4" }
+      ],
+      "hints": [
+        "提示 1：每次循环大的数往父节点跳 1 条边，最多跳 120 步就能走完 10^18！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 4 5 → 2、8 3 → 4 和相同节点 7 7 → 0"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long u = 0, v = 0;\n    cin >> u >> v;\n    int steps = 0;\n    while (u != v) {\n        if (u > v) u /= 2;\n        else v /= 2;\n        steps++;\n    }\n    cout << steps << endl;\n    return 0;\n}"
+    }
+  ]
+}

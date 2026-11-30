@@ -1,0 +1,64 @@
+{
+  "lessonId": "l6-14-oop-class-basics",
+  "objectiveQuestions": [
+    {
+      "id": "l6-14-q1",
+      "type": "singleChoice",
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "在 C++ 中，如果在 `class` 内部没有显式书写访问修饰符（`public / protected / private`），则成员默认的访问权限是？",
+      "options": ["A. public", "B. protected", "C. private", "D. static"],
+      "answer": "C",
+      "explanation": "C++ 中 class 默认访问权限为 private，而 struct 默认访问权限为 public，这是二者最主要的语法区别。"
+    },
+    {
+      "id": "l6-14-q2",
+      "type": "singleChoice",
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "关于 C++ 类的构造函数与析构函数，下列叙述完全**正确**的是？",
+      "options": [
+        "A. 构造函数的返回值类型必须写成 `void`",
+        "B. 析构函数可以通过不同参数列表进行重载",
+        "C. 构造函数可以有多个（支持重载），但一个类只能有一个无参的析构函数",
+        "D. 在同一作用域内先构造的对象也会最先被析构"
+      ],
+      "answer": "C",
+      "explanation": "A错（构造/析构均不能写返回值类型）；B错（析构不能带参也不能重载）；D错（同一局部作用域按栈序先构造、后析构）；C正确！"
+    },
+    {
+      "id": "l6-14-q3",
+      "type": "trueFalse",
+      "kpIds": ["L6-K05-OOP"],
+      "stem": "在 C++ 函数体内部依次定义局部对象 `A x; A y;`，当函数结束返回时，系统会先调用 `y` 的析构函数，再调用 `x` 的析构函数。",
+      "answer": true,
+      "explanation": "正确！局部对象存放在函数栈帧中，遵循 LIFO（先构造的后析构）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l6-14-code-1",
+      "tier": "required",
+      "title": "OOP 封装实战：星际银行账户类（防透支）",
+      "kpIds": ["L6-K05-OOP"],
+      "description": "请你设计一个 C++ 类 `BankAccount`，把余额 `balance` 设为 `private` 私有成员，并提供：\n1. 构造函数 `BankAccount(long long init)` 初始化余额；\n2. 存款方法 `void deposit(long long x)`（若 `x > 0` 则余额增加 `x`）；\n3. 取款方法 `void withdraw(long long x)`（若 `x > 0 && x <= balance` 则扣除 `x`，否则忽略这次非法透支操作！）；\n4. 查询方法 `long long getBalance() const` 返回当前余额。\n输入初始余额 `init` 和 $q$ 条操作（`D x` 存款、`W x` 取款），最终输出账户剩余余额。",
+      "constraintsHint": "标准 class 封装练习！记得类定义最后的大括号后面一定要加分号 `};`！",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nclass BankAccount {\nprivate:\n    long long balance;\npublic:\n    BankAccount(long long init) : balance(init) {}\n    // 补全 deposit, withdraw, getBalance\n};\n\nint main() {\n    long long init = 0;\n    int q = 0;\n    cin >> init >> q;\n    BankAccount acc(init);\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "初始余额 init 与 q 条 D/W 存取款指令",
+        "T": "用封装的 BankAccount 类模拟合法存取款并输出最终余额",
+        "A": "deposit 累加正数，withdraw 校验 x<=balance 后扣减，最后输出 acc.getBalance()",
+        "R": "测 100 3 / D 50 / W 200 / W 80 → 100+50=150，200 透支拒绝，150-80=70！"
+      },
+      "samples": [
+        { "input": "100 3\nD 50\nW 200\nW 80", "output": "70" }
+      ],
+      "hints": [
+        "提示 1：千万注意 `withdraw` 里必须判断 `if (x > 0 && x <= balance)`，不能让余额变负数！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 100 3 / D 50 / W 200 / W 80 → 70",
+        "balance 已正确声明在 private 区内，类末尾有分号 };"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nclass BankAccount {\nprivate:\n    long long balance;\npublic:\n    BankAccount(long long init) : balance(init) {}\n    void deposit(long long x) {\n        if (x > 0) balance += x;\n    }\n    void withdraw(long long x) {\n        if (x > 0 && x <= balance) balance -= x;\n    }\n    long long getBalance() const {\n        return balance;\n    }\n};\n\nint main() {\n    long long init = 0;\n    int q = 0;\n    cin >> init >> q;\n    BankAccount acc(init);\n    for (int i = 0; i < q; i++) {\n        char op = 0;\n        long long x = 0;\n        cin >> op >> x;\n        if (op == 'D') acc.deposit(x);\n        else if (op == 'W') acc.withdraw(x);\n    }\n    cout << acc.getBalance() << endl;\n    return 0;\n}"
+    }
+  ]
+}

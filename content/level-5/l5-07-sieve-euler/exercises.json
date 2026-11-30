@@ -1,0 +1,69 @@
+{
+  "lessonId": "l5-07-sieve-euler",
+  "objectiveQuestions": [
+    {
+      "id": "l5-07-q1",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-SIEVE", "L5-K02-COMPLEXITY"],
+      "stem": "欧拉线性筛法筛出 `1 ~ n` 之间所有素数的时间复杂度是？",
+      "options": ["A. O(n)", "B. O(n log n)", "C. O(n sqrt(n))", "D. O(n^2)"],
+      "answer": "A",
+      "explanation": "欧拉筛保证每个合数只被它的最小质因数标记恰好 1 次，严格达到 O(n) 线性时间复杂度。"
+    },
+    {
+      "id": "l5-07-q2",
+      "type": "singleChoice",
+      "kpIds": ["L5-K01-SIEVE"],
+      "stem": "在欧拉线性筛执行过程中，合数 `18`（$= 2 \\times 3 \\times 3$）是在哪一对 `(i, primes[j])` 时被精准标记为合数的？",
+      "options": [
+        "A. i = 6, primes[j] = 3",
+        "B. i = 9, primes[j] = 2",
+        "C. i = 2, primes[j] = 9",
+        "D. 会被 A 和 B 各标记一次"
+      ],
+      "answer": "B",
+      "explanation": "18 的最小质因数是 2！当 i = 6, p = 2 时因 6 % 2 == 0 立刻 break 不会去标 6×3=18；直到 i = 9, p = 2 时由最小质因数 2 唯一标记 9×2=18！"
+    },
+    {
+      "id": "l5-07-q3",
+      "type": "trueFalse",
+      "kpIds": ["L5-K01-SIEVE"],
+      "stem": "在欧拉线性筛的内层循环中，必须先执行 `isComp[i * primes[j]] = true;`，再判断 `if (i % primes[j] == 0) break;`。",
+      "answer": true,
+      "explanation": "正确！如果把 break 写在标记前面，就会漏掉像 2×2=4、3×3=9 这样的素数平方合数！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l5-07-code-1",
+      "tier": "required",
+      "title": "真题演练：统计 B-smooth 数（B3969）",
+      "kpIds": ["L5-K01-SIEVE", "L5-K01-FACTOR"],
+      "description": "挑战 2024 年 3 月 CCF GESP 五级真题《B-smooth 数》！\n如果一个正整数的所有质因数都**不超过 $B$**，就称它是一个 **B-smooth 数**（特别约定：`1` 没有质因数，也是 B-smooth 数！）。\n输入两个正整数 $n$ 和 $B$（$1 \\le n, B \\le 10^6$），请你利用筛法统计 `1 ~ n` 中一共有多少个 B-smooth 数！",
+      "constraintsHint": "开数组 `int maxP[1000005]` 记录每个数的最大质因数！用筛法：每遇到素数 i（maxP[i] == 0），把它的所有倍数 j = i, 2i, 3i... 都更新 `maxP[j] = i;`！最后扫一遍 1..n，统计 `maxP[x] <= B` 的个数即可！（1 的 maxP[1]=0 <= B 自动计入！）",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1000005;\nint maxP[MAXN];\n\nint main() {\n    int n = 0, B = 0;\n    cin >> n >> B;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "上限 n 与阈值 B（均 <= 10^6），求 1..n 中最大质因数 <= B 的个数",
+        "T": "输出 B-smooth 数的总个数",
+        "A": "对 i=2..n：若 maxP[i]==0（是素数），循环 j=i; j<=n; j+=i 令 maxP[j] = i；最后统计 1..n 中 maxP[x] <= B 的个数",
+        "R": "测 n=10, B=3（1, 2, 3, 4, 6, 8, 9 → 共 7 个！5, 7, 10 含质因数 5 或 7 超出 3）"
+      },
+      "samples": [
+        { "input": "10 3", "output": "7" }
+      ],
+      "hints": [
+        "提示 1：因为 i 是从小到大扫描的，最后一次覆盖 `maxP[j]` 的素数 `i` 一定是 `j` 的**最大质因数**！简洁到爆炸！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 10 3 → 7（确认 1 被正确算作 B-smooth 数！）",
+        "确认百万数据瞬间跑完"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题直达：洛谷 B3969 [GESP202403 五级] B-smooth 数",
+        "url": "https://www.luogu.com.cn/problem/B3969"
+      },
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nconst int MAXN = 1000005;\nint maxP[MAXN];\n\nint main() {\n    int n = 0, B = 0;\n    cin >> n >> B;\n    for (int i = 2; i <= n; i++) {\n        if (maxP[i] == 0) {\n            for (int j = i; j <= n; j += i) maxP[j] = i;\n        }\n    }\n    int ans = 0;\n    for (int i = 1; i <= n; i++) {\n        if (maxP[i] <= B) ans++;\n    }\n    cout << ans << endl;\n    return 0;\n}"
+    }
+  ]
+}

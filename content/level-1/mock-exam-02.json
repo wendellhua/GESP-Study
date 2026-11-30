@@ -1,0 +1,324 @@
+{
+  "examId": "l1-mock-02",
+  "level": 1,
+  "title": "GESP C++ 一级全真模拟卷（第二套 · 考前冲刺卷）",
+  "subtitle": "与第一套零重复！重点覆盖 switch 穿透、scanf/printf、while 拆数与边界溢出的考前验收卷",
+  "durationMinutes": 120,
+  "passingScore": 60,
+  "skipLevelScore": 90,
+  "sections": {
+    "singleChoice": [
+      {
+        "id": "l1-m2-sc01",
+        "score": 2,
+        "kpIds": ["L1-K01-HW"],
+        "stem": "小明正在电脑上写 C++ 代码，还没来得及按 `Ctrl + S` 保存，家里突然停电了，重启后刚写的代码消失了。停电前这些未保存的代码主要存放在？",
+        "options": ["A. 硬盘", "B. 内存（RAM）", "C. U 盘", "D. 鼠标"],
+        "answer": "B",
+        "explanation": "正在编辑但尚未保存的数据存放在内存（RAM）中，内存断电后数据会丢失；硬盘和 U 盘属于外存，保存后断电不会丢失。"
+      },
+      {
+        "id": "l1-m2-sc02",
+        "score": 2,
+        "kpIds": ["L1-K01-HIST", "L1-K01-OS"],
+        "stem": "提出“存储程序”思想并奠定现代计算机五大基本部件体系结构的科学家是？",
+        "options": ["A. 冯·诺依曼", "B. 牛顿", "C. 爱迪生", "D. 祖冲之"],
+        "answer": "A",
+        "explanation": "美籍匈牙利数学家冯·诺依曼提出了存储程序原理和现代计算机五大部件（运算器、控制器、存储器、输入设备、输出设备）结构。"
+      },
+      {
+        "id": "l1-m2-sc03",
+        "score": 2,
+        "kpIds": ["L1-K02-IDE"],
+        "stem": "在小熊猫 C++ 或 Dev-C++ 中，当你发现程序逻辑不对但没有编译报错时，想一行一行慢慢观察变量的值如何变化，最合适使用的功能是？",
+        "options": ["A. 重命名文件", "B. 设置断点并单步调试（Debug）", "C. 调整电脑屏幕亮度", "D. 删掉所有注释"],
+        "answer": "B",
+        "explanation": "设置断点并进行单步调试（Debug）是集成开发环境的核心功能，可以逐行追踪变量变化，精准定位逻辑错误。"
+      },
+      {
+        "id": "l1-m2-sc04",
+        "score": 2,
+        "kpIds": ["L1-K04-IO-C", "L1-K04-IO-CPP"],
+        "stem": "运行下面这段代码时，如果在键盘输入 `10 20` 并按回车，屏幕上会输出什么？\n```cpp\nint a = 0, b = 0;\nscanf(\"%d %d\", &a, &b);\nprintf(\"%d-%d=%d\", b, a, b - a);\n```",
+        "options": ["A. 10-20=-10", "B. 20-10=10", "C. b-a=10", "D. 编译报错"],
+        "answer": "B",
+        "explanation": "a 读入 10，b 读入 20；printf 中依次填入 b(20)、a(10)、b-a(10)，输出 20-10=10。"
+      },
+      {
+        "id": "l1-m2-sc05",
+        "score": 2,
+        "kpIds": ["L1-K03-BRANCH", "L1-K04-IF"],
+        "stem": "执行以下代码后，屏幕上会输出什么？\n```cpp\nint score = 85;\nif (score >= 90) cout << \"A\";\nelse if (score >= 80) cout << \"B\";\nelse if (score >= 60) cout << \"C\";\nelse cout << \"D\";\n```",
+        "options": ["A. A", "B. B", "C. BC", "D. BCD"],
+        "answer": "B",
+        "explanation": "if - else if - else 是互斥的多分支结构，score = 85 命中 score >= 80 输出 B 后，就会跳过后面的所有 else if / else。"
+      },
+      {
+        "id": "l1-m2-sc06",
+        "score": 2,
+        "kpIds": ["L1-K03-LOOP", "L1-K04-WHILE"],
+        "stem": "执行以下代码后，屏幕上输出的 `s` 是？\n```cpp\nint n = 456, s = 0;\nwhile (n > 0) {\n    s += n % 10;\n    n /= 10;\n}\ncout << s;\n```",
+        "options": ["A. 3", "B. 15", "C. 456", "D. 654"],
+        "answer": "B",
+        "explanation": "while 循环依次剥出个位 6、十位 5、百位 4 并累加到 s，6 + 5 + 4 = 15。"
+      },
+      {
+        "id": "l1-m2-sc07",
+        "score": 2,
+        "kpIds": ["L1-K04-CTRL", "L1-K04-FOR"],
+        "stem": "执行以下代码后，`cnt` 的输出值是？\n```cpp\nint cnt = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) continue;\n    if (i > 7) break;\n    cnt++;\n}\ncout << cnt;\n```",
+        "options": ["A. 3", "B. 4", "C. 5", "D. 7"],
+        "answer": "B",
+        "explanation": "偶数全部被 continue 跳过；奇数中 1、3、5、7 使 cnt 加 1（共 4 次）；当 i=9 时满足 i > 7 触发 break 退出循环。输出 4。"
+      },
+      {
+        "id": "l1-m2-sc08",
+        "score": 2,
+        "kpIds": ["L1-K05-IDENT"],
+        "stem": "下列选项中，可以合法作为 C++ 变量名的是？",
+        "options": ["A. double", "B. score-1", "C. _level1", "D. 1_level"],
+        "answer": "C",
+        "explanation": "double 是关键字，score-1 含非法减号，1_level 以数字开头；只有 _level1 符合标识符三铁律。"
+      },
+      {
+        "id": "l1-m2-sc09",
+        "score": 2,
+        "kpIds": ["L1-K05-VAR", "L1-K04-ASSIGN"],
+        "stem": "执行以下代码后，`x` 和 `y` 输出分别是？\n```cpp\nint x = 3, y = 9;\nint t = x;\nx = y;\ny = t;\ncout << x << \" \" << y;\n```",
+        "options": ["A. 3 9", "B. 9 9", "C. 3 3", "D. 9 3"],
+        "answer": "D",
+        "explanation": "借助临时变量 t 完成了经典的变量交换，最终 x = 9, y = 3。"
+      },
+      {
+        "id": "l1-m2-sc10",
+        "score": 2,
+        "kpIds": ["L1-K06-ARITH"],
+        "stem": "已知四位数 `int n = 2026;`，想直接取出它的**十位数字 `2`**，下列哪个表达式正确？",
+        "options": ["A. n % 10", "B. n / 10 % 10", "C. n / 100 % 10", "D. n % 100"],
+        "answer": "B",
+        "explanation": "2026 / 10 = 202，再对 10 取余 202 % 10 = 2，正好拿到十位数字。"
+      },
+      {
+        "id": "l1-m2-sc11",
+        "score": 2,
+        "kpIds": ["L1-K06-INC"],
+        "stem": "执行 `int a = 5; a += 3 * 2;` 后，`a` 的值是？",
+        "options": ["A. 11", "B. 16", "C. 10", "D. 13"],
+        "answer": "A",
+        "explanation": "先计算右边 3 * 2 = 6，再加到 a 上：5 + 6 = 11。"
+      },
+      {
+        "id": "l1-m2-sc12",
+        "score": 2,
+        "kpIds": ["L1-K06-REL", "L1-K06-LOGIC"],
+        "stem": "当 `int a = 4, b = 4;` 时，表达式 `!(a != b)` 的值是？",
+        "options": ["A. 0", "B. 1", "C. 4", "D. -4"],
+        "answer": "B",
+        "explanation": "a != b（4 != 4）为假（0），加上逻辑非 ! 取反后变为真（1）。"
+      },
+      {
+        "id": "l1-m2-sc13",
+        "score": 2,
+        "kpIds": ["L1-K06-TERNARY"],
+        "stem": "表达式 `(7 % 2 == 0) ? 10 : 20` 的结果加上 `(8 % 2 == 0) ? 5 : 1` 的结果等于？",
+        "options": ["A. 15", "B. 11", "C. 25", "D. 21"],
+        "answer": "C",
+        "explanation": "7 是奇数，前一个三目取 20；8 是偶数，后一个三目取 5；20 + 5 = 25。"
+      },
+      {
+        "id": "l1-m2-sc14",
+        "score": 2,
+        "kpIds": ["L1-K07-FLOAT"],
+        "stem": "为了把两个整数 `int a = 3, b = 4;` 相除的准确结果 `0.75` 存入 `double r`，下列写法正确的是？",
+        "options": [
+          "A. double r = a / b;",
+          "B. double r = a / b * 1.0;",
+          "C. double r = 1.0 * a / b;",
+          "D. double r = a % b;"
+        ],
+        "answer": "C",
+        "explanation": "先乘 1.0 将被除数升级为 double（3.0），再除以 4 才能得到精确的 0.75。"
+      },
+      {
+        "id": "l1-m2-sc15",
+        "score": 2,
+        "kpIds": ["L1-K07-CHAR", "L1-K07-INT"],
+        "stem": "下列变量定义中，**完全合法且不易溢出**（用于存放 1 到 100000 的所有整数之和）的是？",
+        "options": [
+          "A. char sum = 0;",
+          "B. int sum = 0;",
+          "C. long long sum = 0;",
+          "D. bool sum = 0;"
+        ],
+        "answer": "C",
+        "explanation": "1+2+...+100000 约等于 5×10^9，超过 int 上限（约 2.1×10^9），必须定义成 long long 并初始化为 0。"
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "l1-m2-tf01",
+        "score": 2,
+        "kpIds": ["L1-K01-HW"],
+        "stem": "麦克风、键盘和摄像头都属于计算机的输入设备。",
+        "answer": true,
+        "explanation": "正确！三者分别将声音、按键指令和图像信息输入到计算机内。"
+      },
+      {
+        "id": "l1-m2-tf02",
+        "score": 2,
+        "kpIds": ["L1-K01-OS"],
+        "stem": "Linux 是一种常见的操作系统，目前广泛应用于服务器和信息学竞赛评测环境。",
+        "answer": true,
+        "explanation": "正确！Linux（如 NOI Linux）是主流操作系统之一，也是 CSP/NOI 复赛的标准环境。"
+      },
+      {
+        "id": "l1-m2-tf03",
+        "score": 2,
+        "kpIds": ["L1-K02-IDE"],
+        "stem": "C++ 源代码文件保存为 `.cpp` 后，双击该文本文件就能直接当成可执行程序运行，不需要编译。",
+        "answer": false,
+        "explanation": "错误！.cpp 是文本源代码，必须经过编译器编译链接生成可执行文件（Windows 下为 .exe）才能运行。"
+      },
+      {
+        "id": "l1-m2-tf04",
+        "score": 2,
+        "kpIds": ["L1-K04-SWITCH"],
+        "stem": "在 `switch` 语句中，如果某个 `case` 末尾忘记写 `break;`，程序执行完当前 `case` 后会继续向下执行紧邻的下一个 `case`。",
+        "answer": true,
+        "explanation": "正确！这就是经典的 switch 穿透效应。"
+      },
+      {
+        "id": "l1-m2-tf05",
+        "score": 2,
+        "kpIds": ["L1-K04-FOR"],
+        "stem": "在 `for (int i = 1; i <= 5; i++)` 中，初始化语句 `int i = 1` 在每一轮循环开始时都会重新执行一次。",
+        "answer": false,
+        "explanation": "错误！初始化语句只在整个 for 循环最开始时执行 1 次。"
+      },
+      {
+        "id": "l1-m2-tf06",
+        "score": 2,
+        "kpIds": ["L1-K04-IO-C"],
+        "stem": "在 C++ 中，使用 `printf(\"%.2lf\", 3.146);` 输出时，会四舍五入显示为 `3.15`。",
+        "answer": true,
+        "explanation": "正确！printf 的 %.2lf 会按保留 2 位小数进行四舍五入格式化输出。"
+      },
+      {
+        "id": "l1-m2-tf07",
+        "score": 2,
+        "kpIds": ["L1-K05-COMMENT"],
+        "stem": "在 C++ 代码中，被 `/*` 和 `*/` 包裹的多行注释可以跨越多行，但注释里的代码不会被执行。",
+        "answer": true,
+        "explanation": "正确！多行注释内容会被编译器完全忽略。"
+      },
+      {
+        "id": "l1-m2-tf08",
+        "score": 2,
+        "kpIds": ["L1-K06-REL"],
+        "stem": "在 C++ 中，判断两个整数 `a` 和 `b` 是否相等应该写作 `a = b`。",
+        "answer": false,
+        "explanation": "错误！单个等号 = 是赋值，判断是否相等必须用双等号 ==。"
+      },
+      {
+        "id": "l1-m2-tf09",
+        "score": 2,
+        "kpIds": ["L1-K06-INC"],
+        "stem": "对于 `int a = 5; int b = a++;`，执行结束后 `a` 变为 `6`，而 `b` 等于 `5`。",
+        "answer": true,
+        "explanation": "正确！后置自增 a++ 先交出旧值 5 给 b，再将 a 自己加 1 变成 6。"
+      },
+      {
+        "id": "l1-m2-tf10",
+        "score": 2,
+        "kpIds": ["L1-K07-BOOL"],
+        "stem": "执行 `bool ok = 100; cout << ok;` 后，屏幕上会直接打印出数字 `100`。",
+        "answer": false,
+        "explanation": "错误！非零数值存入 bool 变量时会转为 true，用 cout 输出为 1 而不是 100。"
+      }
+    ],
+    "coding": [
+      {
+        "id": "l1-m2-code01",
+        "score": 25,
+        "kpIds": ["L1-K03-SEQ", "L1-K03-BRANCH", "L1-K04-IO-C", "L1-K04-IF", "L1-K07-FLOAT"],
+        "title": "T1：星际出租车里程计费",
+        "description": "机械萌芽岛的无人星际出租车按里程 $d$（正整数，单位：千米）收费：\n- **起步价**：如果 $d \\le 3$ 千米，统一收费 `12.00` 元；\n- **普通段**：如果 $4 \\le d \\le 10$ 千米，超出 3 千米的部分每千米加收 `2.50` 元；\n- **远途段**：如果 $d > 10$ 千米，前 10 千米按上述标准计费（即 `12 + 7 × 2.5 = 29.5` 元），超出 10 千米的部分每千米加收 `3.20` 元。\n\n输入一个正整数 $d$（$1 \\le d \\le 500$），请你用 `printf` 输出应付车费，**精确保留 2 位小数**。",
+        "constraintsHint": "切蛋糕法则检查临界点 d = 3 和 d = 10！车费含小数，务必用 double 存储并用 printf(\"%.2lf\\n\", fee) 输出！",
+        "templateCode": "#include <iostream>\n#include <cstdio>\nusing namespace std;\n\nint main() {\n    int d = 0;\n    cin >> d;\n    double fee = 0;\n    \n    return 0;\n}",
+        "starBreakdown": {
+          "S": "正整数里程 d（1 <= d <= 500），三段阶梯费率",
+          "T": "输出保留 2 位小数的总车费（%.2lf）",
+          "A": "d <= 3 → 12.0；d <= 10 → 12.0 + (d - 3) * 2.5；否则 → 29.5 + (d - 10) * 3.2",
+          "R": "手测 d=3 (12.00)、d=5 (17.00)、d=10 (29.50)、d=12 (35.90)"
+        },
+        "samples": [
+          { "input": "5", "output": "17.00" },
+          { "input": "12", "output": "35.90" }
+        ],
+        "hints": [
+          "提示 1：先算好第 2 段终点 d = 10 时的累计费用：12.0 + 7 * 2.5 = 29.5 元。",
+          "提示 2：当 d > 10 时，总费用就是 `29.5 + (d - 10) * 3.2`。",
+          "提示 3：最后使用 `printf(\"%.2lf\\n\", fee);` 输出，记得顶部写 `#include <cstdio>`！"
+        ],
+        "selfCheckChecklist": [
+          "已通过样例 5 → 17.00 和 12 → 35.90",
+          "已测临界值 3 → 12.00 和 10 → 29.50",
+          "确认输出始终精确保留 2 位小数（包含末尾的 0）"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或程序无法编译" },
+          { "points": 10, "label": "10 分：写出了多分支框架，但远途段费用算错或未保留 2 位小数" },
+          { "points": 20, "label": "20 分：大部分里程正确，但临界点 d=3 或 d=10 少写等号出错" },
+          { "points": 25, "label": "25 分：所有三段样例、临界点与 %.2lf 排版均完全通过！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B4062 [GESP202412 一级] 温度转换",
+          "url": "https://www.luogu.com.cn/problem/B4062"
+        },
+        "referenceCode": "#include <iostream>\n#include <cstdio>\nusing namespace std;\n\nint main() {\n    int d = 0;\n    cin >> d;\n    double fee = 0.0;\n    if (d <= 3) {\n        fee = 12.0;\n    } else if (d <= 10) {\n        fee = 12.0 + (d - 3) * 2.5;\n    } else {\n        fee = 29.5 + (d - 10) * 3.2;\n    }\n    printf(\"%.2lf\\n\", fee);\n    return 0;\n}"
+      },
+      {
+        "id": "l1-m2-code02",
+        "score": 25,
+        "kpIds": ["L1-K03-LOOP", "L1-K04-FOR", "L1-K04-WHILE", "L1-K06-ARITH", "L1-K07-INT"],
+        "title": "T2：星际密码本数位质检",
+        "description": "密码学家阿尔法准备了 $n$ 个正整数密码 $x_1, x_2, \\dots, x_n$（$1 \\le n \\le 10^4$，$1 \\le x_i \\le 10^9$）。\n如果一个密码的**各位数字之和恰好能被 7 整除**，它就被评为“超级稳定密码”。\n请你统计这 $n$ 个密码中，一共有多少个超级稳定密码，并输出它们的总个数。\n\n**输入格式**：第一行输入正整数 $n$；第二行输入 $n$ 个正整数（空格隔开）。\n**输出格式**：输出一个整数，表示超级稳定密码的个数。",
+        "constraintsHint": "经典组合：外层 for 循环读入 n 个数，内层 while (x > 0) 拆分当前数字的每一位求和！记得每读一个新数，数位和 dsum 要重新清零！",
+        "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int ans = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = 0;\n        cin >> x;\n        // 在这里用 while 拆出 x 的各位数字之和 dsum\n        \n    }\n    cout << ans << endl;\n    return 0;\n}",
+        "starBreakdown": {
+          "S": "n 个正整数（每个最高 10^9），判定条件为“各位数字之和是 7 的倍数”",
+          "T": "输出满足条件的密码总个数 ans",
+          "A": "for 循环读入每个 x；置 dsum = 0；while (x > 0) { dsum += x % 10; x /= 10; }；若 dsum % 7 == 0 则 ans++",
+          "R": "测样例 4 / 16 25 100 77（16→7, 25→7, 100→1, 77→14 → 共 3 个）；确认 dsum 在每次 for 循环里都重新清零！"
+        },
+        "samples": [
+          { "input": "4\n16 25 100 77", "output": "3" },
+          { "input": "2\n10 20", "output": "0" }
+        ],
+        "hints": [
+          "提示 1：dsum（当前数的各位和）必须定义在 for 循环里面并赋初值 0，这样处理下一个数时才不会混进上一个数的残余值！",
+          "提示 2：while 拆数位模板：`while (x > 0) { dsum += x % 10; x /= 10; }`。",
+          "提示 3：判断条件 `if (dsum % 7 == 0) ans++;`，循环结束后输出 ans。"
+        ],
+        "selfCheckChecklist": [
+          "已通过样例 1（输出 3）和样例 2（输出 0）",
+          "确认 dsum 在每轮 for 循环里都初始化为 0",
+          "已测试大数 700000000（各位和为 7，应计入答案）"
+        ],
+        "rubric": [
+          { "points": 0, "label": "0 分：未完成或程序无法编译" },
+          { "points": 10, "label": "10 分：会读入 n 个数，但只拆了固定三位数，无法处理任意位数" },
+          { "points": 20, "label": "20 分：会用 while 拆数位，但忘了在每轮循环把 dsum 清零" },
+          { "points": 25, "label": "25 分：所有样例、全 0 解与 10^9 大数均完美通过！" }
+        ],
+        "externalOj": {
+          "platform": "洛谷",
+          "label": "同类真题加练：洛谷 B4035 [GESP202409 一级] 美丽数字",
+          "url": "https://www.luogu.com.cn/problem/B4035"
+        },
+        "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    int ans = 0;\n    for (int i = 1; i <= n; i++) {\n        int x = 0;\n        cin >> x;\n        int dsum = 0;\n        while (x > 0) {\n            dsum += x % 10;\n            x /= 10;\n        }\n        if (dsum % 7 == 0) {\n            ans++;\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}"
+      }
+    ]
+  }
+}

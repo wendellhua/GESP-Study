@@ -1,0 +1,78 @@
+{
+  "lessonId": "l3-10-string-practice",
+  "objectiveQuestions": [
+    {
+      "id": "l3-10-q1",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "按照 GESP 三级《密码合规》规则（长度 6~12，仅含大小写字母、数字及 `!@#$`，前三类至少占 2 类，且必含 `!@#$` 至少 1 个），下列哪个密码是**合规**的？",
+      "options": [
+        "A. ab12!",
+        "B. abcdef!@",
+        "C. Ab1234&@",
+        "D. seHJ12!@"
+      ],
+      "answer": "D",
+      "explanation": "A 长度仅 5 位太短；B 只含小写字母（前三类仅占 1 类）；C 含非法字符 &；只有 D 完全满足全部 4 条规则。"
+    },
+    {
+      "id": "l3-10-q2",
+      "type": "singleChoice",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "判断长度为 `len` 的字符串 `s` 是否为回文串，循环 `for (int i = 0; i < len / 2; i++)` 中应该比较 `s[i]` 和哪一个字符是否不等？",
+      "options": ["A. s[len - i]", "B. s[len - 1 - i]", "C. s[i + 1]", "D. s[len / 2 + i]"],
+      "answer": "B",
+      "explanation": "下标从 0 到 len - 1，首尾对称配对下标为 i 与 len - 1 - i。"
+    },
+    {
+      "id": "l3-10-q3",
+      "type": "trueFalse",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "字符串 `\"abccba\"` 可以被切成长度均 $\\ge 2$ 的两个回文串 `\"abccba\"`？错，切成两段非空且长度均 $\\ge 2$ 的子串，例如 `\"aba\"` + `\"cc\"` 才是两段回文拼接。",
+      "answer": true,
+      "explanation": "正确！如 \"abacc\" 可在下标 3 处切成 \"aba\"（长度 3 回文）和 \"cc\"（长度 2 回文）。"
+    },
+    {
+      "id": "l3-10-q4",
+      "type": "fillBlank",
+      "kpIds": ["L3-K06-STR-FUNC"],
+      "stem": "若 `hasUp`、`hasLow`、`hasDig` 分别用 `1` 或 `0` 表示是否包含大写、小写、数字，那么“三者至少包含其中两种”最简洁的表达式是 `hasUp + hasLow + hasDig ____ 2`（填写 2 字符关系运算符）",
+      "answer": ">=",
+      "explanation": "至少包含两种即计数之和大于等于 2（>= 2）。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l3-10-code-1",
+      "tier": "required",
+      "title": "真题演练：判断回文拼接串",
+      "kpIds": ["L3-K06-STR-FUNC", "L3-K04-ENUM"],
+      "description": "挑战 2024 年 9 月 CCF GESP 三级真题《回文拼接》(B4039)！\n输入整数 $n$（$1 \\le n \\le 10$），接下来 $n$ 行每行一个仅含小写字母的字符串 $s$（长度不超过 100）。\n请你判断 $s$ 能否被一刀切成**左右两段长度都 $\\ge 2$** 的子串，且**两段子串各自都是回文串**？能则输出 `Yes`，不能则输出 `No`！",
+      "constraintsHint": "枚举切分长度 cut 从 2 到 len - 2：左段 left = s.substr(0, cut)，右段 right = s.substr(cut)，分别检查两段是否都是回文串即可！",
+      "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    while (n--) {\n        string s;\n        cin >> s;\n        \n    }\n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 个长度 <= 100 的小写字符串",
+        "T": "判断能否切成两段长度都 >= 2 的回文串（Yes / No）",
+        "A": "枚举切点 cut = 2 .. len - 2，截取 left = s.substr(0, cut) 与 right = s.substr(cut)，双指针验两段均为回文",
+        "R": "测 abacc（aba + cc → Yes）、abcd（No）、aa（长度 < 4 切不出两段 >=2 → No！）"
+      },
+      "samples": [
+        { "input": "3\nabacc\nabcd\naaaa", "output": "Yes\nNo\nYes" }
+      ],
+      "hints": [
+        "提示 1：因为两段长度都必须 >= 2，所以总长 `len < 4` 时一定无解（循环 `cut = 2; cut <= len - 2; cut++` 自动不执行，直接输出 No！）。",
+        "提示 2：`s.substr(0, cut)` 截左边 `cut` 个字符，`s.substr(cut)` 自动截从下标 `cut` 到末尾的全部字符！"
+      ],
+      "selfCheckChecklist": [
+        "已通过 abacc → Yes、abcd → No、aaaa → Yes",
+        "已测短串 aa → No（不会越界）"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题连刷：洛谷 B4039 回文拼接 & B3843 密码合规",
+        "url": "https://www.luogu.com.cn/problem/B4039"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    while (n--) {\n        string s;\n        cin >> s;\n        int len = (int)s.size();\n        bool ok = false;\n        for (int cut = 2; cut <= len - 2; cut++) {\n            string L = s.substr(0, cut);\n            string R = s.substr(cut);\n            bool okL = true, okR = true;\n            for (int i = 0; i < (int)L.size() / 2; i++) {\n                if (L[i] != L[L.size() - 1 - i]) { okL = false; break; }\n            }\n            for (int i = 0; i < (int)R.size() / 2; i++) {\n                if (R[i] != R[R.size() - 1 - i]) { okR = false; break; }\n            }\n            if (okL && okR) { ok = true; break; }\n        }\n        cout << (ok ? \"Yes\" : \"No\") << endl;\n    }\n    return 0;\n}"
+    }
+  ]
+}

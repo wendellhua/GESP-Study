@@ -1,0 +1,106 @@
+{
+  "lessonId": "l8-05-permutation-counting",
+  "objectiveQuestions": [
+    {
+      "id": "l8-05-q1",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K02-PERM"
+      ],
+      "stem": "4 的阶乘是？",
+      "options": [
+        "A. 12",
+        "B. 16",
+        "C. 24",
+        "D. 256"
+      ],
+      "answer": "C",
+      "explanation": "4×3×2×1=24。"
+    },
+    {
+      "id": "l8-05-q2",
+      "type": "singleChoice",
+      "kpIds": [
+        "L8-K02-PERM"
+      ],
+      "stem": "从 3 人中选 2 人且不计顺序，有几种？",
+      "options": [
+        "A. 3",
+        "B. 6",
+        "C. 9",
+        "D. 1"
+      ],
+      "answer": "A",
+      "explanation": "组合 C(3,2)=3。"
+    },
+    {
+      "id": "l8-05-q3",
+      "type": "trueFalse",
+      "kpIds": [
+        "L8-K02-PERM"
+      ],
+      "stem": "排列问题中交换两个元素的位置通常得到新方案。",
+      "answer": true,
+      "explanation": "排列关心顺序。"
+    }
+  ],
+  "codingProblems": [
+    {
+      "tier": "required",
+      "samples": [
+        {
+          "input": "4",
+          "output": "24"
+        }
+      ],
+      "hints": [
+        "提示：0 或空排列按题目不会出现。"
+      ],
+      "selfCheckChecklist": [
+        "样例输出 24",
+        "n=1 输出 1"
+      ],
+      "rubric": [
+        {
+          "points": 0,
+          "label": "无法编译或没有实现核心模型"
+        },
+        {
+          "points": 10,
+          "label": "输入输出完整，但边界或模型有误"
+        },
+        {
+          "points": 20,
+          "label": "核心算法正确，个别边界未处理"
+        },
+        {
+          "points": 25,
+          "label": "模型、样例、边界与复杂度全部正确"
+        }
+      ],
+      "id": "l8-05-code-1",
+      "title": "计算全排列数量",
+      "kpIds": [
+        "L8-K02-PERM"
+      ],
+      "description": "输入 n（1≤n≤12），输出 n!。",
+      "constraintsHint": "使用 long long 累乘。",
+      "templateCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n",
+        "T": "阶乘",
+        "A": "循环相乘",
+        "R": "4 输出 24"
+      },
+      "sample": {
+        "input": "4",
+        "output": "24"
+      },
+      "checks": [
+        "样例输出 24",
+        "n=1 输出 1"
+      ],
+      "referenceCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n = 0;\n    cin >> n;\n    long long answer = 1;\n    for (int i = 1; i <= n; i++) answer *= i;\n    cout << answer << endl;\n    return 0;\n}"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "lessonId": "l4-17-l4-review-pitfalls",
+  "objectiveQuestions": [
+    {
+      "id": "l4-17-q1",
+      "type": "singleChoice",
+      "kpIds": ["L4-K01-PTR", "L4-K03-STRUCT"],
+      "stem": "下列关于指针与结构体的说法中，**完全正确**的是？",
+      "options": [
+        "A. int *p, q; 定义了两个指向 int 的指针",
+        "B. 结构体定义结尾的右花括号后面可以不写分号",
+        "C. 结构体指针 p 访问成员 x 应写作 p->x 或 (*p).x",
+        "D. 值传递和引用传递都能直接修改调用者的实参"
+      ],
+      "answer": "C",
+      "explanation": "C 完全正确！A 中 q 是普通 int；B 必须加分号；D 中值传递不修改外部实参。"
+    },
+    {
+      "id": "l4-17-q2",
+      "type": "singleChoice",
+      "kpIds": ["L4-K06-SORT-ALGO", "L4-K06-COMPLEXITY"],
+      "stem": "关于冒泡排序、选择排序和插入排序，下列说法**错误**的是？",
+      "options": [
+        "A. 三者的最坏时间复杂度都是 O(n^2)",
+        "B. 三者的额外空间复杂度都是 O(1)",
+        "C. 冒泡排序和插入排序都是稳定排序",
+        "D. 选择排序在数组已经完全有序时，时间复杂度会降为 O(n)"
+      ],
+      "answer": "D",
+      "explanation": "无论输入是否有序，选择排序每一轮都必须扫完剩余全部元素找最小值，比较次数恒为 n(n-1)/2，永远是 O(n^2)！"
+    },
+    {
+      "id": "l4-17-q3",
+      "type": "trueFalse",
+      "kpIds": ["L4-K07-FILE"],
+      "stem": "调用 `freopen(\"data.out\", \"w\", stdout);` 后，程序里原本的 `cout` 输出会自动写入到当前目录的 `data.out` 文件中。",
+      "answer": true,
+      "explanation": "正确！"
+    },
+    {
+      "id": "l4-17-q4",
+      "type": "trueFalse",
+      "kpIds": ["L4-K08-EXCEPT"],
+      "stem": "在 `try` 代码块中一旦 `throw` 抛出异常，紧跟在 `throw` 后面的同块语句将不再执行。",
+      "answer": true,
+      "explanation": "正确！"
+    }
+  ],
+  "codingProblems": [
+    {
+      "id": "l4-17-code-1",
+      "tier": "required",
+      "title": "限时热身：多关键字结构体奖牌榜排序",
+      "kpIds": ["L4-K03-STRUCT", "L4-K06-SORT-ALGO"],
+      "description": "输入 $n$（$1 \\le n \\le 100$）支星舰代表队的「队名（无空格）、金牌数、银牌数、铜牌数」。\n请用结构体数组与自定义比较函数排序：先按**金牌数降序**；金牌相同时按**银牌数降序**；金银都相同时按**铜牌数降序**；三者全相同时按**队名字典序升序**！输出排好序的各队队名（每行一个）。",
+      "constraintsHint": "写清楚 bool cmpTeam(const Team &a, const Team &b) 逐级比较，零差错！",
+      "templateCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nstruct Team {\n    string name;\n    int g, s, b;\n};\n\nconst int MAXN = 105;\nTeam teams[MAXN];\n\nbool cmpTeam(const Team &a, const Team &b) {\n    // 补全四级排序规则\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    \n    return 0;\n}",
+      "starBreakdown": {
+        "S": "n 支队伍的队名与金、银、铜牌数",
+        "T": "按金牌↓、银牌↓、铜牌↓、队名↑输出排序后的队名",
+        "A": "定义 Team 结构体与 cmpTeam(const Team &a, const Team &b)，调用 sort(teams, teams + n, cmpTeam)",
+        "R": "测金银铜全相等的同分队伍，确认队名字典序小的排在前"
+      },
+      "samples": [
+        { "input": "3\nBeta 2 1 0\nAlpha 2 1 0\nGamma 3 0 0", "output": "Gamma\nAlpha\nBeta" }
+      ],
+      "hints": [
+        "提示 1：在 `cmpTeam` 里：`if (a.g != b.g) return a.g > b.g; if (a.s != b.s) return a.s > b.s; if (a.b != b.b) return a.b > b.b; return a.name < b.name;`！"
+      ],
+      "selfCheckChecklist": [
+        "已通过样例输出 Gamma / Alpha / Beta",
+        "未使用 Lambda 匿名函数，符合四级 C++11 考纲"
+      ],
+      "externalOj": {
+        "platform": "洛谷",
+        "label": "真题套刷：洛谷 B4040 黑白方块 & B4041 区间排序",
+        "url": "https://www.luogu.com.cn/problem/B4040"
+      },
+      "referenceCode": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nstruct Team {\n    string name;\n    int g, s, b;\n};\n\nconst int MAXN = 105;\nTeam teams[MAXN];\n\nbool cmpTeam(const Team &a, const Team &b) {\n    if (a.g != b.g) return a.g > b.g;\n    if (a.s != b.s) return a.s > b.s;\n    if (a.b != b.b) return a.b > b.b;\n    return a.name < b.name;\n}\n\nint main() {\n    int n = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> teams[i].name >> teams[i].g >> teams[i].s >> teams[i].b;\n    sort(teams, teams + n, cmpTeam);\n    for (int i = 0; i < n; i++) cout << teams[i].name << endl;\n    return 0;\n}"
+    }
+  ]
+}
