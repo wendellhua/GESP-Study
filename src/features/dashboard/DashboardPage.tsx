@@ -94,11 +94,11 @@ export function DashboardPage() {
               {nextLesson && (
                 <Link
                   to={`/lesson/${nextLesson.id}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-800 shadow-sm transition hover:bg-teal-50"
+                  className="inline-flex max-w-full items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-teal-800 shadow-sm transition hover:bg-teal-50 sm:px-5"
                 >
-                  <Rocket className="h-4 w-4" />
-                  <span>开始学习：{nextLesson.levelName} · {nextLesson.title.split('：')[0]}</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <Rocket className="h-4 w-4 shrink-0" />
+                  <span className="min-w-0">开始学习：{nextLesson.levelName} · {nextLesson.title.split('：')[0]}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
               )}
               <Link
@@ -134,9 +134,8 @@ export function DashboardPage() {
             <span>已完成课时</span>
             <BookOpenCheck className="h-4 w-4 text-teal-600" />
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900">
-            {completedCount} <span className="text-xs font-normal text-slate-400">/ 136 规划总课时</span>
-          </div>
+          <div className="mt-2 text-2xl font-extrabold text-slate-900">{completedCount}</div>
+          <div className="mt-1 text-xs text-slate-400">/ 136 规划总课时</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
@@ -144,10 +143,8 @@ export function DashboardPage() {
             <span>待攻克错题</span>
             <ClipboardCheck className="h-4 w-4 text-rose-500" />
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900">
-            {activeMistakeCount}{' '}
-            <span className="text-xs font-normal text-slate-400">道（连对 2 次即攻克）</span>
-          </div>
+          <div className="mt-2 text-2xl font-extrabold text-slate-900">{activeMistakeCount}</div>
+          <div className="mt-1 text-xs text-slate-400">道，连对 2 次即攻克</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
@@ -155,11 +152,9 @@ export function DashboardPage() {
             <span>全真模考记录</span>
             <Sparkles className="h-4 w-4 text-indigo-600" />
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900">
-            {examAttempts.length}{' '}
-            <span className="text-xs font-normal text-slate-400">
-              {examAttempts[0] ? `最近 ${examAttempts[0].totalScore} 分` : '次（L1 卷已就绪）'}
-            </span>
+          <div className="mt-2 text-2xl font-extrabold text-slate-900">{examAttempts.length}</div>
+          <div className="mt-1 text-xs text-slate-400">
+            {examAttempts[0] ? `最近 ${examAttempts[0].totalScore} 分` : '次，L1 卷已就绪'}
           </div>
         </div>
 
@@ -168,26 +163,24 @@ export function DashboardPage() {
             <span>点亮勋章</span>
             <Award className="h-4 w-4 text-amber-500" />
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900">
-            {earnedBadges.length}{' '}
-            <span className="text-xs font-normal text-slate-400">/ {Object.keys(BADGE_CATALOG).length} 枚</span>
-          </div>
+          <div className="mt-2 text-2xl font-extrabold text-slate-900">{earnedBadges.length}</div>
+          <div className="mt-1 text-xs text-slate-400">/ {Object.keys(BADGE_CATALOG).length} 枚</div>
         </div>
       </section>
 
       {/* MVP Ready Demo Lessons & Quick Actions */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs lg:col-span-2">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <h2 className="text-base font-bold text-slate-900 sm:text-lg">
                 推荐继续学习（已上线 {readyLessons.length} 节课程 · {getLevelsWithQuestionBank().length} 个级别智能组卷题库）
               </h2>
-              <p className="text-xs text-slate-500">
-                按当前学习进度为你推荐接下来 4 课，点击右上角可自由浏览 Pre 与 L1–L8 完整闯关路径
+              <p className="mt-1 text-xs text-slate-500">
+                按当前学习进度为你推荐接下来 4 课，也可以从地图浏览 Pre 与 L1–L8 的完整路径
               </p>
             </div>
-            <Link to="/map" className="text-xs font-semibold text-teal-700 hover:underline">
+            <Link to="/map" className="shrink-0 text-xs font-semibold whitespace-nowrap text-teal-700 hover:underline">
               查看全部课时 →
             </Link>
           </div>

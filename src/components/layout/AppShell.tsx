@@ -20,13 +20,17 @@ interface AppShellProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/', label: '成长仪表盘', icon: Home },
-  { to: '/map', label: '8 级闯关地图', icon: Compass },
-  { to: '/exam', label: '全真模拟考', icon: ClipboardCheck },
-  { to: '/diagnostics', label: '诊断与错题本', icon: Award },
-  { to: '/toolkit', label: 'Dev-C++ 百宝箱', icon: Wrench },
-  { to: '/settings', label: '档案与设置', icon: Settings },
+  { to: '/', label: '成长仪表盘', short: '首页', icon: Home },
+  { to: '/map', label: '8 级闯关地图', short: '地图', icon: Compass },
+  { to: '/exam', label: '全真模拟考', short: '模考', icon: ClipboardCheck },
+  { to: '/diagnostics', label: '诊断与错题本', short: '诊断', icon: Award },
+  { to: '/toolkit', label: 'Dev-C++ 百宝箱', short: '工具', icon: Wrench },
+  { to: '/settings', label: '档案与设置', short: '设置', icon: Settings },
 ];
+
+function isNavActive(pathname: string, to: string) {
+  return to === '/' ? pathname === '/' : pathname.startsWith(to);
+}
 
 export function AppShell({ children }: AppShellProps) {
   const location = useLocation();
@@ -71,62 +75,57 @@ export function AppShell({ children }: AppShellProps) {
     <div className="min-h-screen bg-[#F6F9F7] text-slate-800">
       {/* Top Sticky Header */}
       <header className="sticky top-0 z-30 border-b border-teal-100 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
+          <Link to="/" className="flex shrink-0 items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 text-white shadow-xs">
               <BookOpen className="h-5 w-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-base font-extrabold tracking-tight text-slate-900">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 whitespace-nowrap text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
                 <span>GESP-Study</span>
-                <span className="hidden rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 sm:inline">
+                <span className="hidden rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 xl:inline">
                   代码星图学院
                 </span>
               </div>
-              <div className="hidden text-[11px] text-slate-500 md:block">
+              <div className="hidden whitespace-nowrap text-[11px] text-slate-500 2xl:block">
                 CCF GESP C++ 1–8 级 · 小学生开源考级学习平台
               </div>
             </div>
           </Link>
 
-          {/* Primary Desktop Nav */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="ml-auto hidden min-w-0 items-center justify-end gap-0.5 lg:flex">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
-              const active =
-                item.to === '/'
-                  ? location.pathname === '/'
-                  : location.pathname.startsWith(item.to);
+              const active = isNavActive(location.pathname, item.to);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 text-[13px] font-medium transition xl:px-2.5 xl:text-sm ${
                     active
                       ? 'bg-teal-50 text-teal-800'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right controls: Parent Mode switch */}
-          <div className="flex items-center gap-2">
-            <span className="hidden text-xs text-slate-500 xl:inline">
+          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-1">
+            <span className="hidden whitespace-nowrap text-xs text-slate-500 xl:inline">
               {profile.nickname}
             </span>
             {parentModeUnlocked ? (
               <button
                 type="button"
                 onClick={lockParentMode}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100 sm:px-3"
                 title="点击切回孩子自主学习模式"
               >
-                <ShieldCheck className="h-4 w-4 text-amber-700" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-amber-700" />
                 <span>家长伴学中</span>
               </button>
             ) : (
@@ -136,34 +135,13 @@ export function AppShell({ children }: AppShellProps) {
                   setModalError('');
                   setShowParentModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900 sm:px-3"
               >
-                <Lock className="h-3.5 w-3.5" />
+                <Lock className="h-3.5 w-3.5 shrink-0" />
                 <span>家长伴学</span>
               </button>
             )}
           </div>
-        </div>
-
-        {/* Mobile / Tablet Compact Nav */}
-        <div className="flex gap-1 overflow-x-auto border-t border-slate-100 px-3 py-1.5 lg:hidden">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium ${
-                  active ? 'bg-teal-50 text-teal-800' : 'text-slate-600'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
         </div>
       </header>
 
@@ -189,10 +167,31 @@ export function AppShell({ children }: AppShellProps) {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-7xl px-4 pt-5 pb-24 sm:px-6 sm:pt-6 lg:pb-6">{children}</main>
 
       {/* Footer */}
-      <footer className="mt-12 border-t border-slate-200/80 bg-white/70 py-6 text-center text-xs text-slate-500">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden">
+        <div className="grid grid-cols-6 pb-[env(safe-area-inset-bottom)]">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = isNavActive(location.pathname, item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`flex flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium ${
+                  active ? 'text-teal-700' : 'text-slate-500'
+                }`}
+              >
+                <Icon className="h-5 w-5 shrink-0" />
+                <span className="whitespace-nowrap">{item.short}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
+      <footer className="mt-12 border-t border-slate-200/80 bg-white/70 pt-6 pb-24 text-center text-xs text-slate-500 lg:pb-6">
         <div className="mx-auto max-w-7xl px-4">
           <p>
             GESP-Study · 代码星图学院（纯前端开源学习平台）｜ 严格遵循 CCF GESP C++11 认证标准

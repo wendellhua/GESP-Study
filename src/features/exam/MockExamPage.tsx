@@ -781,7 +781,7 @@ export function MockExamPage() {
 
   return (
     <div className="space-y-4">
-      <div className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
+      <div className="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur sm:top-16">
         <div>
           <div className="text-sm font-extrabold text-slate-900">{exam.title}</div>
           <div className="text-xs text-slate-500">

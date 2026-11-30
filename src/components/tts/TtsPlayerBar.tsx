@@ -59,7 +59,7 @@ export function TtsPlayerBar({
   }
 
   return (
-    <div className="sticky top-16 z-20 rounded-2xl border border-teal-200/90 bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur">
+    <div className="sticky top-14 z-20 rounded-2xl border border-teal-200/90 bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur sm:top-16">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Left playback controls */}
         <div className="flex items-center gap-2">
